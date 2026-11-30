@@ -199,25 +199,32 @@ $("#login-description").textContent =
   "Hemos preparado algo especial para acompañarte este diciembre.";
 
 
+
 /* =========================================================
    05. MODO DE PRUEBA Y ACCESO
 ========================================================= */
 
 /*
+  MODO DE PRUEBA:
+  - Permite abrir los 31 días.
+  - Omite temporalmente la contraseña.
+  - Abre directamente el calendario de la destinataria.
+
   IMPORTANTE:
-  Este acceso con contraseña es una barrera visual básica.
-  No cifra ni protege realmente el contenido del JavaScript.
-  No incluyas información privada hasta implementar cifrado real.
+  Antes de compartir, cambiar MODO_ACCESO_DIRECTO a false
+  y modoPrueba a false.
 */
 
 const CONFIG = {
-  // true permite abrir los 31 días durante las pruebas.
-  // Cambiar a false antes de compartir el calendario.
   modoPrueba: true,
   anio: 2026,
   mes: 12,
   dias: 31
 };
+
+// true = entrar directamente sin contraseña.
+// false = solicitar la contraseña habitual.
+const MODO_ACCESO_DIRECTO = true;
 
 const accesos = {
   milena: {
@@ -248,6 +255,11 @@ function normalizarContrasena(texto) {
 function configurarAcceso() {
   const acceso = accesos[destinataria];
 
+  if (MODO_ACCESO_DIRECTO) {
+    abrirCalendario();
+    return;
+  }
+
   passwordInput.disabled = false;
   passwordInput.required = true;
   passwordInput.type = "password";
@@ -266,6 +278,8 @@ function configurarAcceso() {
 
 loginForm.addEventListener("submit", (evento) => {
   evento.preventDefault();
+
+  if (MODO_ACCESO_DIRECTO) return;
 
   const respuesta = normalizarContrasena(passwordInput.value);
   const correcta = normalizarContrasena(accesos[destinataria].contrasena);
