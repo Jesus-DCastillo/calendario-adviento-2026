@@ -1654,6 +1654,7 @@ document.addEventListener("keydown", evento => {
 });
 
 
+
 /* =========================================================
    14. CREACIÓN DE LAS 31 PUERTAS
 ========================================================= */
@@ -1675,14 +1676,14 @@ function construirCalendario() {
         "aria-label",
         dia === 25 ? "Día 25, especial de Navidad" : "Día 31, cierre de año"
       );
+    } else {
+      puerta.setAttribute(
+        "aria-label",
+        `Día ${dia} de diciembre`
+      );
     }
 
     puerta.textContent = dia;
-
-    puerta.setAttribute(
-      "aria-label",
-      `Día ${dia} de diciembre`
-    );
 
     const disponible = diaDesbloqueado(dia);
 
@@ -1694,9 +1695,7 @@ function construirCalendario() {
         abrirSorpresa(dia);
       });
 
-    }
-
-    else {
+    } else {
 
       puerta.setAttribute(
         "aria-label",
@@ -1712,6 +1711,7 @@ function construirCalendario() {
 }
 
 construirCalendario();
+
 
 
 /* =========================================================
