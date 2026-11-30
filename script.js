@@ -988,7 +988,7 @@ const regalos = {
   Todas utilizan extensión .jpeg.
 */
 
-const RUTA_LUISA = "assets/luisa/fotos";
+const RUTA_LUISA = "assets/luisa";
 
 function crearFotoLuisa(archivo, descripcion) {
   return {
