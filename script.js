@@ -213,7 +213,7 @@ $("#login-description").textContent =
 const CONFIG = {
   // true permite abrir los 31 días durante las pruebas.
   // Cambiar a false antes de compartir el calendario.
-  modoPrueba: false,
+  modoPrueba: true,
   anio: 2026,
   mes: 12,
   dias: 31
@@ -1335,21 +1335,19 @@ const regalos = {
 };
 
 
+
 /* =========================================================
    09A. PERSONALIZACIÓN EXCLUSIVA DE CATA
 ========================================================= */
 
 /*
-  IMPORTANTE:
-  Las rutas de abajo suponen que las imágenes estarán dentro de:
-  assets/luisa/
+  Todas las fotografías están dentro de:
+  assets/luisa/fotos/
 
-  Conserva exactamente estos nombres de archivo para que carguen.
-  Si tus fotos tienen otros nombres, cambia únicamente los nombres
-  de esta sección.
+  Todas utilizan extensión .jpeg.
 */
 
-const RUTA_LUISA = "assets/luisa";
+const RUTA_LUISA = "assets/luisa/fotos";
 
 function crearFotoLuisa(archivo, descripcion) {
   return {
@@ -1371,46 +1369,70 @@ function establecerRegaloLuisa(dia, titulo, texto, tipoContenido) {
   };
 }
 
-establecerRegaloLuisa(
-  2,
-  "Los primeros escenarios",
-  "Tres fotografías frente a un espejo. No parecen gran cosa por separado, pero juntas ya cuentan una pequeña parte de nuestra historia.",
-  {
-    tipo: "galeria",
-    fotos: [
-      crearFotoLuisa("fotos/espejos-01.jpg", "Un recuerdo frente al espejo"),
-      crearFotoLuisa("fotos/espejos-02.jpg", "Otro instante frente al espejo")
-    ]
-  }
-);
 
-establecerRegaloLuisa(
-  6,
-  "Entre libros y distracciones",
-  "Una biblioteca, una selfie y alguien que aparentemente no quería salir en la foto. También cuenta como recuerdo, aunque te hayas escondido.",
-  {
-    tipo: "galeria",
-    fotos: [
-      crearFotoLuisa("fotos/biblioteca-01.jpg", "Un momento en la biblioteca"),
-      crearFotoLuisa("fotos/cabello-01.jpg", "Una de mis distracciones favoritas")
-    ]
-  }
-);
+/* =========================================================
+   DÍA 2. EL RECUERDO DEL CABELLO
+========================================================= */
+
+regalos.luisa[2] = {
+  titulo: "Una de mis distracciones favoritas",
+  elementos: [
+    {
+      tipo: "texto",
+      contenido: "Hay momentos en los que no hace falta hacer demasiado. A veces basta con estar cerca, compartir el silencio y encontrar pequeñas formas de demostrar cariño."
+    },
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LUISA}/Jesus-Luisa 12.jpeg`,
+      descripcion: "Un momento mientras jugaba con tu cabello"
+    }
+  ]
+};
+
+
+/* =========================================================
+   DÍA 6. LA BIBLIOTECA
+========================================================= */
+
+regalos.luisa[6] = {
+  titulo: "Entre libros y distracciones",
+  elementos: [
+    {
+      tipo: "texto",
+      contenido: "Una biblioteca, una selfie y alguien que aparentemente no quería salir en la foto. También cuenta como recuerdo, aunque te hayas escondido."
+    },
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LUISA}/Jesus-Luisa 4.jpeg`,
+      descripcion: "Un momento en la biblioteca"
+    }
+  ]
+};
+
+
+/* =========================================================
+   DÍA 9. LOS PERRITOS
+========================================================= */
 
 establecerRegaloLuisa(
   9,
   "La reunión de los representantes",
-  "Antes de que esto se convierta en una historia demasiado seria, considero importante presentar a los integrantes peludos. Dos humanos y dos perros: el comité familiar todavía está en evaluación.",
+ "Antes de que esto se convierta en una historia demasiado seria, considero importante presentar a los integrantes peludos. Dos humanos, dos equipos perrunos y cuatro patas por cada uno: el comité familiar todavía está en evaluación.",
   {
     tipo: "galeria",
     fotos: [
-      crearFotoLuisa("perritos/mi-perro-01.jpg", "Tu perrito"),
-      crearFotoLuisa("perritos/mi-perro-02.jpg", "Tu perrito"),
-      crearFotoLuisa("perritos/su-perro-01.jpg", "Su perrito"),
-      crearFotoLuisa("perritos/su-perro-02.jpg", "Su perrito")
+      crearFotoLuisa("Pater 1.jpeg", "Uno de los integrantes de mi equipo"),
+      crearFotoLuisa("Dobby 1.jpeg", "Otro integrante de mi equipo"),
+      crearFotoLuisa("Pater 2.jpeg", "Uno de los integrantes de tu equipo"),
+      crearFotoLuisa("Dobby 2.jpeg", "Otro integrante de tu equipo")
     ]
   }
 );
+
+
+/* =========================================================
+   DÍA 11. LA CENA
+========================================================= */
 
 establecerRegaloLuisa(
   11,
@@ -1419,52 +1441,33 @@ establecerRegaloLuisa(
   {
     tipo: "galeria",
     fotos: [
-      crearFotoLuisa("fotos/cena-01.jpg", "Un recuerdo de aquella cena"),
-      crearFotoLuisa("fotos/cena-02.jpg", "Una mirada de aquella noche")
+      crearFotoLuisa("Jesus-Luisa 7.jpeg", "Un recuerdo de aquella cena")
     ]
   }
 );
 
-establecerRegaloLuisa(
-  15,
-  "La evidencia continúa",
-  "Al parecer, esa cena produjo bastante material fotográfico. No voy a quejarme: algunas de mis fotos favoritas salieron de ahí.",
-  {
-    tipo: "galeria",
-    fotos: [
-      crearFotoLuisa("fotos/cena-03.jpg", "Otro instante de la cena"),
-      crearFotoLuisa("fotos/cena-04.jpg", "Un momento para guardar")
-    ]
-  }
-);
+
+/* =========================================================
+   DÍA 18. OTRO RECUERDO DE LA CENA
+========================================================= */
 
 establecerRegaloLuisa(
   18,
-  "Un pequeño archivo de sonrisas",
-  "No sé qué estabas pensando en cada una de estas fotos, pero sí sé que me gusta tenerlas. Hay recuerdos que uno vuelve a mirar sin una razón especial.",
+  "De esas noches que uno guarda",
+  "Algunas noches terminan convirtiéndose en recuerdos que vale la pena conservar. Esta es otra pequeña parte de una de ellas.",
   {
     tipo: "galeria",
     fotos: [
-      crearFotoLuisa("fotos/cena-05.jpg", "Una sonrisa que quedó guardada"),
-      crearFotoLuisa("fotos/cena-06.jpg", "Otro recuerdo de aquella noche")
+      crearFotoLuisa("Jesus-Luisa 6.jpeg", "Otro instante de aquella noche"),
+      crearFotoLuisa("Jesus-Luisa 8.jpeg", "Un momento para guardar")
     ]
   }
 );
 
-regalos.luisa[22] = {
-  titulo: "La última foto de aquella noche",
-  elementos: [
-    {
-      tipo: "texto",
-      contenido: "Siete fotos de una cena. Creo que queda demostrado que la pasamos bastante bien. Esta es la última de esa pequeña colección."
-    },
-    {
-      tipo: "foto",
-      contenido: `${RUTA_LUISA}/fotos/cena-07.jpg`,
-      descripcion: "Un último recuerdo de aquella cena"
-    }
-  ]
-};
+
+/* =========================================================
+   DÍA 25. NUESTRA VERSIÓN EN MINIATURA
+========================================================= */
 
 regalos.luisa[25] = {
   titulo: "Nuestra versión en miniatura",
@@ -1475,30 +1478,37 @@ regalos.luisa[25] = {
     },
     {
       tipo: "foto",
-      contenido: `${RUTA_LUISA}/chibi/chibi-original.png`,
+      contenido: `${RUTA_LUISA}/Chibi Jesus-Luisa.jpeg`,
       descripcion: "Ilustración chibi de nosotros"
     }
   ]
 };
 
-regalos.luisa[28] = {
-  titulo: "Un último espejo",
-  elementos: [
-    {
-      tipo: "texto",
-      contenido: "Y para cerrar esta pequeña colección de espejos, aquí va la tercera. Doce fotografías no parecen tantas hasta que uno recuerda que todas tienen una historia detrás."
-    },
-    {
-      tipo: "foto",
-      contenido: `${RUTA_LUISA}/fotos/espejos-03.jpg`,
-      descripcion: "El tercer recuerdo frente al espejo"
-    }
-  ]
-};
 
-/* Estilos de las galerías y fotografías de Cata.
-   Se definen aquí para no depender de cambios en style.css. */
+/* =========================================================
+   DÍA 28. LOS RECUERDOS FRENTE AL ESPEJO
+========================================================= */
+
+establecerRegaloLuisa(
+  28,
+  "Frente al espejo",
+  "Dos fotografías, algunos momentos compartidos y una pequeña colección de recuerdos. Al final, lo bonito no es el espejo, sino quién aparece al otro lado.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("Jesus-Luisa 1.jpeg", "Un recuerdo frente al espejo"),
+      crearFotoLuisa("Jesus-Luisa 3.jpeg", "Otro instante frente al espejo")
+    ]
+  }
+);
+
+
+/* =========================================================
+   ESTILOS DE LAS GALERÍAS Y FOTOGRAFÍAS DE CATA
+========================================================= */
+
 const estilosFotosLuisa = document.createElement("style");
+
 estilosFotosLuisa.textContent = `
   .gift-gallery {
     display: grid;
@@ -1539,8 +1549,8 @@ estilosFotosLuisa.textContent = `
     }
   }
 `;
-document.head.appendChild(estilosFotosLuisa);
 
+document.head.appendChild(estilosFotosLuisa);
 
 /* =========================================================
    10. ELEMENTOS DINÁMICOS DE LOS REGALOS
