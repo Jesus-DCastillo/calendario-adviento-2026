@@ -59,23 +59,23 @@ const calendarios = {
   },
 
   luisa: {
-    nombre: "Luisa",
+    nombre: "Cata",
     tema: "theme-luisa",
     soundtrack: "420h4EyO01w",
 
-    edicion: "UNA HISTORIA QUE TODAVÍA NO SE HA ESCRITO",
-    titulo: "31 razones para sospechar...",
+    edicion: "UN CAPÍTULO QUE SE VOLVIÓ NUESTRO",
+    titulo: "31 capítulos contigo",
     subtitulo:
-      "Que nuestro futuro hipotético tiene demasiados capítulos.",
+      "Desde abril, entre conversaciones, risas, miradas y recuerdos que no esperaba coleccionar.",
 
     simbolo: "✧",
-    detalle: "Una colección de posibilidades",
+    detalle: "Un álbum de lo que va naciendo",
 
     pie:
-      "Hay historias que todavía no tienen título, pero ya tienen potencial.",
+      "Algunas historias empiezan sin hacer ruido y terminan ocupando un lugar especial.",
 
     mensajeFinal:
-      "Por las casualidades, las conversaciones y las posibilidades."
+      "Por lo que ya vivimos, por lo que estamos construyendo y por todo lo que todavía nos falta descubrir."
   }
 
 };
@@ -516,67 +516,67 @@ const mensajes = {
 
   luisa: [
 
-    "Hay personas que tienen una forma curiosa de hacer que una conversación normal termine siendo bastante entretenida. Tú pareces tener ese talento.",
+    "Qué curioso que todo empezara en abril y que, sin planearlo demasiado, termináramos acumulando tantos pequeños momentos.",
 
-    "Admito que algunas conversaciones contigo tienen más capítulos de los que inicialmente esperaba.",
+    "Me gustan las conversaciones contigo: a veces empiezan en cualquier parte y terminan siendo lo mejor del día.",
 
-    "No sé si eres especialmente elocuente o si simplemente tienes la habilidad de dejarme pensando en lo que acabas de decir.",
+    "Tienes esa combinación peligrosa de inteligencia, carácter y una forma de hablar que hace que uno quiera seguir escuchando.",
 
-    "Hay coincidencias que uno no planea. Algunas simplemente aparecen y hacen que el día sea más interesante.",
+    "De las casualidades que me han pasado este año, conocerte está entre mis favoritas.",
 
-    "No voy a sacar conclusiones apresuradas. Por ahora, me basta con reconocer que conversar contigo es bastante agradable.",
+    "No sé en qué momento una mirada, una risa o una tontería se convierten en recuerdos que uno quiere guardar. Pero aquí estamos.",
 
-    "Si algún día escribieran una historia sobre nuestras conversaciones, probablemente habría que clasificarla como comedia con elementos inesperados.",
+    "Me gusta que podamos molestarnos, reírnos y después seguir como si nada. Aunque admito que a veces me aprovecho un poquito.",
 
-    "Tienes una manera particular de expresarte que hace que incluso los temas más sencillos resulten interesantes.",
+    "Hay algo bonito en descubrir a alguien por partes: sus gustos, sus manías, sus historias y hasta sus pequeñas contradicciones.",
 
-    "Una pregunta importante: ¿cuántas conversaciones curiosas hacen falta para que una coincidencia deje de ser casualidad?",
+    "Si alguien nos hubiera contado en abril que íbamos a llegar hasta aquí, probablemente habríamos pedido más contexto.",
 
-    "No todo tiene que tener una definición inmediata. A veces está bien disfrutar de las cosas mientras ocurren.",
+    "No voy a fingir imparcialidad: me parece que tu sonrisa tiene bastante responsabilidad en que quiera repetir ciertos planes.",
 
-    "Hay personas que llaman la atención por cómo se ven. Otras por cómo piensan. Algunas consiguen ambas cosas.",
+    "Hay momentos que duran unos segundos y aun así se quedan dando vueltas en la cabeza. Tú sabes cuáles.",
 
-    "No prometo tener siempre respuestas brillantes, pero sí puedo ofrecer conversaciones, curiosidad y algún comentario cuestionable.",
+    "Me gusta cómo piensas, cómo defiendes tus ideas y cómo puedes convertir una conversación sencilla en una discusión interesante.",
 
-    "El futuro es bastante impredecible. Aunque debo admitir que algunas posibilidades resultan entretenidas de imaginar.",
+    "Deberíamos reconocer que hemos generado material suficiente para una pequeña colección de anécdotas. Y eso que todavía falta.",
 
-    "Me gusta la gente con la que se puede hablar sin sentir que cada silencio necesita ser llenado.",
+    "No todo tiene que ser una ocasión especial. A veces basta con estar juntos, hablar de cualquier cosa y pasarla bien.",
 
-    "Hay algo atractivo en las personas que tienen criterio propio y no sienten la necesidad de estar de acuerdo con todo.",
+    "Me encanta cuando te da pena algo y tratas de disimularlo. No siempre te sale, por cierto.",
 
-    "Si nuestra historia fuera una película, todavía estaríamos en la parte donde los personajes se conocen y el guionista no ha decidido qué hacer.",
+    "Hay fotografías que guardan más que una imagen: una mirada, una risa, un instante que probablemente en ese momento parecía normal.",
 
-    "No todas las preguntas necesitan respuestas serias. Algunas existen solamente para provocar una buena conversación.",
+    "También me gusta conocer las partes de tu vida que no giran alrededor de mí: tus personas, tus historias y lo que te importa.",
 
-    "Una pequeña observación: tienes una capacidad bastante interesante para hacer que uno quiera seguir escuchando.",
+    "Admito que molestarte un poquito se ha convertido en una actividad bastante entretenida. Prometo evaluar mi comportamiento. No garantizo cambios.",
 
-    "No voy a inventar un destino ni a escribir promesas. Prefiero dejar espacio para las sorpresas reales.",
+    "Lo bonito de esto es que no necesito inventarme una historia perfecta: me gustan los momentos reales que hemos ido compartiendo.",
 
-    "A veces la mejor parte de conocer a alguien es descubrir poco a poco los detalles que no aparecen a primera vista.",
+    "Hay algo especialmente lindo en tomar una mano y notar que, por un instante, el resto del lugar deja de importar tanto.",
 
-    "El futuro hipotético sigue siendo hipotético. Pero debo reconocer que tiene un departamento creativo bastante activo.",
+    "Nuestro futuro hipotético sigue teniendo un comité creativo muy activo. Por ahora, disfrutemos de los capítulos que sí existen.",
 
-    "Ojalá nunca pierdas esa forma de expresarte, cuestionar las cosas y encontrar humor donde otros no lo ven.",
+    "Me gusta que seas tú: con tus opiniones, tus ocurrencias, tu manera de expresarte y todo eso que te hace tan particular.",
 
-    "Hay conversaciones que se recuerdan por lo que se dijo. Otras, simplemente, por la sensación agradable que dejaron.",
+    "Si nuestra historia tuviera escenas eliminadas, sospecho que varias serían de nosotros riéndonos por alguna bobada.",
 
-    "No todo lo interesante tiene que suceder de inmediato. Algunas cosas merecen tiempo y tranquilidad.",
+    "Quiero seguir conociéndote sin convertir cada momento en una expectativa. Lo que estamos viviendo ya tiene valor por sí mismo.",
 
-    "Si algún día llegamos a tener una discusión sobre quién tenía razón, espero que al menos sea una discusión entretenida.",
+    "Hay personas con las que uno se siente cómodo siendo un poco ridículo. Gracias por permitir que esa versión mía aparezca contigo.",
 
-    "Me parece una buena idea seguir acumulando conversaciones, risas y momentos sin necesidad de ponerles un nombre demasiado pronto.",
+    "Esta Navidad quería dejarte algo que no fuera solamente un regalo: un pequeño registro de lo bonito que ha sido coincidir contigo.",
 
-    "La curiosidad es una de las mejores razones para conocer a alguien. Y algunas personas consiguen mantenerla despierta.",
+    "No sé cuál de nuestras fotos terminará siendo tu favorita. La mía probablemente cambie cada vez que vea otra.",
 
-    "No sé qué capítulos tendrá el próximo año. Pero espero que incluya buenas conversaciones y algunas sorpresas agradables.",
+    "Me gusta pensar que todavía nos quedan muchos planes por improvisar, lugares por conocer y conversaciones por alargar.",
 
-    "A veces lo más bonito de una posibilidad es que todavía no sabemos qué forma va a tomar.",
+    "Si algún día nuestros perros se conocieran, espero que se lleven mejor que nosotros cuando discutimos por una bobada.",
 
-    "Te deseo un año lleno de proyectos, buenas decisiones y personas que sepan apreciar tu manera de ver el mundo.",
+    "Gracias por cada momento de este año, incluso los más sencillos. A veces son justamente esos los que más se extrañan después.",
 
-    "Si alguna vez hacemos una lista de nuestras conversaciones más absurdas, sospecho que será bastante extensa.",
+    "No tengo que adelantarme a lo que viene para decirte que me alegra mucho que estés en mi presente.",
 
-    "Y llegamos al último día. No hay promesas grandilocuentes ni finales de película. Solo un deseo: que sigan existiendo motivos para coincidir."
+    "Y hasta aquí este pequeño recorrido. No es una conclusión ni una promesa enorme: es una forma de decirte que me gusta lo que estamos construyendo. Continuará."
 
   ]
 
@@ -658,36 +658,393 @@ const titulos = {
   ],
 
   luisa: [
-    "Una coincidencia curiosa",
-    "Conversaciones con capítulos",
-    "Una forma particular de pensar",
-    "Casualidades interesantes",
-    "Sin conclusiones apresuradas",
-    "Una historia peculiar",
-    "El arte de conversar",
-    "Una pregunta curiosa",
-    "Sin etiquetas innecesarias",
-    "Una combinación interesante",
-    "Una oferta conversacional",
-    "El futuro hipotético",
-    "Una buena conversación",
-    "Criterio propio",
-    "El primer acto",
-    "Una pregunta sin respuesta",
-    "Un detalle interesante",
-    "Sin promesas",
-    "Pequeños descubrimientos",
-    "Una posibilidad divertida",
-    "Una buena cualidad",
-    "Conversaciones memorables",
-    "Sin prisa",
-    "Un guion inesperado",
-    "La curiosidad",
-    "Nuevos capítulos",
-    "Una posibilidad abierta",
-    "Lo que todavía no sabemos",
+    "El abril que no sabíamos que recordaríamos",
+    "Conversaciones que se alargan",
+    "Una forma muy tuya de ser",
+    "La casualidad tuvo buen timing",
+    "Pequeños momentos, grandes recuerdos",
+    "Una risa que reconozco",
+    "Conocerte por partes",
+    "Un plot twist bastante agradable",
+    "Una sonrisa sospechosamente bonita",
+    "Instantes que se quedan",
+    "Me gusta cómo piensas",
+    "Material para futuras anécdotas",
+    "Un plan sin necesidad de excusas",
+    "Tu cara de pena",
+    "Un recuerdo en una fotografía",
+    "También me interesa tu mundo",
+    "Mi deporte: molestarte un poquito",
+    "Lo bonito de lo real",
+    "Una mano, muchas mariposas",
+    "El comité del futuro hipotético",
+    "Precisamente tú",
+    "Escenas eliminadas",
+    "Sin afanes, pero con ganas",
+    "Permiso para ser ridículos",
+    "Un diciembre contigo",
+    "Una colección de instantes",
+    "Los planes que todavía faltan",
+    "Los integrantes peludos del equipo",
+    "Lo sencillo también importa",
+    "Me alegra coincidir contigo",
+    "Continuará..."
+  ]
+
+};
+
+
+/* =========================================================
+   09. GENERADOR DE LOS 93 REGALOS
+========================================================= */
+
+function crearRegalos(personaId) {
+
+  const listaMensajes = mensajes[personaId];
+  const listaTitulos = titulos[personaId];
+
+  return Object.fromEntries(
+
+    Array.from({ length: 31 }, (_, indice) => {
+
+      const dia = indice + 1;
+
+      const elementos = [];
+
+      const mensaje = listaMensajes[indice];
+
+      // Días especiales
+      if (dia === 24) {
+
+        elementos.push({
+          tipo: "carta",
+          contenido:
+            mensaje +
+            "\n\nQue esta Navidad te encuentre rodeada de tranquilidad, cariño y motivos para sonreír."
+        });
+
+        elementos.push({
+          tipo: "video",
+          contenido: personaId === "milena"
+            ? "https://www.youtube.com/watch?v=MKHtXovAejs"
+            : personaId === "laura"
+              ? "https://www.youtube.com/watch?v=3WsufJe4YN8"
+              : "https://www.youtube.com/watch?v=420h4EyO01w"
+        });
+
+      }
+
+      else if (dia === 31) {
+
+        elementos.push({
+          tipo: "carta",
+          contenido:
+            mensaje +
+            "\n\nGracias por formar parte de este pequeño proyecto. Ojalá el año que viene nos regale nuevas historias."
+        });
+
+        elementos.push({
+          tipo: "cupon",
+          contenido: "Un plan pendiente",
+          descripcion:
+            personaId === "milena"
+              ? "Una experiencia para compartir, reírnos y seguir acumulando recuerdos."
+              : personaId === "laura"
+                ? "Una salida, una buena película y una tarde para ponernos al día."
+                : "Una conversación, un plan interesante y una nueva anécdota.",
+          nota: "Canjeable sin fecha de vencimiento."
+        });
+
+      }
+
+      // Cartas en días seleccionados
+      else if ([1, 7, 14, 21, 28].includes(dia)) {
+
+        elementos.push({
+          tipo: "carta",
+          contenido: mensaje
+        });
+
+        elementos.push({
+          tipo: "texto",
+          contenido:
+            "No todos los regalos tienen que ser materiales. A veces unas palabras llegan en el momento indicado."
+        });
+
+      }
+
+      // Cupones
+      else if ([5, 10, 15, 20, 25, 30].includes(dia)) {
+
+        elementos.push({
+          tipo: "texto",
+          contenido: mensaje
+        });
+
+        elementos.push({
+          tipo: "cupon",
+          contenido: obtenerCupon(personaId, dia),
+          descripcion: obtenerDescripcionCupon(personaId, dia),
+          nota: "Una invitación abierta para cuando ambos quieran."
+        });
+
+      }
+
+      // Canciones
+      else if ([3, 9, 18, 27].includes(dia)) {
+
+        elementos.push({
+          tipo: "texto",
+          contenido: mensaje
+        });
+
+        elementos.push({
+          tipo: "cancion",
+          contenido: obtenerEnlaceCancion(personaId)
+        });
+
+      }
+
+      // Días con reflexión y cita
+      else if ([4, 12, 16, 22, 29].includes(dia)) {
+
+        elementos.push({
+          tipo: "texto",
+          contenido: mensaje
+        });
+
+        elementos.push({
+          tipo: "cita",
+          contenido: obtenerCita(personaId, dia)
+        });
+
+      }
+
+      // Regalos normales
+      else {
+
+        elementos.push({
+          tipo: "texto",
+          contenido: mensaje
+        });
+
+        if (dia % 2 === 0) {
+          elementos.push({
+            tipo: "texto",
+            contenido: obtenerDetalleAdicional(personaId, dia)
+          });
+        }
+
+      }
+
+      return [
+        dia,
+        {
+          titulo: dia === 24
+            ? "Una Navidad especial"
+            : dia === 31
+              ? "El último capítulo del año"
+              : listaTitulos[indice],
+
+          elementos
+        }
+      ];
+
+    })
+
+  );
+
+}
+
+    "Espero que el próximo año nos encuentre con más tiempo para compartir y menos excusas para aplazar los planes.",
+
+    "Hay recuerdos que se construyen sin darse cuenta. Una salida cualquiera puede terminar siendo uno de ellos.",
+
+    "Que nunca falten los buenos lugares, las buenas películas y las personas con quienes disfrutarlos.",
+
+    "Te dejo una invitación abierta: cuando quieras, recuperamos esa tradición cinematográfica.",
+
+    "Al final, las mejores casualidades son las personas con las que uno tiene ganas de seguir coincidiendo.",
+
+    "Este es el último día del calendario, pero no tiene por qué ser el último plan. Todavía tenemos mucho por compartir."
+
+  ],
+
+
+  luisa: [
+
+    "Qué curioso que todo empezara en abril y que, sin planearlo demasiado, termináramos acumulando tantos pequeños momentos.",
+
+    "Me gustan las conversaciones contigo: a veces empiezan en cualquier parte y terminan siendo lo mejor del día.",
+
+    "Tienes esa combinación peligrosa de inteligencia, carácter y una forma de hablar que hace que uno quiera seguir escuchando.",
+
+    "De las casualidades que me han pasado este año, conocerte está entre mis favoritas.",
+
+    "No sé en qué momento una mirada, una risa o una tontería se convierten en recuerdos que uno quiere guardar. Pero aquí estamos.",
+
+    "Me gusta que podamos molestarnos, reírnos y después seguir como si nada. Aunque admito que a veces me aprovecho un poquito.",
+
+    "Hay algo bonito en descubrir a alguien por partes: sus gustos, sus manías, sus historias y hasta sus pequeñas contradicciones.",
+
+    "Si alguien nos hubiera contado en abril que íbamos a llegar hasta aquí, probablemente habríamos pedido más contexto.",
+
+    "No voy a fingir imparcialidad: me parece que tu sonrisa tiene bastante responsabilidad en que quiera repetir ciertos planes.",
+
+    "Hay momentos que duran unos segundos y aun así se quedan dando vueltas en la cabeza. Tú sabes cuáles.",
+
+    "Me gusta cómo piensas, cómo defiendes tus ideas y cómo puedes convertir una conversación sencilla en una discusión interesante.",
+
+    "Deberíamos reconocer que hemos generado material suficiente para una pequeña colección de anécdotas. Y eso que todavía falta.",
+
+    "No todo tiene que ser una ocasión especial. A veces basta con estar juntos, hablar de cualquier cosa y pasarla bien.",
+
+    "Me encanta cuando te da pena algo y tratas de disimularlo. No siempre te sale, por cierto.",
+
+    "Hay fotografías que guardan más que una imagen: una mirada, una risa, un instante que probablemente en ese momento parecía normal.",
+
+    "También me gusta conocer las partes de tu vida que no giran alrededor de mí: tus personas, tus historias y lo que te importa.",
+
+    "Admito que molestarte un poquito se ha convertido en una actividad bastante entretenida. Prometo evaluar mi comportamiento. No garantizo cambios.",
+
+    "Lo bonito de esto es que no necesito inventarme una historia perfecta: me gustan los momentos reales que hemos ido compartiendo.",
+
+    "Hay algo especialmente lindo en tomar una mano y notar que, por un instante, el resto del lugar deja de importar tanto.",
+
+    "Nuestro futuro hipotético sigue teniendo un comité creativo muy activo. Por ahora, disfrutemos de los capítulos que sí existen.",
+
+    "Me gusta que seas tú: con tus opiniones, tus ocurrencias, tu manera de expresarte y todo eso que te hace tan particular.",
+
+    "Si nuestra historia tuviera escenas eliminadas, sospecho que varias serían de nosotros riéndonos por alguna bobada.",
+
+    "Quiero seguir conociéndote sin convertir cada momento en una expectativa. Lo que estamos viviendo ya tiene valor por sí mismo.",
+
+    "Hay personas con las que uno se siente cómodo siendo un poco ridículo. Gracias por permitir que esa versión mía aparezca contigo.",
+
+    "Esta Navidad quería dejarte algo que no fuera solamente un regalo: un pequeño registro de lo bonito que ha sido coincidir contigo.",
+
+    "No sé cuál de nuestras fotos terminará siendo tu favorita. La mía probablemente cambie cada vez que vea otra.",
+
+    "Me gusta pensar que todavía nos quedan muchos planes por improvisar, lugares por conocer y conversaciones por alargar.",
+
+    "Si algún día nuestros perros se conocieran, espero que se lleven mejor que nosotros cuando discutimos por una bobada.",
+
+    "Gracias por cada momento de este año, incluso los más sencillos. A veces son justamente esos los que más se extrañan después.",
+
+    "No tengo que adelantarme a lo que viene para decirte que me alegra mucho que estés en mi presente.",
+
+    "Y hasta aquí este pequeño recorrido. No es una conclusión ni una promesa enorme: es una forma de decirte que me gusta lo que estamos construyendo. Continuará."
+
+  ]
+
+};
+
+
+/* =========================================================
+   08. TÍTULOS DE LOS REGALOS
+========================================================= */
+
+const titulos = {
+
+  milena: [
+    "El comienzo de nuestra historia",
+    "Las pequeñas grandes cosas",
+    "Una amistad poco convencional",
+    "Un lugar entre los recuerdos",
+    "Risas que no se olvidan",
+    "Una amistad con carácter",
+    "Un recordatorio necesario",
+    "Lo que todavía nos espera",
+    "Conversaciones sin sentido",
+    "Estar cuando importa",
+    "Lo bueno de coincidir",
+    "Todo lo que has superado",
+    "Recuerdos sin fotografía",
+    "Una promesa realista",
+    "Un día cualquiera",
+    "La confianza de siempre",
+    "No pierdas esa sonrisa",
+    "Personas que se quedan",
+    "Los planes sencillos",
+    "Nuestra asignatura pendiente",
+    "Más historias por contar",
     "Un deseo para ti",
-    "Una historia por escribir",
+    "Un pequeño archivo de recuerdos",
+    "Tiempo de agradecer",
+    "Una versión que sigue creciendo",
+    "El futuro también cuenta",
+    "Lo que nos ha dejado esta etapa",
+    "Después de la universidad",
+    "Un deseo sincero",
+    "Una amistad que continúa",
+    "Hasta el siguiente capítulo"
+  ],
+
+  laura: [
+    "Una bonita casualidad",
+    "La magia de conversar",
+    "Una buena película",
+    "Tradiciones pendientes",
+    "Una salida pendiente",
+    "La comodidad de coincidir",
+    "Planes espontáneos",
+    "Una buena compañía",
+    "Los días más bonitos",
+    "Nuestra próxima película",
+    "Una pequeña misión",
+    "Un descanso necesario",
+    "Un deseo especial",
+    "Conversaciones favoritas",
+    "El patino nos espera",
+    "Un plan sin complicaciones",
+    "La próxima salida",
+    "Ser uno mismo",
+    "Nuestra lista de películas",
+    "Una amistad agradable",
+    "Un año para recordar",
+    "Buenas noticias",
+    "Pequeños detalles",
+    "Un diciembre bonito",
+    "Un momento para ti",
+    "Más tiempo juntos",
+    "Una historia cotidiana",
+    "Buenos momentos",
+    "Una invitación abierta",
+    "Las mejores casualidades",
+    "La siguiente salida"
+  ],
+
+  luisa: [
+    "El abril que no sabíamos que recordaríamos",
+    "Conversaciones que se alargan",
+    "Una forma muy tuya de ser",
+    "La casualidad tuvo buen timing",
+    "Pequeños momentos, grandes recuerdos",
+    "Una risa que reconozco",
+    "Conocerte por partes",
+    "Un plot twist bastante agradable",
+    "Una sonrisa sospechosamente bonita",
+    "Instantes que se quedan",
+    "Me gusta cómo piensas",
+    "Material para futuras anécdotas",
+    "Un plan sin necesidad de excusas",
+    "Tu cara de pena",
+    "Un recuerdo en una fotografía",
+    "También me interesa tu mundo",
+    "Mi deporte: molestarte un poquito",
+    "Lo bonito de lo real",
+    "Una mano, muchas mariposas",
+    "El comité del futuro hipotético",
+    "Precisamente tú",
+    "Escenas eliminadas",
+    "Sin afanes, pero con ganas",
+    "Permiso para ser ridículos",
+    "Un diciembre contigo",
+    "Una colección de instantes",
+    "Los planes que todavía faltan",
+    "Los integrantes peludos del equipo",
+    "Lo sencillo también importa",
+    "Me alegra coincidir contigo",
     "Continuará..."
   ]
 
@@ -976,6 +1333,213 @@ const regalos = {
   laura: crearRegalos("laura"),
   luisa: crearRegalos("luisa")
 };
+
+
+/* =========================================================
+   09A. PERSONALIZACIÓN EXCLUSIVA DE CATA
+========================================================= */
+
+/*
+  IMPORTANTE:
+  Las rutas de abajo suponen que las imágenes estarán dentro de:
+  assets/luisa/
+
+  Conserva exactamente estos nombres de archivo para que carguen.
+  Si tus fotos tienen otros nombres, cambia únicamente los nombres
+  de esta sección.
+*/
+
+const RUTA_LUISA = "assets/luisa";
+
+function crearFotoLuisa(archivo, descripcion) {
+  return {
+    url: `${RUTA_LUISA}/${archivo}`,
+    descripcion
+  };
+}
+
+function establecerRegaloLuisa(dia, titulo, texto, tipoContenido) {
+  regalos.luisa[dia] = {
+    titulo,
+    elementos: [
+      {
+        tipo: "texto",
+        contenido: texto
+      },
+      tipoContenido
+    ]
+  };
+}
+
+establecerRegaloLuisa(
+  2,
+  "Los primeros escenarios",
+  "Tres fotografías frente a un espejo. No parecen gran cosa por separado, pero juntas ya cuentan una pequeña parte de nuestra historia.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("fotos/espejos-01.jpg", "Un recuerdo frente al espejo"),
+      crearFotoLuisa("fotos/espejos-02.jpg", "Otro instante frente al espejo")
+    ]
+  }
+);
+
+establecerRegaloLuisa(
+  6,
+  "Entre libros y distracciones",
+  "Una biblioteca, una selfie y alguien que aparentemente no quería salir en la foto. También cuenta como recuerdo, aunque te hayas escondido.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("fotos/biblioteca-01.jpg", "Un momento en la biblioteca"),
+      crearFotoLuisa("fotos/cabello-01.jpg", "Una de mis distracciones favoritas")
+    ]
+  }
+);
+
+establecerRegaloLuisa(
+  9,
+  "La reunión de los representantes",
+  "Antes de que esto se convierta en una historia demasiado seria, considero importante presentar a los integrantes peludos. Dos humanos y dos perros: el comité familiar todavía está en evaluación.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("perritos/mi-perro-01.jpg", "Tu perrito"),
+      crearFotoLuisa("perritos/mi-perro-02.jpg", "Tu perrito"),
+      crearFotoLuisa("perritos/su-perro-01.jpg", "Su perrito"),
+      crearFotoLuisa("perritos/su-perro-02.jpg", "Su perrito")
+    ]
+  }
+);
+
+establecerRegaloLuisa(
+  11,
+  "Una cena y varias miradas",
+  "De esa noche me gustan especialmente los momentos en los que una mano termina encontrando la otra. Y sí, también recuerdo tu cara de pena.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("fotos/cena-01.jpg", "Un recuerdo de aquella cena"),
+      crearFotoLuisa("fotos/cena-02.jpg", "Una mirada de aquella noche")
+    ]
+  }
+);
+
+establecerRegaloLuisa(
+  15,
+  "La evidencia continúa",
+  "Al parecer, esa cena produjo bastante material fotográfico. No voy a quejarme: algunas de mis fotos favoritas salieron de ahí.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("fotos/cena-03.jpg", "Otro instante de la cena"),
+      crearFotoLuisa("fotos/cena-04.jpg", "Un momento para guardar")
+    ]
+  }
+);
+
+establecerRegaloLuisa(
+  18,
+  "Un pequeño archivo de sonrisas",
+  "No sé qué estabas pensando en cada una de estas fotos, pero sí sé que me gusta tenerlas. Hay recuerdos que uno vuelve a mirar sin una razón especial.",
+  {
+    tipo: "galeria",
+    fotos: [
+      crearFotoLuisa("fotos/cena-05.jpg", "Una sonrisa que quedó guardada"),
+      crearFotoLuisa("fotos/cena-06.jpg", "Otro recuerdo de aquella noche")
+    ]
+  }
+);
+
+regalos.luisa[22] = {
+  titulo: "La última foto de aquella noche",
+  elementos: [
+    {
+      tipo: "texto",
+      contenido: "Siete fotos de una cena. Creo que queda demostrado que la pasamos bastante bien. Esta es la última de esa pequeña colección."
+    },
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LUISA}/fotos/cena-07.jpg`,
+      descripcion: "Un último recuerdo de aquella cena"
+    }
+  ]
+};
+
+regalos.luisa[25] = {
+  titulo: "Nuestra versión en miniatura",
+  elementos: [
+    {
+      tipo: "texto",
+      contenido: "Una versión chiquita de nosotros. No sé si nos representa con precisión, pero sí tiene algo que me gusta: parece el inicio de una pequeña aventura."
+    },
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LUISA}/chibi/chibi-original.png`,
+      descripcion: "Ilustración chibi de nosotros"
+    }
+  ]
+};
+
+regalos.luisa[28] = {
+  titulo: "Un último espejo",
+  elementos: [
+    {
+      tipo: "texto",
+      contenido: "Y para cerrar esta pequeña colección de espejos, aquí va la tercera. Doce fotografías no parecen tantas hasta que uno recuerda que todas tienen una historia detrás."
+    },
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LUISA}/fotos/espejos-03.jpg`,
+      descripcion: "El tercer recuerdo frente al espejo"
+    }
+  ]
+};
+
+/* Estilos de las galerías y fotografías de Cata.
+   Se definen aquí para no depender de cambios en style.css. */
+const estilosFotosLuisa = document.createElement("style");
+estilosFotosLuisa.textContent = `
+  .gift-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin: 18px 0;
+  }
+
+  .gift-gallery img,
+  .gift-photo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(30, 20, 40, .12);
+  }
+
+  .gift-gallery img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gift-photo {
+    margin: 18px auto;
+    max-height: 480px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 420px) {
+    .gift-gallery {
+      gap: 7px;
+    }
+
+    .gift-gallery img {
+      border-radius: 10px;
+    }
+  }
+`;
+document.head.appendChild(estilosFotosLuisa);
 
 
 /* =========================================================
@@ -1915,8 +2479,12 @@ function mostrarCelebracion(tipo) {
   );
 
   const mensajePersonal = esNavidad
-    ? `${persona.nombre}, espero que esta Navidad te regale tranquilidad, cariño y momentos que merezcan quedarse en la memoria.`
-    : `${persona.nombre}, un nuevo capítulo empieza. Gracias por formar parte de este año y por todo lo bonito que todavía puede venir.`;
+    ? destinataria === "luisa"
+      ? "Cata, quería que esta Navidad también tuviera un pequeño recuerdo de nosotros. Me alegra mucho todo lo que hemos compartido y espero que hoy estés rodeada de cariño, tranquilidad y cosas bonitas."
+      : `${persona.nombre}, espero que esta Navidad te regale tranquilidad, cariño y momentos que merezcan quedarse en la memoria.`
+    : destinataria === "luisa"
+      ? "Cata, empieza un año nuevo y me alegra que una parte de este año haya sido coincidir contigo. Ojalá sigamos sumando momentos, planes espontáneos y razones para sonreír."
+      : `${persona.nombre}, un nuevo capítulo empieza. Gracias por formar parte de este año y por todo lo bonito que todavía puede venir.`;
 
   const message = crearElemento("p", "celebration-message", mensajePersonal);
 
@@ -1924,7 +2492,9 @@ function mostrarCelebracion(tipo) {
     "p",
     "celebration-message",
     esNavidad
-      ? "Que esta noche esté llena de calma, cariño y momentos que merezcan quedarse."
+      ? destinataria === "luisa"
+        ? "No hace falta que esta historia sea perfecta para que me guste lo que estamos viviendo. Feliz Navidad."
+        : "Que esta noche esté llena de calma, cariño y momentos que merezcan quedarse."
       : persona.mensajeFinal
   );
 
