@@ -1030,6 +1030,21 @@ regalos.luisa[2] = {
   ]
 };
 
+/* =========================================================
+   DÍA 3. UN ANTOJO EN T4
+========================================================= */
+
+establecerRegaloLuisa(
+  3,
+  "Una parada dulce en Mallplaza",
+  "Hay antojos que ya tienen dirección. Este me parece una buena excusa para compartir un rato contigo y pedir algo rico.",
+  {
+    tipo: "cupon",
+    contenido: "Un batido de fresa con bolitas de melocotón",
+    descripcion: "Canjeable por una visita a T4 en Mallplaza. Tú eliges el día; yo pongo la compañía.",
+    nota: "Válido cuando se nos antoje."
+  }
+);
 
 /* =========================================================
    DÍA 6. LA BIBLIOTECA
@@ -1125,6 +1140,21 @@ regalos.luisa[25] = {
   ]
 };
 
+/* =========================================================
+   DÍA 27. UN DETALLE FLORAL
+========================================================= */
+
+establecerRegaloLuisa(
+  27,
+  "Las flores correctas",
+  "Hay detalles que se eligen mejor cuando uno presta atención. Este ya tiene una elección bastante clara.",
+  {
+    tipo: "cupon",
+    contenido: "Unos tulipanes para ti",
+    descripcion: "Un pequeño detalle para alegrarte el día, elegido pensando en tus flores favoritas.",
+    nota: "Canjeable cuando quieras."
+  }
+);
 
 /* =========================================================
    DÍA 28. LOS RECUERDOS FRENTE AL ESPEJO
