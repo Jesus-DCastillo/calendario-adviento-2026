@@ -1020,6 +1020,57 @@ function establecerRegaloLuisa(dia, titulo, texto, tipoContenido) {
 
 
 /* =========================================================
+   DÍA 1. ANTES DE ABRIR EL PRIMER CAPÍTULO
+========================================================= */
+
+regalos.luisa[1] = {
+  titulo: "Antes de abrir el primer capítulo",
+
+  elementos: [
+
+    // 1. CARTA DE BIENVENIDA
+    {
+      tipo: "carta",
+      contenido:
+        "Hola, Cata.\n\n" +
+        "No sabía muy bien cómo empezar esto, así que decidí hacerlo de una forma distinta: prepararte 31 pequeñas sorpresas para diciembre.\n\n" +
+        "La idea nació porque, desde abril, hemos ido acumulando conversaciones, risas, planes, miradas y momentos que me pareció bonito guardar de alguna manera.\n\n" +
+        "No es un intento de resumir lo que somos ni de adelantar lo que podríamos llegar a ser. Tampoco necesitas encontrarle un significado oculto a cada detalle. Simplemente quería hacer algo que fuera tuyo y que te recordara que disfruto mucho coincidir contigo.\n\n" +
+        "Así que preparé este pequeño recorrido. Espero que te guste tanto descubrirlo como a mí me gustó pensarlo."
+    },
+
+    // 2. UNA FOTOGRAFÍA DE USTEDES
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LUISA}/Jesus-Luisa 12.jpeg`,
+      descripcion: "Uno de esos primeros recuerdos que quise guardar contigo"
+    },
+
+    // 3. EXPLICACIÓN DEL RECORRIDO
+    {
+      tipo: "encabezado",
+      contenido: "¿Qué encontrarás por aquí?"
+    },
+    {
+      tipo: "texto",
+      contenido:
+        "Durante los próximos 31 días encontrarás un poquito de todo: fotografías, recuerdos, mensajes, canciones, pequeños detalles y algunos planes pendientes.\n\n" +
+        "Hay días pensados para recordar momentos que ya vivimos; otros, para sacarte una sonrisa; y alguno que otro quizá te sorprenda un poquito.\n\n" +
+        "No tienes que abrirlos todos de una vez. La gracia está en descubrir una pequeña parte de esta historia cada día."
+    },
+
+    // 4. FRASE FINAL
+    {
+      tipo: "cita",
+      contenido:
+        "Y si abril fue el comienzo de esta casualidad, diciembre puede ser una bonita forma de recordar cuánto nos hemos reído desde entonces."
+    }
+
+  ]
+};
+
+
+/* =========================================================
    DÍA 2. EL RECUERDO DEL CABELLO
 ========================================================= */
 
