@@ -95,7 +95,6 @@ body.theme-laura {
   --shadow-strong: 0 25px 60px #9D607A20;
 }
 
-
 /* =========================================================
    04. IDENTIDAD VISUAL: LUISA
 ========================================================= */
@@ -106,7 +105,7 @@ body.theme-luisa {
   --surface-soft: #352940;
 
   --primary: #C8A9F0;
-  --secondary: #A58AC9;
+  --secondary: #E6B9D0;
   --accent: #D6B56D;
 
   --text: #FAF5FF;
@@ -117,9 +116,8 @@ body.theme-luisa {
 
   --border: #B69AD8;
 
-  --cover-glow: #D6B56D25;
+  --cover-glow: #A9C9F535;
 }
-
 
 /* =========================================================
    05. REINICIO Y CONFIGURACIÓN GLOBAL
@@ -1685,3 +1683,11 @@ a:focus-visible {
   object-fit: contain;
 }
 
+/* =========================================================
+   30. DETALLES AZULES: CATA
+========================================================= */
+
+.theme-luisa .calendar-decoration,
+.theme-luisa .instruction-icon {
+  color: #A9C9F5;
+}
