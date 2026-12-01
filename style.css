@@ -1660,3 +1660,28 @@ a:focus-visible {
 /* =========================================================
    FIN DEL SISTEMA VISUAL
 ========================================================= */
+
+
+/* =========================================================
+   29. AJUSTE DE FOTOGRAFÍAS HORIZONTALES
+========================================================= */
+
+/* Fotografías individuales: día 11 */
+
+.gift-photo {
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+
+  object-fit: contain;
+}
+
+/* Fotografías de galería: día 18 */
+
+.gift-gallery img {
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
