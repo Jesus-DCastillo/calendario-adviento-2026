@@ -369,7 +369,17 @@ a:focus-visible {
 .theme-luisa .cover-art {
   border-radius: 20px;
   border-color: var(--accent);
-  transform: rotate(-3deg);
+  animation: coverFloatLuisa 5s ease-in-out infinite;
+}
+
+@keyframes coverFloatLuisa {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
 }
 
 
@@ -1690,4 +1700,24 @@ a:focus-visible {
 .theme-luisa .calendar-decoration,
 .theme-luisa .instruction-icon {
   color: #A9C9F5;
+}
+/* =========================================================
+   31. ACENTOS AZULES: CATA
+========================================================= */
+
+.theme-luisa .calendar-eyebrow,
+.theme-luisa .music-icon {
+  color: #A9C9F5;
+}
+
+.theme-luisa .progress-fill {
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    #A9C9F5
+  );
+}
+
+.theme-luisa .gift-quote {
+  border-left-color: #A9C9F5;
 }
