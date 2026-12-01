@@ -878,13 +878,13 @@ function obtenerCupon(personaId, dia) {
     ],
 
     luisa: [
-      "Una conversación sin límite de tiempo",
-      "Una salida interesante",
-      "Un café y buenas preguntas",
-      "Una tarde de risas",
-      "Un plan inesperado",
-      "Una nueva anécdota"
-    ]
+  "Una conversación sin límite de tiempo",
+  "Una salida interesante",
+  "Una pizza en Jeno's",
+  "Una tarde de risas",
+  "Un plan inesperado",
+  "Un paseo con Dobby"
+]
 
   };
 
@@ -901,6 +901,14 @@ function obtenerDescripcionCupon(personaId, dia) {
 
   if (personaId === "laura") {
     return "Una invitación a recuperar nuestros planes y disfrutar de una buena compañía.";
+  }
+
+  if (personaId === "luisa" && dia === 15) {
+    return "En Jeno's: pizza de pepperoni o de ibéricos. La elección queda para el antojo del día.";
+  }
+
+  if (personaId === "luisa" && dia === 30) {
+    return "Una caminata con Dobby y tiempo para hablar de cualquier cosa, sin afanes.";
   }
 
   return "Una oportunidad para seguir conversando y descubrir qué otras coincidencias aparecen.";
