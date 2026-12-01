@@ -212,7 +212,7 @@ $("#login-description").textContent =
 */
 
 const CONFIG = {
-  modoPrueba: true,
+  modoPrueba: false,
   anio: 2026,
   mes: 12,
   dias: 31
