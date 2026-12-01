@@ -1203,19 +1203,18 @@ estilosFotosLuisa.textContent = `
     width: 100%;
     max-width: 100%;
     height: auto;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 14px;
     box-shadow: 0 8px 24px rgba(30, 20, 40, .12);
   }
 
   .gift-gallery img {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
   }
 
   .gift-photo {
     margin: 18px auto;
     max-height: 480px;
-    object-fit: contain;
   }
 
   @media (max-width: 420px) {
