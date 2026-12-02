@@ -991,7 +991,7 @@ const regalos = {
 
 /*
   Todas las fotografías están dentro de:
-  assets/luisa/fotos/
+  assets/luisa/
 
   Todas utilizan extensión .jpeg.
 */
@@ -1071,23 +1071,60 @@ regalos.luisa[1] = {
 
 
 /* =========================================================
-   DÍA 2. EL RECUERDO DEL CABELLO
+   DÍA 2. EXPEDIENTE: CATA
 ========================================================= */
 
 regalos.luisa[2] = {
-  titulo: "Una de mis distracciones favoritas",
-  elementos: [
-    {
-      tipo: "texto",
-      contenido: "Hay momentos en los que no hace falta hacer demasiado. A veces basta con estar cerca, compartir el silencio y encontrar pequeñas formas de demostrar cariño."
-    },
-    {
-      tipo: "foto",
-      contenido: `${RUTA_LUISA}/Jesus-Luisa 12.jpeg`,
-      descripcion: "Un momento mientras jugaba con tu cabello"
-    }
-  ]
+    titulo: "Expediente: Cata",
+    elementos: [
+        {
+            tipo: "encabezado",
+            contenido: "ARCHIVO CONFIDENCIAL · EXP. 002"
+        },
+        {
+            tipo: "foto",
+            contenido: `${RUTA_LUISA}/ficha-cata.png`,
+            descripcion: "Retrato oficial del expediente de Cata"
+        },
+        {
+            tipo: "texto",
+            contenido: "PERSONAJE: Cata\nCLASIFICACIÓN: Extraordinariamente interesante\nESTADO: Investigación en curso."
+        },
+        {
+            tipo: "encabezado",
+            contenido: "Habilidades detectadas"
+        },
+        {
+            tipo: "texto",
+            contenido: "✦ Robarme la atención: 100/100\n✦ Hacerme sonreír: 95/100\n✦ Darme curiosidad: ∞/100\n✦ Aparecer en mis pensamientos sin previo aviso: habilidad pasiva."
+        },
+        {
+            tipo: "encabezado",
+            contenido: "HABILIDAD DESBLOQUEADA"
+        },
+        {
+            tipo: "cita",
+            contenido: "ROBARME LA ATENCIÓN"
+        },
+        {
+            tipo: "texto",
+            contenido: "Efecto pasivo: puede distraer a Jesús incluso cuando no está intentando hacerlo. No requiere activación y aparentemente no tiene tiempo de espera."
+        },
+        {
+            tipo: "encabezado",
+            contenido: "Observación del investigador"
+        },
+        {
+            tipo: "cita",
+            contenido: "Se recomienda pasar más tiempo con esta persona. La investigación continúa."
+        },
+        {
+            tipo: "texto",
+            contenido: "Después de un análisis bastante poco objetivo, he llegado a algunas conclusiones sobre ti.\n\nTienes varias habilidades curiosas: puedes hacer que una conversación cualquiera se vuelva mi parte favorita del día, conseguir que me quede pensando en ti cuando menos lo espero y, aparentemente, distraerme con una facilidad preocupante.\n\nTodavía estoy descubriendo algunas de tus habilidades, así que este expediente seguirá abierto.\n\nPor ahora, solo puedo confirmar una cosa: me gusta mucho tenerte en mi historia.\n\nP. D. No puedes solicitar una segunda opinión. El investigador está bastante convencido de su diagnóstico."
+        }
+    ]
 };
+
 
 /* =========================================================
    DÍA 3. UN ANTOJO EN T4
