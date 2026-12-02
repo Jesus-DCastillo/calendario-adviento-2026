@@ -1070,6 +1070,7 @@ regalos.luisa[1] = {
 };
 
 
+
 /* =========================================================
    DÍA 2. EXPEDIENTE: CATA
 ========================================================= */
@@ -1088,39 +1089,61 @@ regalos.luisa[2] = {
         },
         {
             tipo: "texto",
-            contenido: "PERSONAJE: Cata\nCLASIFICACIÓN: Extraordinariamente interesante\nESTADO: Investigación en curso."
+            contenido: "NOMBRE: Cata\nCLASIFICACIÓN: Personaje extraordinario\nESTADO: Investigación en curso."
         },
         {
             tipo: "encabezado",
-            contenido: "Habilidades detectadas"
+            contenido: "ATRIBUTOS DEL PERSONAJE"
         },
         {
             tipo: "texto",
-            contenido: "✦ Robarme la atención: 100/100\n✦ Hacerme sonreír: 95/100\n✦ Darme curiosidad: ∞/100\n✦ Aparecer en mis pensamientos sin previo aviso: habilidad pasiva."
+            contenido:
+                "Robarme la atención\n" +
+                "■■■■■■■■■■ 100/100\n\n" +
+                "Hacerme sonreír\n" +
+                "■■■■■■■■■■ 100/100\n\n" +
+                "Despertar curiosidad\n" +
+                "■■■■■■■■■■ 100/100\n\n" +
+                "Hacer especial lo cotidiano\n" +
+                "■■■■■■■■■■ 100/100\n\n" +
+                "Dejarme pensando\n" +
+                "■■■■■■■■■■ 100/100"
         },
         {
             tipo: "encabezado",
-            contenido: "HABILIDAD DESBLOQUEADA"
+            contenido: "HABILIDAD ESPECIAL DESBLOQUEADA"
         },
         {
             tipo: "cita",
-            contenido: "ROBARME LA ATENCIÓN"
+            contenido: "EFECTO SORPRESA"
         },
         {
             tipo: "texto",
-            contenido: "Efecto pasivo: puede distraer a Jesús incluso cuando no está intentando hacerlo. No requiere activación y aparentemente no tiene tiempo de espera."
+            contenido: "Puede convertir un momento aparentemente normal en un recuerdo que merece conservarse. No necesita condiciones especiales para activarse."
         },
         {
             tipo: "encabezado",
-            contenido: "Observación del investigador"
+            contenido: "OBSERVACIÓN DEL INVESTIGADOR"
         },
         {
             tipo: "cita",
-            contenido: "Se recomienda pasar más tiempo con esta persona. La investigación continúa."
+            contenido: "Se recomienda repetir los encuentros para obtener más información."
         },
         {
             tipo: "texto",
-            contenido: "Después de un análisis bastante poco objetivo, he llegado a algunas conclusiones sobre ti.\n\nTienes varias habilidades curiosas: puedes hacer que una conversación cualquiera se vuelva mi parte favorita del día, conseguir que me quede pensando en ti cuando menos lo espero y, aparentemente, distraerme con una facilidad preocupante.\n\nTodavía estoy descubriendo algunas de tus habilidades, así que este expediente seguirá abierto.\n\nPor ahora, solo puedo confirmar una cosa: me gusta mucho tenerte en mi historia.\n\nP. D. No puedes solicitar una segunda opinión. El investigador está bastante convencido de su diagnóstico."
+            contenido: "Después de revisar los resultados, hay algo que me queda claro: todavía me faltan muchas cosas por descubrir de ti.\n\nMe gusta conocer tus ocurrencias, compartir contigo y encontrar esos pequeños momentos que, sin planearlo, terminan significando bastante.\n\nAsí que el expediente seguirá abierto. Todavía quedan demasiadas cosas por descubrir.\n\nP. D. La investigación no tiene fecha de finalización."
+        },
+        {
+            tipo: "encabezado",
+            contenido: "RESULTADO FINAL"
+        },
+        {
+            tipo: "cita",
+            contenido: "PUNTO DÉBIL DEL INVESTIGADOR: CATA."
+        },
+        {
+            tipo: "texto",
+            contenido: "Diagnóstico: pérdida considerable de objetividad. Se descarta la posibilidad de cerrar el expediente."
         }
     ]
 };
