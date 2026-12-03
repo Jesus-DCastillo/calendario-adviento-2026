@@ -1149,21 +1149,59 @@ regalos.luisa[2] = {
 };
 
 
+
 /* =========================================================
-   DÍA 3. UN ANTOJO EN T4
+   DÍA 3. UNA FUTURA MÉDICA Y UN ANTOJO PENDIENTE
 ========================================================= */
 
-establecerRegaloLuisa(
-  3,
-  "Una parada dulce en Mallplaza",
-  "Hay antojos que ya tienen dirección. Este me parece una buena excusa para compartir un rato contigo y pedir algo rico.",
-  {
-    tipo: "cupon",
-    contenido: "Un batido de fresa con bolitas de melocotón",
-    descripcion: "Canjeable por una visita a T4 en Mallplaza. Tú eliges el día; yo pongo la compañía.",
-    nota: "Válido cuando se nos antoje."
-  }
-);
+regalos.luisa[3] = {
+    titulo: "Una celebración para ti",
+    elementos: [
+        {
+            tipo: "encabezado",
+            contenido: "3 DE DICIEMBRE · DÍA DEL MÉDICO"
+        },
+        {
+            tipo: "texto",
+            contenido: "Hoy quiero hacer una pausa entre tantos turnos, pendientes, pacientes y días de estudio para celebrar algo importante: a ti."
+        },
+        {
+            tipo: "foto",
+            contenido: `${RUTA_LUISA}/feliz-dia-medico.jpeg`,
+            descripcion: "Feliz Día del Médico, Cata 💜"
+        },
+        {
+            tipo: "cita",
+            contenido: "A la futura médica que ya está dejando huella."
+        },
+        {
+            tipo: "texto",
+            contenido: "Sé que el camino de Medicina no ha sido precisamente sencillo. Detrás de ese uniforme hay madrugadas, cansancio, sacrificios, aprendizajes y muchísimas cosas que probablemente solo tú sabes cuánto te han costado.\n\nEstás llegando al final de una etapa enorme: el internado. Y muy pronto comenzará otra aventura, el rural, con nuevos lugares, pacientes, retos y experiencias que seguramente te harán crecer muchísimo.\n\nNo quiero adelantarte todos los desafíos que vienen, pero sí recordarte que vale la pena reconocer todo lo que has conseguido hasta aquí.\n\nEspero que nunca pierdas esa curiosidad por aprender ni las ganas de convertirte en la médica que quieres ser.\n\nHoy la felicitación es para ti. Por todo lo que has recorrido y por todo lo que todavía te espera.\n\n¡Feliz Día del Médico, Cata! 💜"
+        },
+        {
+            tipo: "encabezado",
+            contenido: "Y PORQUE TODA CELEBRACIÓN MERECE ALGO DULCE..."
+        },
+        {
+            tipo: "cita",
+            contenido: "BONO DE RECUPERACIÓN POST-TURNO"
+        },
+        {
+            tipo: "texto",
+            contenido: "Indicación médica: hacer una pausa, olvidarse un rato de las obligaciones y disfrutar de algo rico."
+        },
+        {
+            tipo: "cupon",
+            contenido: "Un batido de fresa con bolitas de melocotón",
+            descripcion: "Canjeable por una visita a T4 en Mallplaza. Tú eliges el día; yo pongo la compañía.",
+            nota: "Válido cuando se nos antoje. No requiere fórmula médica."
+        },
+        {
+            tipo: "texto",
+            contenido: "P. D. Este tratamiento no tiene contraindicaciones conocidas, salvo que puede generar ganas de repetir."
+        }
+    ]
+};
 
 /* =========================================================
    DÍA 6. LA BIBLIOTECA
