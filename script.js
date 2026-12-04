@@ -1379,6 +1379,79 @@ estilosFotosLuisa.textContent = `
 
 document.head.appendChild(estilosFotosLuisa);
 
+
+/* =========================================================
+   09B. PERSONALIZACIÓN EXCLUSIVA DE LAURA
+========================================================= */
+
+/*
+  Todas las fotografías de Laura estarán dentro de:
+  assets/laura/
+
+  Utiliza la extensión real de cada fotografía.
+*/
+
+const RUTA_LAURA = "assets/laura";
+
+function crearFotoLaura(archivo, descripcion) {
+  return {
+    url: `${RUTA_LAURA}/${archivo}`,
+    descripcion
+  };
+}
+
+function establecerRegaloLaura(dia, titulo, texto, tipoContenido) {
+  regalos.laura[dia] = {
+    titulo,
+    elementos: [
+      {
+        tipo: "texto",
+        contenido: texto
+      },
+      tipoContenido
+    ]
+  };
+}
+
+
+/* =========================================================
+   DÍA 4. UNA TRADICIÓN DE CUATRO PATAS
+========================================================= */
+
+regalos.laura[4] = {
+  titulo: "Una tradición de cuatro patas",
+  elementos: [
+    {
+      tipo: "texto",
+      contenido: "Creo que hay planes que no necesitan demasiado para convertirse en buenos recuerdos. A veces basta con salir a caminar, conversar un rato y tener a dos acompañantes que seguramente disfrutan más del paseo que nosotros."
+    },
+    {
+      tipo: "foto",
+      contenido: `${RUTA_LAURA}/caminata.jpeg`,
+      descripcion: "Uno de esos lugares que ya forman parte de nuestros recuerdos"
+    },
+    {
+      tipo: "cita",
+      contenido: "Pater, Arthur y nosotros: un equipo bastante particular."
+    },
+    {
+      tipo: "texto",
+      contenido: "Me gusta recordar esas caminatas contigo. Entre conversaciones, vueltas sin demasiada prisa y nuestros dos compañeros de cuatro patas, terminamos teniendo una pequeña tradición que estaría bueno repetir."
+    },
+    {
+      tipo: "encabezado",
+      contenido: "TRADICIONES PENDIENTES"
+    },
+    {
+      tipo: "cita",
+      contenido: "Más caminatas, más conversaciones y más aventuras para Pater y Arthur."
+    }
+  ]
+};
+
+
+
+
 /* =========================================================
    10. ELEMENTOS DINÁMICOS DE LOS REGALOS
 ========================================================= */
