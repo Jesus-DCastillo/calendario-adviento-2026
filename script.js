@@ -1224,6 +1224,61 @@ regalos.luisa[6] = {
 
 
 /* =========================================================
+   DÍA 7. UNA LUZ POR NOSOTROS
+   NOCHE DE LAS VELITAS · CATA
+========================================================= */
+
+regalos.luisa[7] = {
+    titulo: "Una luz por nosotros",
+    elementos: [
+
+        {
+            tipo: "velitas",
+
+            subtitulo: "7 DE DICIEMBRE · NOCHE DE LAS VELITAS",
+
+            titulo: "Tres luces, tres deseos",
+
+            introduccion:
+                "Esta noche quiero compartir contigo tres pequeños deseos. Enciende cada velita para descubrirlos.",
+
+            deseos: [
+
+                {
+                    titulo: "Por tus sueños",
+                    texto:
+                        "Que nunca te falten motivos para perseguir todo eso que sueñas. Que cada esfuerzo te acerque a la persona que quieres ser."
+                },
+
+                {
+                    titulo: "Por tu felicidad",
+                    texto:
+                        "Que tengas días tranquilos, personas bonitas cerca y muchas razones para sonreír. Incluso en los días difíciles, que nunca te falte una luz."
+                },
+
+                {
+                    titulo: "Por nosotros",
+                    texto:
+                        "Que sigamos coincidiendo, compartiendo momentos y encontrando nuevas razones para disfrutar de esta historia."
+                }
+
+            ],
+
+            tituloFinal: "Y un deseo para esta noche...",
+
+            mensajeFinal:
+                "Que te sientas bienvenida, querida y feliz de estar aquí. Me alegra poder compartir esta noche contigo y que también puedas compartirla con mi familia.",
+
+            firma:
+                "Feliz Día de las Velitas, Cata. 💜"
+
+        }
+
+    ]
+};
+
+
+/* =========================================================
    DÍA 9. LOS PERRITOS
 ========================================================= */
 
@@ -1575,9 +1630,503 @@ function crearReproductor(enlace, tipo) {
 }
 
 
+
 /* =========================================================
    11. RENDERIZADOR DE ELEMENTOS
 ========================================================= */
+
+
+/* ---------------------------------------------------------
+   EXPERIENCIA INTERACTIVA: DÍA DE LAS VELITAS
+--------------------------------------------------------- */
+
+function crearExperienciaVelitas(elemento) {
+
+  // Agregar estilos una sola vez
+  if (!document.getElementById("estilos-velitas")) {
+
+    const estilos = document.createElement("style");
+    estilos.id = "estilos-velitas";
+
+    estilos.textContent = `
+      .velitas-experiencia {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 28px 16px;
+        margin: 20px 0;
+        overflow: hidden;
+        text-align: center;
+        color: #f8edf8;
+        border-radius: 22px;
+        background:
+          radial-gradient(ellipse at 50% 25%, rgba(151, 105, 178, .25), transparent 65%),
+          linear-gradient(160deg, #171321, #24172e 65%, #171321);
+        border: 1px solid rgba(220, 190, 235, .2);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+      }
+
+      .velitas-superior {
+        color: #e7c98d;
+        font-size: .72rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .velitas-titulo {
+        color: #fff5ff;
+        font-family: inherit;
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        margin: 0 0 12px;
+      }
+
+      .velitas-intro {
+        max-width: 440px;
+        margin: 0 auto 25px;
+        color: #e2d6e8;
+        line-height: 1.65;
+        font-size: .95rem;
+      }
+
+      .velitas-instruccion {
+        color: #d9bde7;
+        font-size: .82rem;
+        margin-bottom: 25px;
+      }
+
+      .velitas-escenario {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: clamp(14px, 5vw, 32px);
+        padding: 15px 0 25px;
+      }
+
+      .velita-boton {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 8px 5px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: #eadced;
+        min-width: 65px;
+        transition: transform .25s ease, opacity .25s ease;
+      }
+
+      .velita-boton:disabled {
+        cursor: default;
+        opacity: .55;
+      }
+
+      .velita-boton:not(:disabled):hover {
+        transform: translateY(-5px);
+      }
+
+      .velita-boton:focus-visible {
+        outline: 2px solid #f2d69b;
+        outline-offset: 5px;
+        border-radius: 12px;
+      }
+
+      .velita-figura {
+        position: relative;
+        width: 43px;
+        height: 91px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+      }
+
+      .velita-llama {
+        position: absolute;
+        top: -3px;
+        width: 17px;
+        height: 25px;
+        opacity: 0;
+        transform: scale(.2);
+        border-radius: 70% 30% 60% 40%;
+        background: linear-gradient(to top, #ff9b39, #ffe9a3 75%);
+        box-shadow: 0 0 12px #ffbd59, 0 0 28px rgba(255, 174, 72, .7);
+        transition: opacity .5s ease, transform .5s ease;
+        transform-origin: bottom center;
+      }
+
+      .velita-llama::after {
+        content: "";
+        position: absolute;
+        width: 7px;
+        height: 12px;
+        left: 5px;
+        top: 7px;
+        border-radius: 50%;
+        background: #fff9dc;
+      }
+
+      .velita-cuerpo {
+        width: 39px;
+        height: 67px;
+        position: relative;
+        border-radius: 7px 7px 5px 5px;
+        background: linear-gradient(90deg, #a98ac2, #e6cce9 48%, #9b78b3);
+        box-shadow: inset 0 -5px 9px rgba(69, 39, 83, .2);
+      }
+
+      .velita-cuerpo::before {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        border-radius: 50%;
+        background: #e9d7ed;
+      }
+
+      .velita-cuerpo::after {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 18px;
+        width: 3px;
+        height: 9px;
+        border-radius: 3px;
+        background: #554052;
+      }
+
+      .velita-boton.encendida .velita-llama {
+        opacity: 1;
+        transform: scale(1);
+        animation: velita-bailar 1.5s ease-in-out infinite alternate;
+      }
+
+      .velita-boton.encendida {
+        opacity: 1;
+      }
+
+      .velita-numero {
+        font-size: .75rem;
+        letter-spacing: 1px;
+        color: #e5c8ed;
+      }
+
+      .velitas-deseo {
+        display: none;
+        max-width: 430px;
+        margin: 8px auto 18px;
+        padding: 19px 17px;
+        border: 1px solid rgba(228, 194, 147, .25);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, .055);
+        animation: velita-aparecer .7s ease both;
+      }
+
+      .velitas-deseo.visible {
+        display: block;
+      }
+
+      .velitas-deseo-titulo {
+        color: #e9c995;
+        font-size: .78rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+
+      .velitas-deseo-texto {
+        color: #fff4ff;
+        font-size: .96rem;
+        line-height: 1.7;
+        margin: 0;
+      }
+
+      .velitas-progreso {
+        color: #cbb5d5;
+        font-size: .75rem;
+        margin: 15px 0 0;
+      }
+
+      .velitas-final {
+        display: none;
+        margin: 25px auto 0;
+        max-width: 440px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(230, 201, 141, .3);
+        animation: velita-aparecer 1.2s ease both;
+      }
+
+      .velitas-final.visible {
+        display: block;
+      }
+
+      .velitas-final-titulo {
+        color: #edce99;
+        font-size: .8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 13px;
+      }
+
+      .velitas-final-texto {
+        color: #fff5ff;
+        font-size: 1.02rem;
+        line-height: 1.8;
+        margin: 0;
+      }
+
+      .velitas-firma {
+        color: #e5c0ed;
+        margin-top: 16px;
+        font-size: .9rem;
+      }
+
+      @keyframes velita-bailar {
+        from { transform: rotate(-5deg) scale(1); }
+        to { transform: rotate(5deg) scale(1.08); }
+      }
+
+      @keyframes velita-aparecer {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (max-width: 380px) {
+        .velitas-experiencia {
+          padding: 24px 10px;
+        }
+
+        .velita-figura {
+          transform: scale(.9);
+        }
+
+        .velitas-escenario {
+          gap: 9px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .velita-boton,
+        .velitas-deseo,
+        .velitas-final,
+        .velita-llama {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    `;
+
+    document.head.appendChild(estilos);
+  }
+
+
+  // Contenedor principal
+  const contenedor = document.createElement("section");
+  contenedor.className = "velitas-experiencia";
+
+  // Encabezado
+  const superior = crearElemento(
+    "div",
+    "velitas-superior",
+    elemento.subtitulo || "7 DE DICIEMBRE · NOCHE DE LAS VELITAS"
+  );
+
+  const titulo = crearElemento(
+    "h2",
+    "velitas-titulo",
+    elemento.titulo || "Una luz por nosotros"
+  );
+
+  const introduccion = crearElemento(
+    "p",
+    "velitas-intro",
+    elemento.introduccion ||
+    "Esta noche quiero compartir contigo tres pequeños deseos. Enciende cada velita para descubrirlos."
+  );
+
+  const instruccion = crearElemento(
+    "p",
+    "velitas-instruccion",
+    "Toca la primera velita para comenzar."
+  );
+
+  contenedor.appendChild(superior);
+  contenedor.appendChild(titulo);
+  contenedor.appendChild(introduccion);
+  contenedor.appendChild(instruccion);
+
+
+  // Escenario de las tres velitas
+  const escenario = document.createElement("div");
+  escenario.className = "velitas-escenario";
+
+  // Área donde aparece cada deseo
+  const areaDeseo = document.createElement("div");
+  areaDeseo.className = "velitas-deseo";
+  areaDeseo.setAttribute("aria-live", "polite");
+
+  const deseoTitulo = crearElemento(
+    "h3",
+    "velitas-deseo-titulo",
+    ""
+  );
+
+  const deseoTexto = crearElemento(
+    "p",
+    "velitas-deseo-texto",
+    ""
+  );
+
+  areaDeseo.appendChild(deseoTitulo);
+  areaDeseo.appendChild(deseoTexto);
+
+
+  // Indicador de progreso
+  const progreso = crearElemento(
+    "p",
+    "velitas-progreso",
+    "0 de 3 velitas encendidas"
+  );
+
+
+  // Mensaje final
+  const final = document.createElement("div");
+  final.className = "velitas-final";
+  final.setAttribute("aria-live", "polite");
+
+  const finalTitulo = crearElemento(
+    "div",
+    "velitas-final-titulo",
+    elemento.tituloFinal || "Un último deseo"
+  );
+
+  const finalTexto = crearElemento(
+    "p",
+    "velitas-final-texto",
+    elemento.mensajeFinal || ""
+  );
+
+  const firma = crearElemento(
+    "p",
+    "velitas-firma",
+    elemento.firma || "Feliz Noche de las Velitas, Cata. 💜"
+  );
+
+  final.appendChild(finalTitulo);
+  final.appendChild(finalTexto);
+  final.appendChild(firma);
+
+
+  // Deseos configurados
+  const deseos = elemento.deseos || [];
+
+  let encendidas = 0;
+
+  deseos.slice(0, 3).forEach((deseo, indice) => {
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "velita-boton";
+    boton.disabled = indice !== 0;
+    boton.setAttribute("aria-label", `Encender velita ${indice + 1}`);
+    boton.setAttribute("aria-pressed", "false");
+
+    const figura = document.createElement("span");
+    figura.className = "velita-figura";
+    figura.setAttribute("aria-hidden", "true");
+
+    const llama = document.createElement("span");
+    llama.className = "velita-llama";
+
+    const cuerpo = document.createElement("span");
+    cuerpo.className = "velita-cuerpo";
+
+    figura.appendChild(llama);
+    figura.appendChild(cuerpo);
+
+    const numero = crearElemento(
+      "span",
+      "velita-numero",
+      `VELITA ${indice + 1}`
+    );
+
+    boton.appendChild(figura);
+    boton.appendChild(numero);
+
+    boton.addEventListener("click", () => {
+
+      if (indice !== encendidas) return;
+
+      boton.classList.add("encendida");
+      boton.disabled = true;
+      boton.setAttribute("aria-pressed", "true");
+
+      // Revelar el deseo correspondiente
+      deseoTitulo.textContent = deseo.titulo || `Deseo ${indice + 1}`;
+      deseoTexto.textContent = deseo.texto || "";
+
+      areaDeseo.classList.remove("visible");
+
+      // Reiniciar animación de entrada
+      void areaDeseo.offsetWidth;
+
+      areaDeseo.classList.add("visible");
+
+      encendidas++;
+
+      progreso.textContent =
+        `${encendidas} de 3 velitas encendidas`;
+
+      if (encendidas < 3) {
+
+        instruccion.textContent =
+          "Hay otro deseo esperando. Enciende la siguiente velita.";
+
+        // Habilitar la siguiente vela
+        const siguiente = escenario.children[encendidas];
+
+        if (siguiente) {
+          siguiente.disabled = false;
+        }
+
+      } else {
+
+        instruccion.textContent =
+          "Las tres luces ya están encendidas.";
+
+        final.classList.add("visible");
+
+        progreso.textContent =
+          "Tres velitas, tres deseos y una noche especial.";
+
+        final.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest"
+        });
+
+      }
+
+    });
+
+    escenario.appendChild(boton);
+
+  });
+
+
+  contenedor.appendChild(escenario);
+  contenedor.appendChild(areaDeseo);
+  contenedor.appendChild(progreso);
+  contenedor.appendChild(final);
+
+  return contenedor;
+}
+
+
+/* ---------------------------------------------------------
+   RENDERIZADOR GENERAL
+--------------------------------------------------------- */
 
 function renderizarElemento(elemento) {
 
@@ -1762,6 +2311,15 @@ function renderizarElemento(elemento) {
         );
 
       }
+
+    }
+
+
+    /* NUEVO TIPO DE ELEMENTO */
+
+    case "velitas": {
+
+      return crearExperienciaVelitas(elemento);
 
     }
 
