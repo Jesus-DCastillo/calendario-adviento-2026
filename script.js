@@ -1504,6 +1504,150 @@ regalos.laura[4] = {
   ]
 };
 
+/* =========================================================
+   DÍA 7. TRES LUCES, MUCHOS MOMENTOS
+   NOCHE DE LAS VELITAS · LAURA
+========================================================= */
+
+regalos.laura[7] = {
+    titulo: "Una noche para pedir deseos",
+
+    elementos: [
+
+        {
+            tipo: "velitas",
+
+            subtitulo: "7 DE DICIEMBRE · NOCHE DE LAS VELITAS",
+
+            titulo: "Tres luces, tres deseos",
+
+            introduccion:
+                "A veces las personas llegan a nuestra vida de maneras inesperadas y terminan haciendo más bonitos algunos momentos. Hoy quiero dedicarte tres deseos.",
+
+            deseos: [
+
+                {
+                    titulo: "Por tus sueños",
+                    texto:
+                        "Que tengas la oportunidad de cumplir todo eso que te propones. Que nunca te falten motivación, valentía y razones para sentirte orgullosa de lo que vas construyendo."
+                },
+
+                {
+                    titulo: "Por los momentos felices",
+                    texto:
+                        "Que nunca falten los planes espontáneos, las buenas conversaciones, las películas, las caminatas y esos pequeños momentos que terminan convirtiéndose en grandes recuerdos."
+                },
+
+                {
+                    titulo: "Por las personas que quieres",
+                    texto:
+                        "Que siempre tengas cerca personas que te quieran bonito, que te acompañen y que hagan más llevaderos los días difíciles. Y que Pater y Arthur sigan siendo protagonistas de muchas aventuras."
+                }
+
+            ],
+
+            tituloFinal: "Y para cerrar esta noche...",
+
+            mensajeFinal:
+                "Espero que esta noche te recuerde que siempre hay motivos para agradecer, sonreír y esperar cosas bonitas. Me alegra haber coincidido contigo y espero que sigamos compartiendo muchos momentos especiales.",
+
+            firma:
+                "Feliz Día de las Velitas, Laura. ✨"
+
+        }
+
+    ]
+};
+
+
+/* =========================================================
+   09C. PERSONALIZACIÓN EXCLUSIVA DE MILENA
+========================================================= */
+
+/*
+  Todas las fotografías están dentro de:
+  assets/milena/
+
+  Todas utilizan extensión .jpeg.
+*/
+
+const RUTA_MILENA = "assets/milena";
+
+function crearFotoMilena(archivo, descripcion) {
+  return {
+    url: `${RUTA_MILENA}/${archivo}`,
+    descripcion
+  };
+}
+
+function establecerRegaloMilena(dia, titulo, texto, tipoContenido) {
+  regalos.milena[dia] = {
+    titulo,
+    elementos: [
+      {
+        tipo: "texto",
+        contenido: texto
+      },
+      tipoContenido
+    ]
+  };
+}
+
+
+/* =========================================================
+   DÍA 7. TRES LUCES, UNA AMISTAD
+   NOCHE DE LAS VELITAS · MILENA
+========================================================= */
+
+regalos.milena[7] = {
+  titulo: "Tres luces para nuestra historia",
+
+  elementos: [
+
+    {
+      tipo: "velitas",
+
+      subtitulo: "7 DE DICIEMBRE · NOCHE DE LAS VELITAS",
+
+      titulo: "Tres luces, tres deseos",
+
+      introduccion:
+        "Hay amistades que terminan siendo parte importante de nuestra historia. Hoy quiero dedicarte tres pequeños deseos.",
+
+      deseos: [
+
+        {
+          titulo: "Por todo lo que hemos vivido",
+          texto:
+            "Que nunca perdamos la capacidad de recordar con una sonrisa todo lo que comenzó en primer semestre. Hemos cambiado bastante desde entonces, y qué bonito haber coincidido en el camino."
+        },
+
+        {
+          titulo: "Por todo lo que viene",
+          texto:
+            "Que se cumplan tus proyectos, que alcances tus metas y que nunca te falten fuerzas para afrontar lo que venga. Te esperan muchas cosas buenas."
+        },
+
+        {
+          titulo: "Por nuestra amistad",
+          texto:
+            "Que sigamos acumulando historias, conversaciones, risas y anécdotas que algún día recordemos diciendo: ¿te acuerdas de cuando...? Ojalá esta amistad nos acompañe durante muchos años."
+        }
+
+      ],
+
+      tituloFinal: "Un último deseo...",
+
+      mensajeFinal:
+        "Que esta noche esté llena de tranquilidad, alegría y buenos momentos. Gracias por ser parte de tantos capítulos de mi vida. Espero que la vida nos permita compartir muchos más.",
+
+      firma:
+        "Feliz Día de las Velitas, Milena. ✨"
+
+    }
+
+  ]
+};
 
 
 
