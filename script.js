@@ -2959,23 +2959,25 @@ function mostrarNotificacion(mensaje) {
    19. ACTUALIZACIÓN DE FECHAS
 ========================================================= */
 
-/*
-  Recalcula las puertas y el progreso cuando la página
-  vuelve a estar visible.
+let fechaVista = JSON.stringify(obtenerFechaColombia());
 
-  No utiliza el reloj del servidor.
-*/
+function revisarFecha() {
+  const hoy = JSON.stringify(obtenerFechaColombia());
 
-document.addEventListener("visibilitychange", () => {
-
-  if (!document.hidden) {
-
+  if (hoy !== fechaVista) {
+    fechaVista = hoy;
     construirCalendario();
     actualizarProgreso();
-
   }
 
+  revisarCelebracionPorFecha();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) revisarFecha();
 });
+
+setInterval(revisarFecha, 15000);
 
 
 
@@ -3656,16 +3658,6 @@ function revisarCelebracionPorFecha() {
     );
   }
 }
-
-
-/* ---------------------------------------------------------
-   20.8. COMPROBACIÓN AUTOMÁTICA
---------------------------------------------------------- */
-
-window.setInterval(
-  revisarCelebracionPorFecha,
-  15000
-);
 
 
 /* =========================================================
