@@ -1790,7 +1790,7 @@ animation: none;
 /* Entrada progresiva */
 
 .door.door-reveal {
-  animation: door-arrive .75s cubic-bezier(.2,.75,.25,1) both;
+  animation: door-arrive .75s cubic-bezier(.2,.75,.25,1) backwards;
   animation-delay: calc(var(--door-index) * 38ms);
 }
 
