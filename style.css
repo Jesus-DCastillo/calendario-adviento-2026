@@ -1801,12 +1801,10 @@ animation: none;
   }
 
   70% {
-    opacity: 1;
     transform: translateY(-3px) rotateX(2deg) scale(1.015);
   }
 
   100% {
-    opacity: 1;
     transform: translateY(0) rotateX(0) scale(1);
   }
 }
