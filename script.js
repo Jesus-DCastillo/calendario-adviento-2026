@@ -3399,6 +3399,83 @@ const mensajesCelebracion = {
 /* ---------------------------------------------------------
    20.5. CELEBRACIÓN + MINIJUEGO DE CAPTURA DE GENGAR
 --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   20.4.9. GENGAR ACOMPAÑANTE PERMANENTE
+--------------------------------------------------------- */
+
+function claveGengarCapturado() {
+  return `gengar-capturado-${destinataria}`;
+}
+
+function gengarEstaCapturado() {
+  try {
+    return localStorage.getItem(claveGengarCapturado()) === "true";
+  } catch (error) {
+    return false;
+  }
+}
+
+function guardarCapturaGengar() {
+  try {
+    localStorage.setItem(claveGengarCapturado(), "true");
+  } catch (error) {
+    console.warn("No se pudo guardar la captura de Gengar.", error);
+  }
+}
+
+function crearAcompananteGengar() {
+  if (!gengarEstaCapturado()) return;
+
+  if (document.querySelector(".gengar-companion")) return;
+
+  const acompanante = document.createElement("div");
+  acompanante.className = "gengar-companion";
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "gengar-companion-button";
+  boton.setAttribute("aria-label", "Hablar con Gengar");
+  boton.setAttribute("aria-expanded", "false");
+
+  const imagen = document.createElement("img");
+  imagen.src = "assets/gengar.gif";
+  imagen.alt = "Gengar";
+  imagen.draggable = false;
+
+  imagen.onerror = () => {
+    console.warn("No se pudo cargar assets/gengar.gif");
+  };
+
+  boton.appendChild(imagen);
+
+  const dialogo = document.createElement("div");
+  dialogo.className = "gengar-companion-dialog";
+  dialogo.setAttribute("role", "status");
+  dialogo.setAttribute("aria-live", "polite");
+
+  const mensaje = document.createElement("strong");
+  mensaje.textContent = "¡Geng-ge-ge-ge-geng!";
+
+  const subtitulo = document.createElement("span");
+  subtitulo.textContent = "¡Feliz fin de año, humano! 💜";
+
+  dialogo.append(mensaje, subtitulo);
+  acompanante.append(boton, dialogo);
+
+  boton.addEventListener("click", () => {
+    const abierto = acompanante.classList.toggle("is-speaking");
+    boton.setAttribute("aria-expanded", String(abierto));
+  });
+
+  document.body.appendChild(acompanante);
+}
+
+/* Restaurar a Gengar cuando se carga el calendario. */
+
+document.addEventListener("DOMContentLoaded", () => {
+  crearAcompananteGengar();
+});
+
 
 function mostrarCelebracion(tipo) {
   if (celebracionActiva) return;
