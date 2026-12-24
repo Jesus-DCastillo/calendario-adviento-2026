@@ -2484,33 +2484,63 @@ function renderizarElemento(elemento) {
 }
 
 
+
 /* =========================================================
    12. APERTURA DE REGALOS
+   Experiencia cinematográfica · Apertura y cierre
 ========================================================= */
 
 let modalAnterior = null;
+let modalEnCierre = false;
+let temporizadorCierreModal = null;
+
+
+/* ---------------------------------------------------------
+   ABRIR REGALO
+--------------------------------------------------------- */
 
 function abrirSorpresa(dia) {
 
+  // 1. Obtener el regalo correspondiente.
   const regalo = regalos[destinataria]?.[dia];
 
+  // 2. Validar disponibilidad.
   if (!regalo) {
-    mostrarNotificacion("Esta sorpresa todavía no está disponible.");
+    mostrarNotificacion(
+      "Esta sorpresa todavía no está disponible."
+    );
     return;
   }
 
+  // 3. Validar fecha de desbloqueo.
   if (!diaDesbloqueado(dia)) {
-    mostrarNotificacion("Todavía no ha llegado el día de esta sorpresa.");
+    mostrarNotificacion(
+      "Todavía no ha llegado el día de esta sorpresa."
+    );
     return;
   }
 
+  // 4. Evitar aperturas duplicadas.
+  if (!modal.hidden) return;
+
+  // 5. Limpiar cualquier cierre pendiente.
+  if (temporizadorCierreModal !== null) {
+    window.clearTimeout(temporizadorCierreModal);
+    temporizadorCierreModal = null;
+  }
+
+  modalEnCierre = false;
+
+  // 6. Preparar encabezado.
   modalDay.textContent =
     `DÍA ${dia} · DICIEMBRE 2026`;
 
   modalTitle.textContent = regalo.titulo;
 
+  // 7. Limpiar contenido anterior.
   modalBody.replaceChildren();
 
+  // 8. Renderizar contenido del regalo.
   regalo.elementos.forEach(elemento => {
 
     const nodo = renderizarElemento(elemento);
@@ -2521,40 +2551,98 @@ function abrirSorpresa(dia) {
 
   });
 
+  // 9. Preparar mensaje final.
   if (modalFooterMessage) {
-    modalFooterMessage.textContent = persona.mensajeFinal;
+    modalFooterMessage.textContent =
+      persona.mensajeFinal;
   }
 
+  // 10. Guardar elemento que tenía el foco.
   modalAnterior = document.activeElement;
 
+  // 11. Reiniciar estados visuales.
+  modal.classList.remove(
+    "is-opening",
+    "is-closing"
+  );
+
+  // 12. Mostrar modal.
   modal.hidden = false;
 
   document.body.style.overflow = "hidden";
 
+  // 13. Reiniciar desplazamiento.
+  modal.scrollTop = 0;
+
+  if (modalContent) {
+    modalContent.scrollTop = 0;
+  }
+
+  modalBody.scrollTop = 0;
+
+  // 14. Activar animación de apertura.
+  requestAnimationFrame(() => {
+    modal.classList.add("is-opening");
+  });
+
+  // 15. Llevar el foco al botón de cierre.
   closeModalButton.focus();
 
 }
 
 
+/* ---------------------------------------------------------
+   CERRAR REGALO
+--------------------------------------------------------- */
+
 function cerrarSorpresa() {
 
-  if (modal.hidden) return;
+  // 1. Evitar cierres innecesarios o duplicados.
+  if (modal.hidden || modalEnCierre) return;
 
-  // Detener videos y canciones al cerrar el regalo.
+  modalEnCierre = true;
+
+  // 2. Detener contenido multimedia.
   modalBody.querySelectorAll("iframe").forEach(iframe => {
     iframe.src = "about:blank";
   });
 
-  modal.hidden = true;
+  // 3. Iniciar animación de cierre.
+  modal.classList.remove("is-opening");
+  modal.classList.add("is-closing");
 
-  document.body.style.overflow = "";
+  // 4. Esperar a que termine la transición.
+  temporizadorCierreModal = window.setTimeout(() => {
 
-  if (modalAnterior && typeof modalAnterior.focus === "function") {
-    modalAnterior.focus();
-  }
+    // 5. Ocultar modal.
+    modal.hidden = true;
+
+    // 6. Limpiar clases de animación.
+    modal.classList.remove(
+      "is-opening",
+      "is-closing"
+    );
+
+    // 7. Restaurar desplazamiento de la página.
+    document.body.style.overflow = "";
+
+    // 8. Liberar estado de cierre.
+    modalEnCierre = false;
+    temporizadorCierreModal = null;
+
+    // 9. Devolver el foco al elemento anterior.
+    if (
+      modalAnterior &&
+      typeof modalAnterior.focus === "function"
+    ) {
+      modalAnterior.focus();
+    }
+
+    modalAnterior = null;
+
+  }, 240);
 
 }
-
 
 /* =========================================================
    13. EVENTOS DEL MODAL
