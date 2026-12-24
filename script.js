@@ -3393,34 +3393,42 @@ const mensajesCelebracion = {
 };
 
 
+
 /* ---------------------------------------------------------
    20.5. MOSTRAR CELEBRACIÓN
 --------------------------------------------------------- */
 
-/* ---------------------------------------------------------
-   MINIJUEGO NAVIDEÑO: ATRAPA A GENGAR
---------------------------------------------------------- */
+/* =========================================================
+   MINIJUEGO NAVIDEÑO · ATRAPA A GENGAR
+========================================================= */
 
 const MASCOTAS_NAVIDAD = {
   luisa: [
-    { icono: "🐕", nombre: "Tu chihuahua" }
+    { icono: "🐕", nombre: "Dobby" }
   ],
 
   milena: [
-    { icono: "🐈", nombre: "Uno de tus gatos" },
-    { icono: "🐈‍⬛", nombre: "Tu otro gato" }
+    { icono: "🐈", nombre: "Ángel" },
+    { icono: "🐈‍⬛", nombre: "Sol" }
   ],
 
   laura: [
-    { icono: "🐶", nombre: "Tu cocker" }
+    { icono: "🐶", nombre: "Arthur" }
   ]
 };
 
 const META_GENGAR = 3;
 
 
+/* ---------------------------------------------------------
+   CREAR MINIJUEGO
+--------------------------------------------------------- */
+
 function agregarJuegoNavidad(card, elementosOcultos) {
 
+  const mascotas = MASCOTAS_NAVIDAD[destinataria] || [];
+
+  // Ocultar el mensaje hasta completar el desafío.
   elementosOcultos.forEach(elemento => {
     elemento.hidden = true;
   });
@@ -3436,6 +3444,9 @@ function agregarJuegoNavidad(card, elementosOcultos) {
     text-align: center;
   `;
 
+
+  /* Instrucciones */
+
   const instrucciones = crearElemento(
     "p",
     "celebration-message",
@@ -3445,11 +3456,17 @@ function agregarJuegoNavidad(card, elementosOcultos) {
   instrucciones.setAttribute("role", "status");
   instrucciones.setAttribute("aria-live", "polite");
 
+
+  /* Contador */
+
   const contador = crearElemento(
     "p",
     "celebration-message",
     `Capturas: 0 de ${META_GENGAR}`
   );
+
+
+  /* Tablero */
 
   const tablero = document.createElement("div");
 
@@ -3461,71 +3478,12 @@ function agregarJuegoNavidad(card, elementosOcultos) {
     margin: 20px auto;
   `;
 
-  const fichas = [];
 
-  /* Crear ficha de Gengar */
+  /* Estilo común de las fichas */
 
-  const botonGengar = document.createElement("button");
-
-  botonGengar.type = "button";
-  botonGengar.setAttribute("aria-label", "Atrapar a Gengar");
-  botonGengar.dataset.gengar = "true";
-
-  botonGengar.style.cssText = `
-    min-width: 0;
-    min-height: 120px;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 16px;
-    background: rgba(255,255,255,.12);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-  `;
-
-  const imagenGengar = document.createElement("img");
-
-  imagenGengar.src = "assets/gengar.gif";
-  imagenGengar.alt = "";
-  imagenGengar.draggable = false;
-
-  imagenGengar.style.cssText = `
-    display: block;
-    width: 100%;
-    max-width: 115px;
-    height: 100px;
-    object-fit: contain;
-    image-rendering: pixelated;
-  `;
-
-  imagenGengar.onerror = () => {
-    imagenGengar.remove();
-    botonGengar.textContent = "👻";
-    botonGengar.style.fontSize = "3.5rem";
-  };
-
-  botonGengar.appendChild(imagenGengar);
-
-  fichas.push({
-    boton: botonGengar,
-    esGengar: true
-  });
-
-
-  /* Crear fichas de las mascotas */
-
-  const mascotas = MASCOTAS_NAVIDAD[destinataria] || [];
-
-  mascotas.forEach(mascota => {
-
-    const boton = document.createElement("button");
+  function estilizarFicha(boton) {
 
     boton.type = "button";
-    boton.setAttribute(
-      "aria-label",
-      mascota.nombre
-    );
 
     boton.style.cssText = `
       min-width: 0;
@@ -3541,23 +3499,101 @@ function agregarJuegoNavidad(card, elementosOcultos) {
       gap: 8px;
       padding: 10px;
       color: inherit;
+      transition: transform .2s, background .2s;
     `;
 
+    boton.addEventListener("mouseenter", () => {
+      boton.style.transform = "scale(1.04)";
+    });
+
+    boton.addEventListener("mouseleave", () => {
+      boton.style.transform = "scale(1)";
+    });
+  }
+
+
+  const fichas = [];
+
+
+  /* -------------------------------------------------------
+     FICHA DE GENGAR
+  ------------------------------------------------------- */
+
+  const botonGengar = document.createElement("button");
+
+  estilizarFicha(botonGengar);
+
+  botonGengar.setAttribute(
+    "aria-label",
+    "Atrapar a Gengar"
+  );
+
+  botonGengar.dataset.gengar = "true";
+
+  const imagenGengar = document.createElement("img");
+
+  imagenGengar.src = "assets/gengar.gif";
+  imagenGengar.alt = "Gengar";
+  imagenGengar.draggable = false;
+
+  imagenGengar.style.cssText = `
+    display: block;
+    width: 100%;
+    max-width: 115px;
+    height: 100px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  `;
+
+  imagenGengar.onerror = () => {
+    imagenGengar.remove();
+
+    botonGengar.textContent = "👻";
+    botonGengar.style.fontSize = "3.5rem";
+  };
+
+  botonGengar.appendChild(imagenGengar);
+
+  fichas.push({
+    boton: botonGengar,
+    esGengar: true
+  });
+
+
+  /* -------------------------------------------------------
+     FICHAS DE LAS MASCOTAS
+  ------------------------------------------------------- */
+
+  mascotas.forEach(mascota => {
+
+    const boton = document.createElement("button");
+
+    estilizarFicha(boton);
+
+    boton.setAttribute(
+      "aria-label",
+      mascota.nombre
+    );
+
     const icono = document.createElement("span");
+
     icono.textContent = mascota.icono;
     icono.style.fontSize = "2.8rem";
 
     const nombre = document.createElement("span");
+
     nombre.textContent = mascota.nombre;
     nombre.style.fontSize = ".85rem";
 
     boton.append(icono, nombre);
 
     boton.addEventListener("click", () => {
+
       instrucciones.textContent =
-        `¡Esa es ${mascota.nombre.toLowerCase()}! Es inocente.`;
+        `¡Era ${mascota.nombre}! Es inocente. ¡Busca a Gengar!`;
 
       mezclarFichas();
+
     });
 
     fichas.push({
@@ -3568,12 +3604,15 @@ function agregarJuegoNavidad(card, elementosOcultos) {
   });
 
 
-  /* Mezclar las posiciones */
+  /* -------------------------------------------------------
+     MEZCLAR FICHAS
+  ------------------------------------------------------- */
 
   function mezclarFichas() {
 
     const mezcladas = [...fichas];
 
+    // Algoritmo Fisher-Yates.
     for (let i = mezcladas.length - 1; i > 0; i--) {
 
       const j = Math.floor(Math.random() * (i + 1));
@@ -3590,7 +3629,9 @@ function agregarJuegoNavidad(card, elementosOcultos) {
   }
 
 
-  /* Capturar a Gengar */
+  /* -------------------------------------------------------
+     CAPTURAR GENGAR
+  ------------------------------------------------------- */
 
   let capturas = 0;
 
@@ -3619,10 +3660,14 @@ function agregarJuegoNavidad(card, elementosOcultos) {
 
     tablero.remove();
 
+
+    /* Botón para descubrir el mensaje */
+
     const continuar = document.createElement("button");
 
     continuar.type = "button";
     continuar.className = "celebration-close";
+
     continuar.textContent = "Descubrir mi mensaje";
 
     continuar.addEventListener("click", () => {
@@ -3633,17 +3678,25 @@ function agregarJuegoNavidad(card, elementosOcultos) {
         elemento.hidden = false;
       });
 
+      elementosOcultos[0].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
       elementosOcultos[elementosOcultos.length - 1].focus();
 
     });
 
     juego.appendChild(continuar);
+
     continuar.focus();
 
   });
 
 
-  /* Construir el juego */
+  /* -------------------------------------------------------
+     CONSTRUIR JUEGO
+  ------------------------------------------------------- */
 
   juego.append(
     instrucciones,
@@ -3656,15 +3709,26 @@ function agregarJuegoNavidad(card, elementosOcultos) {
   card.insertBefore(juego, elementosOcultos[0]);
 
   return botonGengar;
+
 }
 
 
+/* =========================================================
+   MOSTRAR CELEBRACIÓN
+========================================================= */
+
 function mostrarCelebracion(tipo) {
+
   if (celebracionActiva) return;
 
   celebracionActiva = true;
 
   const esNavidad = tipo === "navidad";
+
+
+  /* -------------------------------------------------------
+     OVERLAY
+  ------------------------------------------------------- */
 
   const overlay = document.createElement("section");
 
@@ -3682,13 +3746,26 @@ function mostrarCelebracion(tipo) {
       : "Celebración de Año Nuevo"
   );
 
+
+  /* Canvas */
+
   const canvas = document.createElement("canvas");
+
   canvas.className = "celebration-canvas";
 
   overlay.appendChild(canvas);
 
+
+  /* Tarjeta */
+
   const card = document.createElement("div");
+
   card.className = "celebration-card";
+
+
+  /* -------------------------------------------------------
+     ELEMENTOS DECORATIVOS
+  ------------------------------------------------------- */
 
   const ornament = crearElemento(
     "p",
@@ -3716,6 +3793,11 @@ function mostrarCelebracion(tipo) {
     ""
   );
 
+
+  /* -------------------------------------------------------
+     MENSAJES PERSONALIZADOS
+  ------------------------------------------------------- */
+
   const mensajesPersona = mensajesCelebracion[destinataria];
 
   const mensajesTipo = mensajesPersona
@@ -3731,6 +3813,7 @@ function mostrarCelebracion(tipo) {
     : esNavidad
       ? "Que esta noche esté llena de calma, cariño y momentos que merezcan quedarse."
       : persona.mensajeFinal;
+
 
   const message = crearElemento(
     "p",
@@ -3750,6 +3833,11 @@ function mostrarCelebracion(tipo) {
     "Con cariño."
   );
 
+
+  /* -------------------------------------------------------
+     BOTÓN DE CIERRE
+  ------------------------------------------------------- */
+
   const cerrar = crearElemento(
     "button",
     "celebration-close",
@@ -3760,58 +3848,91 @@ function mostrarCelebracion(tipo) {
 
   cerrar.type = "button";
 
-  
-card.append(
-  ornament,
-  kicker,
-  title,
-  divider,
-  message,
-  extra,
-  firma,
-  cerrar
-);
 
-/* El minijuego aparece únicamente en Navidad */
+  /* -------------------------------------------------------
+     CONSTRUIR TARJETA
+  ------------------------------------------------------- */
 
-const botonGengar = esNavidad
-  ? agregarJuegoNavidad(card, [message, extra, firma, cerrar])
-  : null;
-
-overlay.appendChild(card);
+  card.append(
+    ornament,
+    kicker,
+    title,
+    divider,
+    message,
+    extra,
+    firma,
+    cerrar
+  );
 
 
-  /* Estrellas decorativas */
+  /* -------------------------------------------------------
+     ACTIVAR MINIJUEGO SOLO EN NAVIDAD
+  ------------------------------------------------------- */
+
+  const botonGengar = esNavidad
+    ? agregarJuegoNavidad(card, [
+        message,
+        extra,
+        firma,
+        cerrar
+      ])
+    : null;
+
+
+  overlay.appendChild(card);
+
+
+  /* -------------------------------------------------------
+     ESTRELLAS DECORATIVAS
+  ------------------------------------------------------- */
 
   for (let i = 0; i < 20; i++) {
+
     const estrella = crearElemento(
       "span",
       "celebration-sparkle",
       i % 2 ? "✦" : "✧"
     );
 
-    estrella.style.left = `${Math.random() * 96 + 2}%`;
-    estrella.style.top = `${Math.random() * 92 + 4}%`;
+    estrella.style.left =
+      `${Math.random() * 96 + 2}%`;
 
-    estrella.style.animationDelay = `${Math.random() * 2.5}s`;
+    estrella.style.top =
+      `${Math.random() * 92 + 4}%`;
 
-    estrella.style.fontSize = `${
-      10 + Math.random() * 18
-    }px`;
+    estrella.style.animationDelay =
+      `${Math.random() * 2.5}s`;
+
+    estrella.style.fontSize =
+      `${10 + Math.random() * 18}px`;
 
     overlay.appendChild(estrella);
+
   }
+
+
+  /* -------------------------------------------------------
+     MOSTRAR CELEBRACIÓN
+  ------------------------------------------------------- */
 
   document.body.appendChild(overlay);
 
   const overflowAnterior = document.body.style.overflow;
+
   document.body.style.overflow = "hidden";
+
+
+  /* Fuegos artificiales */
 
   const detenerFuegos = crearFuegosArtificiales(canvas);
 
-  /* Cierre y limpieza */
+
+  /* -------------------------------------------------------
+     CIERRE Y LIMPIEZA
+  ------------------------------------------------------- */
 
   function cerrarOverlay() {
+
     detenerFuegos();
 
     overlay.remove();
@@ -3824,13 +3945,18 @@ overlay.appendChild(card);
     );
 
     celebracionActiva = false;
+
   }
 
+
   function manejarTeclado(evento) {
+
     if (evento.key === "Escape") {
       cerrarOverlay();
     }
+
   }
+
 
   cerrar.addEventListener("click", cerrarOverlay);
 
@@ -3839,12 +3965,18 @@ overlay.appendChild(card);
     manejarTeclado
   );
 
-  if (botonGengar) {
-  botonGengar.focus();
-} else {
-  cerrar.focus();
-}
 
+  /* -------------------------------------------------------
+     FOCO INICIAL
+  ------------------------------------------------------- */
+
+  if (botonGengar) {
+    botonGengar.focus();
+  } else {
+    cerrar.focus();
+  }
+
+}
 
 /* ---------------------------------------------------------
    20.6. MOSTRAR UNA SOLA VEZ
