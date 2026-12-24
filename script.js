@@ -3395,6 +3395,7 @@ const mensajesCelebracion = {
 
 
 
+
 /* ---------------------------------------------------------
    20.5. CELEBRACIÓN + MINIJUEGO DE CAPTURA DE GENGAR
 --------------------------------------------------------- */
@@ -3407,14 +3408,9 @@ function mostrarCelebracion(tipo) {
   const esNavidad = tipo === "navidad";
 
   const overlay = document.createElement("section");
-
-  overlay.className = `celebration-overlay${
-    esNavidad ? "" : " new-year"
-  }`;
-
+  overlay.className = `celebration-overlay${esNavidad ? "" : " new-year"}`;
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
-
   overlay.setAttribute(
     "aria-label",
     esNavidad ? "Celebración de Navidad" : "Celebración de Año Nuevo"
@@ -3517,7 +3513,7 @@ function mostrarCelebracion(tipo) {
     overlay.appendChild(estrella);
   }
 
-  /* Insertar modal antes de iniciar el juego */
+  /* Insertar modal */
 
   const overflowAnterior = document.body.style.overflow;
 
@@ -3550,7 +3546,6 @@ function mostrarCelebracion(tipo) {
     overlay.remove();
 
     document.body.style.overflow = overflowAnterior;
-
     document.removeEventListener("keydown", manejarTeclado);
 
     celebracionActiva = false;
@@ -3563,7 +3558,6 @@ function mostrarCelebracion(tipo) {
   }
 
   cerrar.addEventListener("click", cerrarOverlay);
-
   document.addEventListener("keydown", manejarTeclado);
 
   if (!esNavidad) {
@@ -3574,7 +3568,7 @@ function mostrarCelebracion(tipo) {
 
 /* ---------------------------------------------------------
    20.5.1. MINIJUEGO: ATRAPA A GENGAR
-   Mecánica: tres lanzamientos de Poké Ball.
+   Tres lanzamientos. La tercera captura está garantizada.
 --------------------------------------------------------- */
 
 function agregarJuegoNavidad(card, elementosOcultos = []) {
@@ -3635,22 +3629,40 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   const temporizadores = [];
   const animaciones = [];
 
-  function programar(callback, demora) {
+  /*
+    IMPORTANTE:
+    permitirInactivo permite ejecutar una acción de limpieza
+    o revelación aunque el juego ya se haya desactivado.
+  */
+
+  function programar(callback, demora, permitirInactivo = false) {
     const id = setTimeout(() => {
       const indice = temporizadores.indexOf(id);
-      if (indice !== -1) temporizadores.splice(indice, 1);
 
-      if (activo || callback.esVictoria) {
+      if (indice !== -1) {
+        temporizadores.splice(indice, 1);
+      }
+
+      if (activo || permitirInactivo) {
         callback();
       }
     }, demora);
 
     temporizadores.push(id);
+
     return id;
   }
 
+  function registrarAnimacion(elemento, fotogramas, opciones) {
+    const animacionNueva = elemento.animate(fotogramas, opciones);
+
+    animaciones.push(animacionNueva);
+
+    return animacionNueva;
+  }
+
   /* -------------------------------------------------------
-     CONTENEDOR
+     CONTENEDOR GENERAL
   ------------------------------------------------------- */
 
   const juego = document.createElement("section");
@@ -3659,12 +3671,13 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   juego.style.cssText = `
     width:100%;
     max-width:680px;
-    margin:18px auto 22px;
+    margin:20px auto 24px;
     color:#fff;
     font-family:inherit;
     text-align:center;
     position:relative;
     z-index:2;
+    box-sizing:border-box;
   `;
 
   /* -------------------------------------------------------
@@ -3687,6 +3700,7 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
     text-align:center;
     background:rgba(130,85,160,.22);
     border:1px solid rgba(255,255,255,.16);
+    box-sizing:border-box;
   `;
 
   /* -------------------------------------------------------
@@ -3748,7 +3762,7 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   }
 
   /* -------------------------------------------------------
-     ESCENARIO
+     ESCENARIO INDEPENDIENTE
   ------------------------------------------------------- */
 
   const arena = document.createElement("div");
@@ -3760,6 +3774,8 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
     min-height:360px;
     max-height:70vh;
     overflow:hidden;
+    flex-shrink:0;
+    box-sizing:border-box;
     border-radius:22px;
     border:2px solid rgba(255,255,255,.28);
 
@@ -3958,7 +3974,10 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
     font-weight:500;
     background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.12);
+    box-sizing:border-box;
   `;
+
+  /* El escenario queda separado de los textos */
 
   juego.append(
     instrucciones,
@@ -3971,7 +3990,7 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   card.appendChild(juego);
 
   /* -------------------------------------------------------
-     MENSAJES OCULTOS
+     MENSAJES PERSONALIZADOS OCULTOS
   ------------------------------------------------------- */
 
   elementosOcultos.forEach(elemento => {
@@ -3980,7 +3999,7 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   });
 
   /* -------------------------------------------------------
-     MEDIDAS Y POSICIONES
+     UTILIDADES
   ------------------------------------------------------- */
 
   function limitar(valor, minimo, maximo) {
@@ -4013,10 +4032,12 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
         Math.max(0, alto - 88)
       );
     });
+
+    dibujar();
   }
 
   /* -------------------------------------------------------
-     DIBUJAR
+     DIBUJAR PERSONAJES
   ------------------------------------------------------- */
 
   function dibujar() {
@@ -4030,13 +4051,15 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   }
 
   /* -------------------------------------------------------
-     MOVIMIENTO DE GENGAR Y MASCOTAS
+     MOVIMIENTO
   ------------------------------------------------------- */
 
   function actualizar(tiempoActual) {
     if (!activo) return;
 
-    if (!ultimoTiempo) ultimoTiempo = tiempoActual;
+    if (!ultimoTiempo) {
+      ultimoTiempo = tiempoActual;
+    }
 
     const delta = Math.min(
       (tiempoActual - ultimoTiempo) / 1000,
@@ -4046,7 +4069,15 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
     ultimoTiempo = tiempoActual;
     tiempo += delta;
 
+    if (!ancho || !alto) {
+      animacion = requestAnimationFrame(actualizar);
+      return;
+    }
+
     if (!lanzando) {
+
+      /* Movimiento de Gengar */
+
       gx += vx * delta * (1 + velocidadExtra);
       gy += vy * delta * (1 + velocidadExtra);
 
@@ -4067,6 +4098,8 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
         vx = limitar(vx, -175, 175);
         vy = limitar(vy, -145, 145);
       }
+
+      /* Persecución de las mascotas */
 
       personajes.forEach(personaje => {
         const dx = (gx + 50) - (personaje.x + 44);
@@ -4094,13 +4127,13 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
         personaje.x = limitar(
           personaje.x,
           0,
-          ancho - 88
+          Math.max(0, ancho - 88)
         );
 
         personaje.y = limitar(
           personaje.y,
           0,
-          alto - 88
+          Math.max(0, alto - 88)
         );
       });
     }
@@ -4126,6 +4159,53 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
         punto.style.transform = "scale(1)";
       }
     });
+  }
+
+  /* -------------------------------------------------------
+     REVELAR MENSAJES PERSONALIZADOS
+  ------------------------------------------------------- */
+
+  function revelarMensajes() {
+    if (!juego.isConnected) return;
+
+    /*
+      Detenemos el movimiento, pero permitimos que el
+      temporizador de transición termine aunque activo=false.
+    */
+
+    activo = false;
+    lanzando = false;
+
+    if (animacion) {
+      cancelAnimationFrame(animacion);
+      animacion = null;
+    }
+
+    window.removeEventListener("resize", medirArena);
+
+    juego.style.transition = "opacity .4s ease";
+    juego.style.opacity = "0";
+    juego.style.pointerEvents = "none";
+
+    programar(() => {
+      juego.remove();
+
+      elementosOcultos.forEach(elemento => {
+        elemento.hidden = false;
+        elemento.style.animation =
+          "celebrationReveal .65s ease both";
+      });
+
+      const botonCerrar = elementosOcultos.find(
+        elemento =>
+          elemento.classList.contains("celebration-close")
+      );
+
+      if (botonCerrar) {
+        botonCerrar.focus();
+      }
+
+    }, 450, true);
   }
 
   /* -------------------------------------------------------
@@ -4163,7 +4243,8 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
 
     pokeball.style.opacity = "1";
 
-    const vuelo = pokeball.animate(
+    registrarAnimacion(
+      pokeball,
       [
         {
           transform: `translate(${inicioX}px, ${inicioY}px) scale(.5) rotate(-30deg)`
@@ -4179,10 +4260,8 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
       }
     );
 
-    animaciones.push(vuelo);
-
     /* -----------------------------------------------------
-       PRIMERAS DOS CAPTURAS: GENGAR ESCAPA
+       PRIMEROS DOS LANZAMIENTOS: GENGAR ESCAPA
     ----------------------------------------------------- */
 
     if (lanzamientoActual < META) {
@@ -4190,21 +4269,24 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
       programar(() => {
         if (!activo) return;
 
-        /* Gengar esquiva la Poké Ball */
-
         const escapeX = limitar(
-          gx + (Math.random() > .5 ? 1 : -1) * (100 + Math.random() * 100),
+          gx + (Math.random() > .5 ? 1 : -1) *
+            (100 + Math.random() * 100),
           0,
-          ancho - 100
+          Math.max(0, ancho - 100)
         );
 
         const escapeY = limitar(
-          gy + (Math.random() > .5 ? 1 : -1) * (70 + Math.random() * 100),
+          gy + (Math.random() > .5 ? 1 : -1) *
+            (70 + Math.random() * 100),
           0,
-          alto - 100
+          Math.max(0, alto - 100)
         );
 
-        const esquivar = gengar.animate(
+        /* Animación de escape */
+
+        registrarAnimacion(
+          gengar,
           [
             {
               transform: `translate(${gx}px, ${gy}px) scale(1)`
@@ -4222,20 +4304,25 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
           }
         );
 
-        animaciones.push(esquivar);
-
         programar(() => {
           if (!activo) return;
 
           gx = escapeX;
           gy = escapeY;
 
-          /* La Poké Ball cae y desaparece */
+          /* La Poké Ball cae */
 
-          const desaparicion = pokeball.animate(
+          registrarAnimacion(
+            pokeball,
             [
-              { opacity: 1, transform: `translate(${destinoX}px, ${destinoY}px) scale(1)` },
-              { opacity: 0, transform: `translate(${destinoX}px, ${destinoY + 80}px) scale(.5)` }
+              {
+                opacity: 1,
+                transform: `translate(${destinoX}px, ${destinoY}px) scale(1)`
+              },
+              {
+                opacity: 0,
+                transform: `translate(${destinoX}px, ${destinoY + 80}px) scale(.5)`
+              }
             ],
             {
               duration: 350,
@@ -4244,12 +4331,11 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
             }
           );
 
-          animaciones.push(desaparicion);
-
           programar(() => {
             if (!activo) return;
 
             pokeball.style.opacity = "0";
+
             pokeball.getAnimations().forEach(a => a.cancel());
 
             velocidadExtra += 0.25;
@@ -4259,6 +4345,7 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
             });
 
             estado.textContent = "¡Gengar se escapó!";
+
             pista.textContent =
               lanzamientoActual === 1
                 ? "¡Se ha escapado! ¡Vuelve a intentarlo!"
@@ -4285,22 +4372,23 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
     }
 
     /* -----------------------------------------------------
-       TERCERA CAPTURA: ÉXITO GARANTIZADO
+       TERCER LANZAMIENTO: CAPTURA GARANTIZADA
     ----------------------------------------------------- */
 
     programar(() => {
       if (!activo) return;
 
       estado.textContent = "¡Lo atrapaste!";
+
       instrucciones.textContent =
         "¡La Poké Ball ha conseguido atrapar a Gengar!";
 
-      pista.textContent =
-        "¡Captura exitosa!";
+      pista.textContent = "¡Captura exitosa!";
 
       /* Gengar entra en la Poké Ball */
 
-      const captura = gengar.animate(
+      registrarAnimacion(
+        gengar,
         [
           {
             transform: `translate(${gx}px, ${gy}px) scale(1)`,
@@ -4322,14 +4410,13 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
         }
       );
 
-      animaciones.push(captura);
-
-      /* La Poké Ball se cierra y comienza a agitarse */
+      /* Agitación de la Poké Ball */
 
       programar(() => {
         if (!activo) return;
 
-        const agitacion = pokeball.animate(
+        registrarAnimacion(
+          pokeball,
           [
             {
               transform: `translate(${destinoX}px, ${destinoY}px) rotate(0deg) scale(1.2)`
@@ -4357,24 +4444,31 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
           }
         );
 
-        animaciones.push(agitacion);
-
       }, 520);
 
-      /* Confirmación de captura */
+      /* Confirmación visual */
 
       programar(() => {
         if (!activo) return;
 
-        arena.style.borderColor = "rgba(255,220,160,.95)";
+        arena.style.borderColor =
+          "rgba(255,220,160,.95)";
+
         arena.style.boxShadow =
           "inset 0 0 45px rgba(255,210,120,.2), 0 0 25px rgba(255,220,160,.2)";
 
-        pokeball.animate(
+        registrarAnimacion(
+          pokeball,
           [
-            { transform: `translate(${destinoX}px, ${destinoY}px) scale(1.2)` },
-            { transform: `translate(${destinoX}px, ${destinoY}px) scale(1.5)` },
-            { transform: `translate(${destinoX}px, ${destinoY}px) scale(1.2)` }
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) scale(1.2)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) scale(1.5)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) scale(1.2)`
+            }
           ],
           {
             duration: 350,
@@ -4383,7 +4477,9 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
         );
 
         estado.textContent = "¡GENGAR CAPTURADO!";
-        pista.textContent = "¡Misión cumplida! Has desbloqueado tu sorpresa.";
+
+        pista.textContent =
+          "¡Misión cumplida! Has desbloqueado tu sorpresa.";
 
         const victoria = crearElemento(
           "p",
@@ -4410,42 +4506,12 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
 
       }, 1450);
 
-      /* Revelar el mensaje personalizado */
+      /*
+        La revelación se programa independientemente
+        de las animaciones anteriores.
+      */
 
-      const revelar = () => {
-        if (!juego.isConnected) return;
-
-        activo = false;
-        lanzando = false;
-
-        if (animacion) {
-          cancelAnimationFrame(animacion);
-          animacion = null;
-        }
-
-        juego.style.transition = "opacity .4s ease";
-        juego.style.opacity = "0";
-
-        programar(() => {
-          juego.remove();
-
-          elementosOcultos.forEach(elemento => {
-            elemento.hidden = false;
-            elemento.style.animation =
-              "celebrationReveal .65s ease both";
-          });
-
-          const botonCerrar = elementosOcultos.find(
-            elemento =>
-              elemento.classList.contains("celebration-close")
-          );
-
-          if (botonCerrar) botonCerrar.focus();
-
-        }, 400).esVictoria = true;
-      };
-
-      programar(revelar, 1950).esVictoria = true;
+      programar(revelarMensajes, 1950);
 
     }, 560);
   }
@@ -4489,38 +4555,46 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   }
 
   /* -------------------------------------------------------
-     INICIO
+     INICIO DEL JUEGO
   ------------------------------------------------------- */
 
-  animacion = requestAnimationFrame(() => {
+  function iniciarJuego() {
     if (!activo || !juego.isConnected) return;
 
     medirArena();
 
     if (!ancho || !alto) return;
 
-    gx = limitar(ancho * .58, 0, ancho - 100);
-    gy = limitar(alto * .28, 0, alto - 100);
+    gx = limitar(ancho * 0.58, 0, ancho - 100);
+    gy = limitar(alto * 0.28, 0, alto - 100);
 
     personajes.forEach((personaje, indice) => {
       personaje.x = limitar(
         35 + indice * 65,
         0,
-        ancho - 88
+        Math.max(0, ancho - 88)
       );
 
       personaje.y = limitar(
         alto - 115 - indice * 20,
         0,
-        alto - 88
+        Math.max(0, alto - 88)
       );
     });
 
     ultimoTiempo = 0;
+
     dibujar();
 
     animacion = requestAnimationFrame(actualizar);
-  });
+  }
+
+  /*
+    Esperamos a que el navegador calcule las dimensiones
+    reales del modal antes de iniciar el movimiento.
+  */
+
+  requestAnimationFrame(iniciarJuego);
 
   window.addEventListener("resize", medirArena);
 
