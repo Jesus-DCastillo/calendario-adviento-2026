@@ -3394,8 +3394,9 @@ const mensajesCelebracion = {
 
 
 
+
 /* ---------------------------------------------------------
-   20.5. MOSTRAR CELEBRACIÓN + JUEGO DE GENGAR
+   20.5. CELEBRACIÓN + MINIJUEGO DE CAPTURA DE GENGAR
 --------------------------------------------------------- */
 
 function mostrarCelebracion(tipo) {
@@ -3416,9 +3417,7 @@ function mostrarCelebracion(tipo) {
 
   overlay.setAttribute(
     "aria-label",
-    esNavidad
-      ? "Celebración de Navidad"
-      : "Celebración de Año Nuevo"
+    esNavidad ? "Celebración de Navidad" : "Celebración de Año Nuevo"
   );
 
   const canvas = document.createElement("canvas");
@@ -3448,11 +3447,7 @@ function mostrarCelebracion(tipo) {
     esNavidad ? "Feliz Navidad" : "Feliz Año Nuevo"
   );
 
-  const divider = crearElemento(
-    "div",
-    "celebration-divider",
-    ""
-  );
+  const divider = crearElemento("div", "celebration-divider", "");
 
   const mensajesPersona = mensajesCelebracion[destinataria];
   const mensajesTipo = mensajesPersona
@@ -3497,16 +3492,7 @@ function mostrarCelebracion(tipo) {
 
   cerrar.type = "button";
 
-  /* -------------------------------------------------------
-     CONTENIDO INICIAL
-  ------------------------------------------------------- */
-
-  card.append(
-    ornament,
-    kicker,
-    title,
-    divider
-  );
+  card.append(ornament, kicker, title, divider);
 
   if (!esNavidad) {
     card.append(message, extra, firma, cerrar);
@@ -3531,11 +3517,7 @@ function mostrarCelebracion(tipo) {
     overlay.appendChild(estrella);
   }
 
-  /* -------------------------------------------------------
-     INSERTAR EL MODAL ANTES DE INICIAR EL JUEGO
-
-     Esto permite medir correctamente el tamaño de la arena.
-  ------------------------------------------------------- */
+  /* Insertar modal antes de iniciar el juego */
 
   const overflowAnterior = document.body.style.overflow;
 
@@ -3553,9 +3535,7 @@ function mostrarCelebracion(tipo) {
 
   const detenerFuegos = crearFuegosArtificiales(canvas);
 
-  /* -------------------------------------------------------
-     CIERRE Y LIMPIEZA
-  ------------------------------------------------------- */
+  /* Cierre */
 
   let cerrando = false;
 
@@ -3571,10 +3551,7 @@ function mostrarCelebracion(tipo) {
 
     document.body.style.overflow = overflowAnterior;
 
-    document.removeEventListener(
-      "keydown",
-      manejarTeclado
-    );
+    document.removeEventListener("keydown", manejarTeclado);
 
     celebracionActiva = false;
   }
@@ -3587,10 +3564,7 @@ function mostrarCelebracion(tipo) {
 
   cerrar.addEventListener("click", cerrarOverlay);
 
-  document.addEventListener(
-    "keydown",
-    manejarTeclado
-  );
+  document.addEventListener("keydown", manejarTeclado);
 
   if (!esNavidad) {
     cerrar.focus();
@@ -3600,44 +3574,83 @@ function mostrarCelebracion(tipo) {
 
 /* ---------------------------------------------------------
    20.5.1. MINIJUEGO: ATRAPA A GENGAR
+   Mecánica: tres lanzamientos de Poké Ball.
 --------------------------------------------------------- */
 
 function agregarJuegoNavidad(card, elementosOcultos = []) {
 
   /* -------------------------------------------------------
-     MASCOTAS SEGÚN DESTINATARIA
+     MASCOTAS
   ------------------------------------------------------- */
-const MASCOTAS = {
-  luisa: [
-    {
-      nombre: "Dobby",
-      imagen: "imagenes/dobby.gif"
-    }
-  ],
 
-  milena: [
-    {
-      nombre: "Ángel",
-      imagen: "imagenes/angel.gif"
-    },
-    {
-      nombre: "Sol",
-      imagen: "imagenes/sol.gif"
-    }
-  ],
+  const MASCOTAS = {
+    luisa: [
+      {
+        nombre: "Dobby",
+        imagen: "imagenes/dobby.gif"
+      }
+    ],
 
-  laura: [
-    {
-      nombre: "Arthur",
-      imagen: "imagenes/arthur.gif"
-    }
-  ]
-};
+    milena: [
+      {
+        nombre: "Ángel",
+        imagen: "imagenes/angel.gif"
+      },
+      {
+        nombre: "Sol",
+        imagen: "imagenes/sol.gif"
+      }
+    ],
 
-const mascotas = MASCOTAS[destinataria] || [];
-   
+    laura: [
+      {
+        nombre: "Arthur",
+        imagen: "imagenes/arthur.gif"
+      }
+    ]
+  };
+
+  const mascotas = MASCOTAS[destinataria] || [];
+
+  const META = 3;
+
+  let capturas = 0;
+  let animacion = null;
+  let activo = true;
+  let lanzando = false;
+  let ultimoTiempo = 0;
+  let tiempo = 0;
+
+  let ancho = 0;
+  let alto = 0;
+
+  let gx = 0;
+  let gy = 0;
+
+  let vx = 115;
+  let vy = 90;
+
+  let velocidadExtra = 0;
+
+  const temporizadores = [];
+  const animaciones = [];
+
+  function programar(callback, demora) {
+    const id = setTimeout(() => {
+      const indice = temporizadores.indexOf(id);
+      if (indice !== -1) temporizadores.splice(indice, 1);
+
+      if (activo || callback.esVictoria) {
+        callback();
+      }
+    }, demora);
+
+    temporizadores.push(id);
+    return id;
+  }
+
   /* -------------------------------------------------------
-     CONTENEDOR DEL JUEGO
+     CONTENEDOR
   ------------------------------------------------------- */
 
   const juego = document.createElement("section");
@@ -3645,7 +3658,7 @@ const mascotas = MASCOTAS[destinataria] || [];
 
   juego.style.cssText = `
     width:100%;
-    max-width:520px;
+    max-width:680px;
     margin:18px auto 22px;
     color:#fff;
     font-family:inherit;
@@ -3654,20 +3667,31 @@ const mascotas = MASCOTAS[destinataria] || [];
     z-index:2;
   `;
 
+  /* -------------------------------------------------------
+     INSTRUCCIONES
+  ------------------------------------------------------- */
+
   const instrucciones = document.createElement("p");
 
   instrucciones.textContent =
-    "¡Gengar se ha escapado! Ayuda a las mascotas a atraparlo.";
+    "¡Gengar se ha escapado! Tus mascotas van tras él. Ayúdalas a atraparlo.";
 
   instrucciones.style.cssText = `
-    font-size:14px;
-    line-height:1.5;
-    margin:0 auto 12px;
-    color:inherit;
-    opacity:.9;
+    font-size:15px;
+    line-height:1.55;
+    margin:0 auto 14px;
+    padding:13px 17px;
+    border-radius:15px;
+    color:#fff;
+    font-weight:600;
+    text-align:center;
+    background:rgba(130,85,160,.22);
+    border:1px solid rgba(255,255,255,.16);
   `;
 
-  /* Marcador */
+  /* -------------------------------------------------------
+     MARCADOR
+  ------------------------------------------------------- */
 
   const marcador = document.createElement("div");
 
@@ -3675,23 +3699,56 @@ const mascotas = MASCOTAS[destinataria] || [];
     display:flex;
     align-items:center;
     justify-content:space-between;
+    flex-wrap:wrap;
     gap:10px;
-    margin-bottom:10px;
+    margin-bottom:12px;
     font-size:13px;
     font-weight:700;
   `;
 
   const contador = document.createElement("span");
-  contador.textContent = `Gengar atrapado: ${capturas}/${META}`;
+  contador.textContent = `Poké Balls: ${capturas}/${META}`;
 
   const estado = document.createElement("span");
-  estado.textContent = "¡A por él!";
-  estado.style.opacity = ".8";
+  estado.textContent = "¡Gengar está libre!";
+  estado.style.opacity = ".85";
 
   marcador.append(contador, estado);
 
   /* -------------------------------------------------------
-     ÁREA DE PERSECUCIÓN
+     INDICADORES DE LANZAMIENTO
+  ------------------------------------------------------- */
+
+  const indicadores = document.createElement("div");
+
+  indicadores.style.cssText = `
+    display:flex;
+    justify-content:center;
+    gap:13px;
+    margin:0 auto 14px;
+  `;
+
+  const puntos = [];
+
+  for (let i = 0; i < META; i++) {
+    const punto = document.createElement("span");
+
+    punto.style.cssText = `
+      width:17px;
+      height:17px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.75);
+      background:transparent;
+      display:block;
+      transition:background .25s, transform .25s;
+    `;
+
+    puntos.push(punto);
+    indicadores.appendChild(punto);
+  }
+
+  /* -------------------------------------------------------
+     ESCENARIO
   ------------------------------------------------------- */
 
   const arena = document.createElement("div");
@@ -3699,24 +3756,29 @@ const mascotas = MASCOTAS[destinataria] || [];
   arena.style.cssText = `
     position:relative;
     width:100%;
-    height:310px;
-    max-height:65vw;
-    min-height:240px;
+    height:460px;
+    min-height:360px;
+    max-height:70vh;
     overflow:hidden;
-    border-radius:18px;
-    border:2px solid rgba(255,255,255,.24);
+    border-radius:22px;
+    border:2px solid rgba(255,255,255,.28);
+
     background:
-      radial-gradient(circle at 50% 45%, rgba(135,87,160,.34), transparent 55%),
-      radial-gradient(circle at 20% 80%, rgba(75,45,105,.45), transparent 45%),
+      radial-gradient(circle at 50% 45%, rgba(135,87,160,.38), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(75,45,105,.5), transparent 45%),
       linear-gradient(145deg,#21172f,#30213e 55%,#191526);
-    box-shadow:inset 0 0 35px rgba(0,0,0,.35);
+
+    box-shadow:
+      inset 0 0 45px rgba(0,0,0,.4),
+      0 8px 25px rgba(0,0,0,.2);
+
     touch-action:manipulation;
     user-select:none;
   `;
 
-  /* Decoración del escenario */
+  /* Estrellas */
 
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 22; i++) {
     const estrella = document.createElement("span");
 
     estrella.textContent = i % 2 ? "✦" : "·";
@@ -3726,108 +3788,157 @@ const mascotas = MASCOTAS[destinataria] || [];
       left:${Math.random() * 94 + 3}%;
       top:${Math.random() * 90 + 5}%;
       color:rgba(255,255,255,.32);
-      font-size:${10 + Math.random() * 13}px;
+      font-size:${10 + Math.random() * 15}px;
       pointer-events:none;
     `;
 
     arena.appendChild(estrella);
   }
 
-/* -------------------------------------------------------
-   CREAR MASCOTAS ANIMADAS
-------------------------------------------------------- */
+  /* -------------------------------------------------------
+     MASCOTAS ANIMADAS
+  ------------------------------------------------------- */
 
-const personajes = mascotas.map((mascota, indice) => {
-  const elemento = document.createElement("div");
+  const personajes = mascotas.map((mascota, indice) => {
+    const elemento = document.createElement("div");
 
-  elemento.style.cssText = `
+    elemento.style.cssText = `
+      position:absolute;
+      left:0;
+      top:0;
+      width:88px;
+      height:88px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:4;
+      pointer-events:none;
+      will-change:transform;
+      filter:drop-shadow(0 5px 7px rgba(0,0,0,.45));
+    `;
+
+    const imagen = document.createElement("img");
+
+    imagen.src = mascota.imagen;
+    imagen.alt = mascota.nombre;
+    imagen.draggable = false;
+
+    imagen.style.cssText = `
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      pointer-events:none;
+    `;
+
+    elemento.appendChild(imagen);
+    arena.appendChild(elemento);
+
+    return {
+      elemento,
+      nombre: mascota.nombre,
+      x: 35 + indice * 75,
+      y: 300,
+      velocidad: 80 + Math.random() * 15
+    };
+  });
+
+  /* -------------------------------------------------------
+     GENGAR
+  ------------------------------------------------------- */
+
+  const gengar = document.createElement("button");
+
+  gengar.type = "button";
+  gengar.setAttribute("aria-label", "Lanzar Poké Ball a Gengar");
+  gengar.title = "¡Lanza una Poké Ball!";
+
+  gengar.style.cssText = `
     position:absolute;
     left:0;
     top:0;
-    width:88px;
-    height:88px;
+    width:100px;
+    height:100px;
+    padding:0;
+    border:0;
+    background:transparent;
     display:flex;
     align-items:center;
     justify-content:center;
-    z-index:4;
-    pointer-events:none;
+    cursor:pointer;
+    z-index:5;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
     will-change:transform;
-    filter:drop-shadow(0 5px 7px rgba(0,0,0,.45));
   `;
 
-  const imagen = document.createElement("img");
+  const imagenGengar = document.createElement("img");
 
-  imagen.src = mascota.imagen;
-  imagen.alt = mascota.nombre;
-  imagen.draggable = false;
+  imagenGengar.src = "assets/gengar.gif";
+  imagenGengar.alt = "Gengar";
+  imagenGengar.draggable = false;
 
-  imagen.style.cssText = `
+  imagenGengar.style.cssText = `
     width:100%;
     height:100%;
     object-fit:contain;
     pointer-events:none;
   `;
 
-  elemento.appendChild(imagen);
-  arena.appendChild(elemento);
+  gengar.appendChild(imagenGengar);
+  arena.appendChild(gengar);
 
-  return {
-    elemento,
-    nombre: mascota.nombre,
-    x: 35 + indice * 65,
-    y: 220,
-    velocidad: 78 + Math.random() * 15,
-    ancho: 88,
-    alto: 88
-  };
-});
-   
- /* -------------------------------------------------------
-   GENGAR
-------------------------------------------------------- */
+  /* -------------------------------------------------------
+     POKÉ BALL
+  ------------------------------------------------------- */
 
-const gengar = document.createElement("button");
+  const pokeball = document.createElement("div");
 
-gengar.type = "button";
-gengar.setAttribute("aria-label", "Atrapar a Gengar");
-gengar.title = "¡Atrápame!";
+  pokeball.setAttribute("aria-hidden", "true");
 
-gengar.style.cssText = `
-  position:absolute;
-  left:0;
-  top:0;
-  width:100px;
-  height:100px;
-  padding:0;
-  border:0;
-  background:transparent;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  z-index:5;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
-  will-change:transform;
-`;
+  pokeball.style.cssText = `
+    position:absolute;
+    left:0;
+    top:0;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    z-index:8;
+    opacity:0;
+    pointer-events:none;
+    transform:translate(0,0);
+    background:
+      linear-gradient(
+        to bottom,
+        #ed343b 0%,
+        #ed343b 46%,
+        #242424 46%,
+        #242424 55%,
+        #f4f4f4 55%,
+        #f4f4f4 100%
+      );
+    border:2px solid #202020;
+    box-shadow:0 4px 9px rgba(0,0,0,.45);
+  `;
 
-const imagenGengar = document.createElement("img");
+  const botonPokeball = document.createElement("span");
 
-imagenGengar.src = "assets/gengar.gif";
-imagenGengar.alt = "Gengar";
-imagenGengar.draggable = false;
+  botonPokeball.style.cssText = `
+    position:absolute;
+    width:13px;
+    height:13px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:#fff;
+    border:3px solid #242424;
+    box-shadow:inset 0 0 0 2px #d8d8d8;
+  `;
 
-imagenGengar.style.cssText = `
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  pointer-events:none;
-`;
+  pokeball.appendChild(botonPokeball);
+  arena.appendChild(pokeball);
 
-gengar.appendChild(imagenGengar);
-arena.appendChild(gengar);
-   
   /* -------------------------------------------------------
      MENSAJE INFERIOR
   ------------------------------------------------------- */
@@ -3835,17 +3946,24 @@ arena.appendChild(gengar);
   const pista = document.createElement("p");
 
   pista.textContent =
-    "Toca a Gengar cuando consigas alcanzarlo.";
+    "Toca a Gengar para lanzar una Poké Ball. ¡Tienes tres oportunidades!";
 
   pista.style.cssText = `
-    font-size:12px;
-    margin:10px 0 0;
-    opacity:.75;
+    font-size:13px;
+    line-height:1.5;
+    margin:14px auto 0;
+    padding:12px 15px;
+    border-radius:13px;
+    color:#fff;
+    font-weight:500;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
   `;
 
   juego.append(
     instrucciones,
     marcador,
+    indicadores,
     arena,
     pista
   );
@@ -3853,10 +3971,7 @@ arena.appendChild(gengar);
   card.appendChild(juego);
 
   /* -------------------------------------------------------
-     PREPARAR MENSAJES OCULTOS
-
-     IMPORTANTE: se añaden a la tarjeta desde el principio.
-     Solo se muestran cuando se captura a Gengar tres veces.
+     MENSAJES OCULTOS
   ------------------------------------------------------- */
 
   elementosOcultos.forEach(elemento => {
@@ -3865,8 +3980,12 @@ arena.appendChild(gengar);
   });
 
   /* -------------------------------------------------------
-     MEDIR EL ESCENARIO
+     MEDIDAS Y POSICIONES
   ------------------------------------------------------- */
+
+  function limitar(valor, minimo, maximo) {
+    return Math.max(minimo, Math.min(valor, maximo));
+  }
 
   function medirArena() {
     if (!activo || !arena.isConnected) return;
@@ -3878,31 +3997,26 @@ arena.appendChild(gengar);
 
     if (!ancho || !alto) return;
 
-    gx = Math.max(
-      0,
-      Math.min(gx, ancho - 76)
-    );
-
-    gy = Math.max(
-      0,
-      Math.min(gy, alto - 76)
-    );
+    gx = limitar(gx, 0, Math.max(0, ancho - 100));
+    gy = limitar(gy, 0, Math.max(0, alto - 100));
 
     personajes.forEach(personaje => {
-      personaje.x = Math.max(
+      personaje.x = limitar(
+        personaje.x,
         0,
-        Math.min(personaje.x, ancho - 48)
+        Math.max(0, ancho - 88)
       );
 
-      personaje.y = Math.max(
+      personaje.y = limitar(
+        personaje.y,
         0,
-        Math.min(personaje.y, alto - 48)
+        Math.max(0, alto - 88)
       );
     });
   }
 
   /* -------------------------------------------------------
-     DIBUJAR PERSONAJES
+     DIBUJAR
   ------------------------------------------------------- */
 
   function dibujar() {
@@ -3916,15 +4030,13 @@ arena.appendChild(gengar);
   }
 
   /* -------------------------------------------------------
-     MOVIMIENTO DE PERSECUCIÓN
+     MOVIMIENTO DE GENGAR Y MASCOTAS
   ------------------------------------------------------- */
 
   function actualizar(tiempoActual) {
     if (!activo) return;
 
-    if (!ultimoTiempo) {
-      ultimoTiempo = tiempoActual;
-    }
+    if (!ultimoTiempo) ultimoTiempo = tiempoActual;
 
     const delta = Math.min(
       (tiempoActual - ultimoTiempo) / 1000,
@@ -3934,88 +4046,64 @@ arena.appendChild(gengar);
     ultimoTiempo = tiempoActual;
     tiempo += delta;
 
-    /* Gengar se desplaza por el escenario */
+    if (!lanzando) {
+      gx += vx * delta * (1 + velocidadExtra);
+      gy += vy * delta * (1 + velocidadExtra);
 
-    gx += vx * delta * (1 + velocidadExtra);
-    gy += vy * delta * (1 + velocidadExtra);
-
-    /* Rebote horizontal */
-
-    if (gx <= 0 || gx >= ancho - 76) {
-      vx *= -1;
-
-      gx = Math.max(
-        0,
-        Math.min(gx, ancho - 76)
-      );
-    }
-
-    /* Rebote vertical */
-
-    if (gy <= 0 || gy >= alto - 76) {
-      vy *= -1;
-
-      gy = Math.max(
-        0,
-        Math.min(gy, alto - 76)
-      );
-    }
-
-    /* Cambios aleatorios de dirección */
-
-    if (Math.random() < 0.018) {
-      vx += (Math.random() - 0.5) * 65;
-      vy += (Math.random() - 0.5) * 65;
-
-      vx = Math.max(-175, Math.min(175, vx));
-      vy = Math.max(-145, Math.min(145, vy));
-    }
-
-    /* Las mascotas persiguen a Gengar */
-
-    personajes.forEach(personaje => {
-      const centroMascotaX = personaje.x + 24;
-      const centroMascotaY = personaje.y + 24;
-
-      const centroGengarX = gx + 38;
-      const centroGengarY = gy + 38;
-
-      const dx = centroGengarX - centroMascotaX;
-      const dy = centroGengarY - centroMascotaY;
-
-      const distancia = Math.sqrt(dx * dx + dy * dy) || 1;
-
-      const direccionX = dx / distancia;
-      const direccionY = dy / distancia;
-
-      personaje.x +=
-        direccionX * personaje.velocidad * delta;
-
-      personaje.y +=
-        direccionY * personaje.velocidad * delta;
-
-      /* Si una mascota alcanza a Gengar, escapa */
-
-      if (distancia < 43) {
-        vx += direccionX * 32;
-        vy += direccionY * 32;
-
-        vx = Math.max(-190, Math.min(190, vx));
-        vy = Math.max(-160, Math.min(160, vy));
+      if (gx <= 0 || gx >= ancho - 100) {
+        vx *= -1;
+        gx = limitar(gx, 0, ancho - 100);
       }
 
-      /* Mantener las mascotas dentro de la arena */
+      if (gy <= 0 || gy >= alto - 100) {
+        vy *= -1;
+        gy = limitar(gy, 0, alto - 100);
+      }
 
-      personaje.x = Math.max(
-        0,
-        Math.min(personaje.x, ancho - 48)
-      );
+      if (Math.random() < 0.018) {
+        vx += (Math.random() - 0.5) * 65;
+        vy += (Math.random() - 0.5) * 65;
 
-      personaje.y = Math.max(
-        0,
-        Math.min(personaje.y, alto - 48)
-      );
-    });
+        vx = limitar(vx, -175, 175);
+        vy = limitar(vy, -145, 145);
+      }
+
+      personajes.forEach(personaje => {
+        const dx = (gx + 50) - (personaje.x + 44);
+        const dy = (gy + 50) - (personaje.y + 44);
+
+        const distancia = Math.sqrt(dx * dx + dy * dy) || 1;
+
+        const direccionX = dx / distancia;
+        const direccionY = dy / distancia;
+
+        personaje.x +=
+          direccionX * personaje.velocidad * delta;
+
+        personaje.y +=
+          direccionY * personaje.velocidad * delta;
+
+        if (distancia < 65) {
+          vx += direccionX * 32;
+          vy += direccionY * 32;
+
+          vx = limitar(vx, -190, 190);
+          vy = limitar(vy, -160, 160);
+        }
+
+        personaje.x = limitar(
+          personaje.x,
+          0,
+          ancho - 88
+        );
+
+        personaje.y = limitar(
+          personaje.y,
+          0,
+          alto - 88
+        );
+      });
+    }
 
     dibujar();
 
@@ -4023,199 +4111,385 @@ arena.appendChild(gengar);
   }
 
   /* -------------------------------------------------------
-     CAPTURAR A GENGAR
+     ACTUALIZAR MARCADOR
   ------------------------------------------------------- */
 
-  function capturarGengar(evento) {
+  function actualizarMarcador() {
+    contador.textContent = `Poké Balls: ${capturas}/${META}`;
+
+    puntos.forEach((punto, indice) => {
+      if (indice < capturas) {
+        punto.style.background = "#ef4444";
+        punto.style.transform = "scale(1.25)";
+      } else {
+        punto.style.background = "transparent";
+        punto.style.transform = "scale(1)";
+      }
+    });
+  }
+
+  /* -------------------------------------------------------
+     LANZAR POKÉ BALL
+  ------------------------------------------------------- */
+
+  function lanzarPokeball(evento) {
     evento.preventDefault();
 
-    if (!activo || capturas >= META) return;
+    if (!activo || lanzando || capturas >= META) return;
+
+    lanzando = true;
+    gengar.disabled = true;
 
     capturas++;
+    actualizarMarcador();
 
-    contador.textContent =
-      `Gengar atrapado: ${capturas}/${META}`;
+    const lanzamientoActual = capturas;
 
-    gengar.animate(
+    estado.textContent =
+      lanzamientoActual < META
+        ? "¡Poké Ball en camino!"
+        : "¡Última oportunidad!";
+
+    pista.textContent =
+      lanzamientoActual < META
+        ? "¡Vamos! ¿Conseguirás atraparlo?"
+        : "¡La última Poké Ball!";
+
+    const inicioX = ancho / 2 - 21;
+    const inicioY = alto - 48;
+
+    const destinoX = gx + 50 - 21;
+    const destinoY = gy + 50 - 21;
+
+    pokeball.style.opacity = "1";
+
+    const vuelo = pokeball.animate(
       [
         {
-          transform:
-            `translate(${gx}px, ${gy}px) scale(1)`
+          transform: `translate(${inicioX}px, ${inicioY}px) scale(.5) rotate(-30deg)`
         },
         {
-          transform:
-            `translate(${gx}px, ${gy}px) scale(1.4) rotate(15deg)`
-        },
-        {
-          transform:
-            `translate(${gx}px, ${gy}px) scale(.5) rotate(-15deg)`
+          transform: `translate(${destinoX}px, ${destinoY}px) scale(1.25) rotate(360deg)`
         }
       ],
       {
-        duration: 260,
-        easing: "ease-out"
+        duration: 550,
+        easing: "cubic-bezier(.2,.8,.3,1)",
+        fill: "forwards"
       }
     );
 
-    if (capturas >= META) {
-      ganarJuego();
+    animaciones.push(vuelo);
+
+    /* -----------------------------------------------------
+       PRIMERAS DOS CAPTURAS: GENGAR ESCAPA
+    ----------------------------------------------------- */
+
+    if (lanzamientoActual < META) {
+
+      programar(() => {
+        if (!activo) return;
+
+        /* Gengar esquiva la Poké Ball */
+
+        const escapeX = limitar(
+          gx + (Math.random() > .5 ? 1 : -1) * (100 + Math.random() * 100),
+          0,
+          ancho - 100
+        );
+
+        const escapeY = limitar(
+          gy + (Math.random() > .5 ? 1 : -1) * (70 + Math.random() * 100),
+          0,
+          alto - 100
+        );
+
+        const esquivar = gengar.animate(
+          [
+            {
+              transform: `translate(${gx}px, ${gy}px) scale(1)`
+            },
+            {
+              transform: `translate(${gx}px, ${gy - 45}px) scale(1.2) rotate(12deg)`
+            },
+            {
+              transform: `translate(${escapeX}px, ${escapeY}px) scale(1) rotate(-10deg)`
+            }
+          ],
+          {
+            duration: 420,
+            easing: "ease-out"
+          }
+        );
+
+        animaciones.push(esquivar);
+
+        programar(() => {
+          if (!activo) return;
+
+          gx = escapeX;
+          gy = escapeY;
+
+          /* La Poké Ball cae y desaparece */
+
+          const desaparicion = pokeball.animate(
+            [
+              { opacity: 1, transform: `translate(${destinoX}px, ${destinoY}px) scale(1)` },
+              { opacity: 0, transform: `translate(${destinoX}px, ${destinoY + 80}px) scale(.5)` }
+            ],
+            {
+              duration: 350,
+              easing: "ease-in",
+              fill: "forwards"
+            }
+          );
+
+          animaciones.push(desaparicion);
+
+          programar(() => {
+            if (!activo) return;
+
+            pokeball.style.opacity = "0";
+            pokeball.getAnimations().forEach(a => a.cancel());
+
+            velocidadExtra += 0.25;
+
+            personajes.forEach(personaje => {
+              personaje.velocidad += 10;
+            });
+
+            estado.textContent = "¡Gengar se escapó!";
+            pista.textContent =
+              lanzamientoActual === 1
+                ? "¡Se ha escapado! ¡Vuelve a intentarlo!"
+                : "¡Otra vez! La siguiente es tu última oportunidad.";
+
+            vx = (Math.random() > .5 ? 1 : -1) *
+              (135 + Math.random() * 45);
+
+            vy = (Math.random() > .5 ? 1 : -1) *
+              (100 + Math.random() * 40);
+
+            lanzando = false;
+            gengar.disabled = false;
+
+            dibujar();
+
+          }, 360);
+
+        }, 430);
+
+      }, 560);
+
       return;
     }
 
-    estado.textContent = "¡Casi lo tienes!";
+    /* -----------------------------------------------------
+       TERCERA CAPTURA: ÉXITO GARANTIZADO
+    ----------------------------------------------------- */
 
-    velocidadExtra += 0.25;
+    programar(() => {
+      if (!activo) return;
 
-    /* Gengar reaparece en otro lugar */
+      estado.textContent = "¡Lo atrapaste!";
+      instrucciones.textContent =
+        "¡La Poké Ball ha conseguido atrapar a Gengar!";
 
-    gx = Math.random() * Math.max(1, ancho - 90);
-    gy = Math.random() * Math.max(1, alto - 90);
+      pista.textContent =
+        "¡Captura exitosa!";
 
-    vx = (Math.random() > 0.5 ? 1 : -1) *
-      (125 + Math.random() * 45);
+      /* Gengar entra en la Poké Ball */
 
-    vy = (Math.random() > 0.5 ? 1 : -1) *
-      (95 + Math.random() * 40);
-
-    personajes.forEach(personaje => {
-      personaje.velocidad += 8;
-    });
-
-    dibujar();
-  }
-
-  gengar.addEventListener(
-    "pointerdown",
-    capturarGengar
-  );
-
-  /* -------------------------------------------------------
-     VICTORIA
-  ------------------------------------------------------- */
-
-  function ganarJuego() {
-    if (!activo) return;
-
-    activo = false;
-
-    if (animacion) {
-      cancelAnimationFrame(animacion);
-      animacion = null;
-    }
-
-    gengar.removeEventListener(
-      "pointerdown",
-      capturarGengar
-    );
-
-    gengar.disabled = true;
-    gengar.style.cursor = "default";
-    gengar.style.pointerEvents = "none";
-
-    estado.textContent = "¡Lo atrapaste!";
-
-    instrucciones.textContent =
-      "¡Las mascotas consiguieron atrapar a Gengar!";
-
-    pista.textContent =
-      "Misión cumplida. Has desbloqueado tu sorpresa.";
-
-    arena.style.borderColor =
-      "rgba(255,220,160,.8)";
-
-    gengar.animate(
-      [
+      const captura = gengar.animate(
+        [
+          {
+            transform: `translate(${gx}px, ${gy}px) scale(1)`,
+            opacity: 1
+          },
+          {
+            transform: `translate(${gx}px, ${gy}px) scale(1.2)`,
+            opacity: 1
+          },
+          {
+            transform: `translate(${gx + 25}px, ${gy + 25}px) scale(.05)`,
+            opacity: 0
+          }
+        ],
         {
-          transform:
-            `translate(${gx}px, ${gy}px) scale(1)`
-        },
-        {
-          transform:
-            `translate(${gx}px, ${gy}px) scale(1.3)`
-        },
-        {
-          transform:
-            `translate(${gx}px, ${gy}px) scale(0)`
+          duration: 500,
+          easing: "ease-in",
+          fill: "forwards"
         }
-      ],
-      {
-        duration: 500,
-        easing: "ease-in"
-      }
-    );
+      );
 
-    /* Esperar a que termine la animación de Gengar */
+      animaciones.push(captura);
 
-    const temporizadorVictoria = setTimeout(() => {
-      if (!juego.isConnected) return;
+      /* La Poké Ball se cierra y comienza a agitarse */
 
-      juego.style.transition = "opacity .35s ease";
-      juego.style.opacity = "0";
+      programar(() => {
+        if (!activo) return;
 
-      const temporizadorRevelado = setTimeout(() => {
-        if (!juego.isConnected) return;
-
-        juego.remove();
-
-        /* Revelar los mensajes */
-
-        elementosOcultos.forEach(elemento => {
-          elemento.hidden = false;
-
-          elemento.style.animation =
-            "celebrationReveal .6s ease both";
-        });
-
-        /* Animación de revelado */
-
-        if (!document.getElementById("celebration-reveal-style")) {
-          const estilo = document.createElement("style");
-
-          estilo.id = "celebration-reveal-style";
-
-          estilo.textContent = `
-            @keyframes celebrationReveal {
-              from {
-                opacity:0;
-                transform:translateY(12px);
-              }
-              to {
-                opacity:1;
-                transform:translateY(0);
-              }
+        const agitacion = pokeball.animate(
+          [
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) rotate(0deg) scale(1.2)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) rotate(25deg) scale(1.2)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) rotate(-25deg) scale(1.2)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) rotate(20deg) scale(1.2)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) rotate(-20deg) scale(1.2)`
+            },
+            {
+              transform: `translate(${destinoX}px, ${destinoY}px) rotate(0deg) scale(1.2)`
             }
-          `;
-
-          document.head.appendChild(estilo);
-        }
-
-        /* Enfocar el botón final */
-
-        const botonCerrar = elementosOcultos.find(
-          elemento =>
-            elemento.classList.contains("celebration-close")
+          ],
+          {
+            duration: 900,
+            easing: "ease-in-out",
+            fill: "forwards"
+          }
         );
 
-        if (botonCerrar) {
-          botonCerrar.focus();
+        animaciones.push(agitacion);
+
+      }, 520);
+
+      /* Confirmación de captura */
+
+      programar(() => {
+        if (!activo) return;
+
+        arena.style.borderColor = "rgba(255,220,160,.95)";
+        arena.style.boxShadow =
+          "inset 0 0 45px rgba(255,210,120,.2), 0 0 25px rgba(255,220,160,.2)";
+
+        pokeball.animate(
+          [
+            { transform: `translate(${destinoX}px, ${destinoY}px) scale(1.2)` },
+            { transform: `translate(${destinoX}px, ${destinoY}px) scale(1.5)` },
+            { transform: `translate(${destinoX}px, ${destinoY}px) scale(1.2)` }
+          ],
+          {
+            duration: 350,
+            easing: "ease-out"
+          }
+        );
+
+        estado.textContent = "¡GENGAR CAPTURADO!";
+        pista.textContent = "¡Misión cumplida! Has desbloqueado tu sorpresa.";
+
+        const victoria = crearElemento(
+          "p",
+          "gengar-victory-message",
+          "★ ¡GENGAR FUE CAPTURADO! ★"
+        );
+
+        victoria.style.cssText = `
+          position:absolute;
+          left:50%;
+          top:18px;
+          transform:translateX(-50%);
+          width:90%;
+          color:#ffe5a6;
+          font-size:17px;
+          font-weight:800;
+          text-shadow:0 2px 10px rgba(0,0,0,.7);
+          z-index:10;
+          animation:gengarVictory .5s ease both;
+          pointer-events:none;
+        `;
+
+        arena.appendChild(victoria);
+
+      }, 1450);
+
+      /* Revelar el mensaje personalizado */
+
+      const revelar = () => {
+        if (!juego.isConnected) return;
+
+        activo = false;
+        lanzando = false;
+
+        if (animacion) {
+          cancelAnimationFrame(animacion);
+          animacion = null;
         }
 
-      }, 350);
+        juego.style.transition = "opacity .4s ease";
+        juego.style.opacity = "0";
 
-      temporizadores.push(temporizadorRevelado);
+        programar(() => {
+          juego.remove();
 
-    }, 500);
+          elementosOcultos.forEach(elemento => {
+            elemento.hidden = false;
+            elemento.style.animation =
+              "celebrationReveal .65s ease both";
+          });
 
-    temporizadores.push(temporizadorVictoria);
+          const botonCerrar = elementosOcultos.find(
+            elemento =>
+              elemento.classList.contains("celebration-close")
+          );
+
+          if (botonCerrar) botonCerrar.focus();
+
+        }, 400).esVictoria = true;
+      };
+
+      programar(revelar, 1950).esVictoria = true;
+
+    }, 560);
+  }
+
+  gengar.addEventListener("pointerdown", lanzarPokeball);
+
+  /* -------------------------------------------------------
+     ANIMACIONES CSS
+  ------------------------------------------------------- */
+
+  if (!document.getElementById("gengar-game-style")) {
+    const estilo = document.createElement("style");
+
+    estilo.id = "gengar-game-style";
+
+    estilo.textContent = `
+      @keyframes celebrationReveal {
+        from {
+          opacity:0;
+          transform:translateY(15px);
+        }
+        to {
+          opacity:1;
+          transform:translateY(0);
+        }
+      }
+
+      @keyframes gengarVictory {
+        from {
+          opacity:0;
+          transform:translate(-50%,12px) scale(.8);
+        }
+        to {
+          opacity:1;
+          transform:translate(-50%,0) scale(1);
+        }
+      }
+    `;
+
+    document.head.appendChild(estilo);
   }
 
   /* -------------------------------------------------------
-     INICIO DEL JUEGO
-
-     Se espera al siguiente frame para garantizar que:
-     1. El modal esté insertado en el documento.
-     2. La tarjeta tenga dimensiones reales.
-     3. La arena pueda medirse correctamente.
+     INICIO
   ------------------------------------------------------- */
 
   animacion = requestAnimationFrame(() => {
@@ -4223,75 +4497,61 @@ arena.appendChild(gengar);
 
     medirArena();
 
-    if (!ancho || !alto) {
-      return;
-    }
+    if (!ancho || !alto) return;
 
-    /* Posiciones iniciales adaptadas al tamaño real */
-
-    gx = Math.max(
-      0,
-      Math.min(ancho * 0.58, ancho - 76)
-    );
-
-    gy = Math.max(
-      0,
-      Math.min(alto * 0.30, alto - 76)
-    );
+    gx = limitar(ancho * .58, 0, ancho - 100);
+    gy = limitar(alto * .28, 0, alto - 100);
 
     personajes.forEach((personaje, indice) => {
-      personaje.x = Math.min(
-        35 + indice * 55,
-        ancho - 48
+      personaje.x = limitar(
+        35 + indice * 65,
+        0,
+        ancho - 88
       );
 
-      personaje.y = Math.min(
-        alto - 65 - indice * 15,
-        alto - 48
+      personaje.y = limitar(
+        alto - 115 - indice * 20,
+        0,
+        alto - 88
       );
     });
 
     ultimoTiempo = 0;
-
     dibujar();
 
     animacion = requestAnimationFrame(actualizar);
   });
 
-  /* Adaptar posiciones si cambia el tamaño de pantalla */
-
-  window.addEventListener(
-    "resize",
-    medirArena
-  );
+  window.addEventListener("resize", medirArena);
 
   /* -------------------------------------------------------
-     LIMPIEZA AL CERRAR LA CELEBRACIÓN
+     LIMPIEZA
   ------------------------------------------------------- */
 
   return function detenerJuegoNavidad() {
     activo = false;
+    lanzando = false;
 
     if (animacion) {
       cancelAnimationFrame(animacion);
       animacion = null;
     }
 
-    temporizadores.forEach(temporizador => {
-      clearTimeout(temporizador);
+    temporizadores.forEach(id => clearTimeout(id));
+    temporizadores.length = 0;
+
+    animaciones.forEach(animacionActiva => {
+      try {
+        animacionActiva.cancel();
+      } catch (error) {}
     });
 
-    window.removeEventListener(
-      "resize",
-      medirArena
-    );
+    window.removeEventListener("resize", medirArena);
 
-    gengar.removeEventListener(
-      "pointerdown",
-      capturarGengar
-    );
+    gengar.removeEventListener("pointerdown", lanzarPokeball);
   };
 }
+
 
 /* ---------------------------------------------------------
    20.6. MOSTRAR UNA SOLA VEZ
