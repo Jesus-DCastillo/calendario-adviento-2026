@@ -2674,6 +2674,25 @@ function construirCalendario() {
 construirCalendario();
 
 
+/* =========================================================
+   14B. ENTRADA ANIMADA DE LAS PUERTAS
+========================================================= */
+
+function animarEntradaCalendario() {
+
+  const puertas = calendar.querySelectorAll(".door");
+
+  puertas.forEach((puerta, indice) => {
+
+    puerta.style.setProperty("--door-index", indice);
+    puerta.classList.add("door-reveal");
+
+  });
+
+}
+
+animarEntradaCalendario();
+
 
 /* =========================================================
    15. BARRA DE PROGRESO
