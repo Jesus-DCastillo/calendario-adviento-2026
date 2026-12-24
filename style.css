@@ -2048,149 +2048,436 @@ animation: none;
 
 /* =========================================================
    34. MINIJUEGO NAVIDEÑO · ATRAPA A GENGAR
+   Escenario libre · Personajes animados · Diseño responsive
 ========================================================= */
 
+/* Contenedor general del juego */
 .gengar-game {
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
-  max-width: 390px;
-  margin: 22px auto;
-  padding: 12px;
+  max-width: 760px;
+  min-height: 390px;
 
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 100px);
-  gap: 10px;
-
-  border: 1px solid color-mix(
-    in srgb,
-    var(--border) 65%,
-    transparent
-  );
-
-  border-radius: 20px;
-
-  background: color-mix(
-    in srgb,
-    var(--background) 35%,
-    transparent
-  );
-
-  box-shadow: 0 12px 30px #00000018;
-}
-
-/* Fichas */
-
-.gengar-game button {
-  min-width: 0;
-  min-height: 0;
+  margin: 24px auto;
+  padding: 0;
 
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
 
-  padding: 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  overflow: visible;
+}
+
+/* Instrucciones y marcador: independientes del escenario */
+.gengar-game .gengar-instructions,
+.gengar-game .gengar-message,
+.gengar-game .gengar-counter {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  margin: 0 auto;
+
+  color: var(--text);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.gengar-game .gengar-instructions {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.gengar-game .gengar-counter {
+  color: var(--primary);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.gengar-game .gengar-message {
+  min-height: 28px;
+  font-size: .9rem;
+}
+
+/* Arena */
+.gengar-arena {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 330px;
+  min-height: 280px;
+
+  overflow: hidden;
 
   border: 1px solid color-mix(
     in srgb,
-    var(--border) 60%,
+    var(--border) 45%,
     transparent
   );
 
-  border-radius: 15px;
+  border-radius: 24px;
 
-  background: color-mix(
-    in srgb,
-    var(--surface-soft) 75%,
-    transparent
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--primary) 17%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--surface-soft) 75%, transparent),
+      transparent 75%
+    ),
+    color-mix(in srgb, var(--background) 45%, transparent);
+
+  box-shadow:
+    inset 0 0 55px #00000018,
+    0 12px 35px #00000015;
+}
+
+/* Decoración del terreno */
+.gengar-arena::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+
+  height: 28%;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--surface-soft) 30%, transparent)
   );
 
-  color: var(--text);
-
-  font-size: clamp(2.2rem, 8vw, 3rem);
-
-  cursor: pointer;
-
-  transition:
-    transform .22s ease,
-    background .22s ease,
-    border-color .22s ease,
-    box-shadow .22s ease;
+  pointer-events: none;
 }
 
-.gengar-game button:hover {
-  transform: translateY(-4px) scale(1.04);
+.gengar-arena::after {
+  content: "✦  ·  ✧  ·  ✦";
 
-  border-color: var(--primary);
+  position: absolute;
+  top: 14px;
+  right: 18px;
 
-  background: var(--surface-soft);
+  color: var(--secondary);
+  font-size: .8rem;
+  letter-spacing: 5px;
+  opacity: .55;
 
-  box-shadow: 0 7px 18px #00000020;
+  pointer-events: none;
 }
 
-.gengar-game button:active {
-  transform: scale(.94);
-}
+/* Personajes: imágenes animadas */
+.gengar-arena img {
+  position: absolute;
 
-.gengar-game button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Imagen de Gengar */
-
-.gengar-game img {
   display: block;
 
-  width: 85%;
-  height: 85%;
+  max-width: none;
+  height: auto;
 
   object-fit: contain;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  pointer-events: none;
 }
 
-/* Mensaje del juego */
+/* Gengar */
+.gengar-arena .gengar-character {
+  z-index: 3;
 
-.celebration-card .gengar-message {
-  max-width: 390px;
+  width: 100px;
+  height: 100px;
 
-  margin: 15px auto;
+  object-fit: contain;
 
-  color: var(--text);
+  pointer-events: auto;
+  cursor: crosshair;
 
-  font-size: .9rem;
-  line-height: 1.7;
+  filter: drop-shadow(0 5px 8px #00000035);
 
+  transition: filter .2s ease;
+}
+
+.gengar-arena .gengar-character:hover {
+  filter:
+    drop-shadow(0 5px 8px #00000035)
+    drop-shadow(0 0 9px var(--primary));
+}
+
+/* Mascotas */
+.gengar-arena .pet-character {
+  z-index: 2;
+
+  width: 88px;
+  height: 88px;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 4px 6px #00000030);
+}
+
+/* Botón invisible para facilitar interacción con Gengar */
+.gengar-arena .gengar-target {
+  position: absolute;
+  z-index: 4;
+
+  width: 110px;
+  height: 110px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.gengar-arena .gengar-target:hover {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    transparent 70%
+  );
+}
+
+.gengar-arena .gengar-target:focus-visible {
+  outline: 2px dashed var(--primary);
+  outline-offset: 2px;
+}
+
+/* Poké Ball */
+.gengar-arena .poke-ball {
+  position: absolute;
+  z-index: 6;
+
+  width: 30px;
+  height: 30px;
+
+  border: 2px solid #29202a;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    to bottom,
+    #ed5260 0 48%,
+    #29202a 48% 55%,
+    #f7f3ed 55% 100%
+  );
+
+  box-shadow: 0 3px 7px #00000045;
+
+  pointer-events: none;
+}
+
+.gengar-arena .poke-ball::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  transform: translate(-50%, -50%);
+
+  border: 2px solid #29202a;
+  border-radius: 50%;
+
+  background: #fff;
+}
+
+/* Animaciones de captura */
+.gengar-arena .gengar-captured {
+  animation: gengarCapture .75s ease forwards;
+}
+
+.gengar-arena .poke-ball-capture {
+  animation: ballCapture .65s ease-in-out forwards;
+}
+
+@keyframes gengarCapture {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+
+  50% {
+    opacity: .8;
+    transform: scale(.45) rotate(180deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(360deg);
+  }
+}
+
+@keyframes ballCapture {
+  0%, 100% {
+    transform: scale(1) rotate(0);
+  }
+
+  25% {
+    transform: scale(1.12) rotate(-14deg);
+  }
+
+  50% {
+    transform: scale(.92) rotate(14deg);
+  }
+
+  75% {
+    transform: scale(1.08) rotate(-8deg);
+  }
+}
+
+/* Avisos de imágenes faltantes */
+.gengar-image-warning {
+  width: 100%;
+  padding: 12px 15px;
+
+  border: 1px dashed var(--secondary);
+  border-radius: 12px;
+
+  color: var(--muted);
+  background: color-mix(
+    in srgb,
+    var(--surface) 75%,
+    transparent
+  );
+
+  font-size: .8rem;
   text-align: center;
 }
 
-/* Identidad visual: Luisa / Cata */
+/* Mensaje de victoria */
+.gengar-victory {
+  max-width: 650px;
 
-.theme-luisa .gengar-game button:hover {
-  box-shadow: 0 7px 20px #A9C9F535;
+  margin: 20px auto;
+  padding: 20px;
+
+  color: var(--text);
+  text-align: center;
+  line-height: 1.9;
 }
 
-/* Adaptación a móviles */
+.gengar-victory h3 {
+  margin-bottom: 12px;
 
-@media (max-width: 480px) {
+  color: var(--primary);
+
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+/* Ajustes de Luisa / Cata */
+.theme-luisa .gengar-arena {
+  border-color: #A9C9F555;
+
+  box-shadow:
+    inset 0 0 55px #00000018,
+    0 12px 35px #A9C9F515;
+}
+
+/* Tablets */
+@media (max-width: 700px) {
   .gengar-game {
-    grid-template-rows: repeat(2, 85px);
-    gap: 8px;
-    padding: 9px;
+    max-width: 100%;
   }
 
-  .gengar-game button {
-    border-radius: 12px;
+  .gengar-arena {
+    height: 310px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .gengar-game {
+    margin: 18px auto;
+    gap: 11px;
+  }
+
+  .gengar-arena {
+    height: 270px;
+    min-height: 250px;
+    border-radius: 17px;
+  }
+
+  .gengar-arena .gengar-character {
+    width: 82px;
+    height: 82px;
+  }
+
+  .gengar-arena .pet-character {
+    width: 72px;
+    height: 72px;
+  }
+
+  .gengar-arena .gengar-target {
+    width: 92px;
+    height: 92px;
+  }
+
+  .gengar-game .gengar-instructions {
+    font-size: .82rem;
+  }
+
+  .gengar-game .gengar-message {
+    font-size: .82rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 370px) {
+  .gengar-arena {
+    height: 245px;
+    min-height: 230px;
+  }
+
+  .gengar-arena .gengar-character {
+    width: 72px;
+    height: 72px;
+  }
+
+  .gengar-arena .pet-character {
+    width: 64px;
+    height: 64px;
+  }
+
+  .gengar-arena .gengar-target {
+    width: 82px;
+    height: 82px;
   }
 }
 
 /* Movimiento reducido */
-
 @media (prefers-reduced-motion: reduce) {
-  .gengar-game button {
-    transition: none;
-  }
-
-  .gengar-game button:hover,
-  .gengar-game button:active {
-    transform: none;
+  .gengar-arena *,
+  .gengar-game * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
