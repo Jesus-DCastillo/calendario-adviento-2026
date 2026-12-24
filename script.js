@@ -2871,11 +2871,18 @@ document.addEventListener("visibilitychange", () => {
 });
 
 
+
 /* =========================================================
    20. CELEBRACIONES ESPECIALES: NAVIDAD Y AÑO NUEVO
+   Experiencia personalizada · 2026–2027
 ========================================================= */
 
+/* ---------------------------------------------------------
+   20.1. ESTILOS DE LAS CELEBRACIONES
+--------------------------------------------------------- */
+
 const estilosCelebracion = document.createElement("style");
+
 estilosCelebracion.textContent = `
   .celebration-overlay {
     position: fixed;
@@ -2889,9 +2896,11 @@ estilosCelebracion.textContent = `
     background: radial-gradient(circle at 50% 35%, #68465f 0%, #17101f 72%);
     animation: celebrationFade .8s ease both;
   }
+
   .celebration-overlay.new-year {
     background: radial-gradient(circle at 50% 35%, #354a76 0%, #080d20 72%);
   }
+
   .celebration-canvas {
     position: absolute;
     inset: 0;
@@ -2899,19 +2908,31 @@ estilosCelebracion.textContent = `
     height: 100%;
     pointer-events: none;
   }
+
   .celebration-card {
     position: relative;
     z-index: 2;
     width: min(560px, 100%);
-    padding: 36px 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 38px 28px;
     text-align: center;
     border: 1px solid rgba(255,255,255,.28);
     border-radius: 24px;
     background: rgba(255,255,255,.10);
     box-shadow: 0 25px 90px rgba(0,0,0,.35);
     backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     animation: celebrationRise 1s cubic-bezier(.2,.8,.2,1) both;
   }
+
+  .celebration-ornament {
+    margin: 0 0 20px;
+    color: #f5d9a8;
+    font-size: 23px;
+    letter-spacing: .45em;
+  }
+
   .celebration-kicker {
     margin: 0 0 16px;
     letter-spacing: .22em;
@@ -2919,91 +2940,214 @@ estilosCelebracion.textContent = `
     text-transform: uppercase;
     opacity: .85;
   }
+
   .celebration-title {
-    margin: 0 0 18px;
+    margin: 0 0 22px;
     font-family: Georgia, serif;
     font-size: clamp(38px, 10vw, 68px);
     line-height: 1.05;
     font-weight: 400;
   }
+
+  .celebration-divider {
+    width: 55px;
+    height: 1px;
+    margin: 0 auto 24px;
+    background: rgba(255,255,255,.55);
+  }
+
   .celebration-message {
     max-width: 430px;
     margin: 0 auto 18px;
-    line-height: 1.75;
+    line-height: 1.8;
     font-size: 15px;
+    font-weight: 400;
   }
+
+  .celebration-message.secondary {
+    margin-top: 22px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    opacity: .9;
+  }
+
+  .celebration-signature {
+    margin: 24px 0 0;
+    color: #f5d9a8;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: .04em;
+  }
+
   .celebration-close {
-    margin-top: 8px;
-    padding: 12px 24px;
+    margin-top: 28px;
+    padding: 12px 25px;
     border: 1px solid rgba(255,255,255,.6);
     border-radius: 999px;
     background: rgba(255,255,255,.13);
     color: #fff8ef;
     cursor: pointer;
     font: inherit;
+    font-size: 13px;
+    letter-spacing: .04em;
+    transition: background .25s ease, transform .25s ease;
   }
-  .celebration-close:hover { background: rgba(255,255,255,.24); }
+
+  .celebration-close:hover {
+    background: rgba(255,255,255,.24);
+    transform: translateY(-2px);
+  }
+
+  .celebration-close:focus-visible {
+    outline: 2px solid #f5d9a8;
+    outline-offset: 4px;
+  }
+
   .celebration-sparkle {
     position: absolute;
+    z-index: 1;
     color: #f5d9a8;
     pointer-events: none;
     animation: sparkleFloat 3.5s ease-in-out infinite;
   }
-  @keyframes celebrationFade { from { opacity: 0; } to { opacity: 1; } }
+
+  @keyframes celebrationFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   @keyframes celebrationRise {
-    from { opacity: 0; transform: translateY(24px) scale(.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
+
   @keyframes sparkleFloat {
-    0%,100% { opacity: 0; transform: translateY(12px) scale(.6) rotate(0); }
+    0%, 100% {
+      opacity: 0;
+      transform: translateY(12px) scale(.6) rotate(0);
+    }
     45% { opacity: .9; }
-    70% { opacity: .5; transform: translateY(-22px) scale(1.1) rotate(45deg); }
+    70% {
+      opacity: .5;
+      transform: translateY(-22px) scale(1.1) rotate(45deg);
+    }
   }
+
+  @media (max-width: 480px) {
+    .celebration-overlay {
+      padding: 14px;
+    }
+
+    .celebration-card {
+      padding: 32px 21px;
+      border-radius: 20px;
+    }
+
+    .celebration-message {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .celebration-overlay, .celebration-card, .celebration-sparkle { animation: none !important; }
+    .celebration-overlay,
+    .celebration-card,
+    .celebration-sparkle,
+    .celebration-close {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 `;
+
 document.head.appendChild(estilosCelebracion);
+
+
+/* ---------------------------------------------------------
+   20.2. CONTROL GENERAL
+--------------------------------------------------------- */
 
 let celebracionActiva = false;
 let animacionFuegos = null;
+
 const celebracionesVistas = new Set();
 
+
+/* ---------------------------------------------------------
+   20.3. FUEGOS ARTIFICIALES
+--------------------------------------------------------- */
+
 function crearFuegosArtificiales(canvas) {
+  const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (movimientoReducido) return () => {};
+
   const contexto = canvas.getContext("2d");
   if (!contexto) return () => {};
 
   const escala = Math.min(window.devicePixelRatio || 1, 2);
+
   let ancho = window.innerWidth;
   let alto = window.innerHeight;
+
+  let activo = true;
+  let cuadros = 0;
+
+  const particulas = [];
+
+  const colores = [
+    "#f7d794",
+    "#f5b7c8",
+    "#d8c4ff",
+    "#ffffff",
+    "#a9d8ff",
+    "#f3a683"
+  ];
 
   function ajustarCanvas() {
     ancho = window.innerWidth;
     alto = window.innerHeight;
+
     canvas.width = Math.floor(ancho * escala);
     canvas.height = Math.floor(alto * escala);
+
     canvas.style.width = `${ancho}px`;
     canvas.style.height = `${alto}px`;
+
     contexto.setTransform(escala, 0, 0, escala, 0, 0);
   }
 
   ajustarCanvas();
-  window.addEventListener("resize", ajustarCanvas);
 
-  const particulas = [];
-  const colores = ["#f7d794", "#f5b7c8", "#d8c4ff", "#ffffff", "#a9d8ff", "#f3a683"];
+  window.addEventListener("resize", ajustarCanvas);
 
   function lanzarExplosion() {
     const x = Math.random() * ancho;
     const y = alto * (0.15 + Math.random() * 0.45);
-    const color = colores[Math.floor(Math.random() * colores.length)];
+
+    const color = colores[
+      Math.floor(Math.random() * colores.length)
+    ];
+
     const cantidad = 65;
 
     for (let i = 0; i < cantidad; i++) {
       const angulo = (Math.PI * 2 * i) / cantidad;
       const velocidad = 1 + Math.random() * 3.5;
+
       particulas.push({
-        x, y,
+        x,
+        y,
         vx: Math.cos(angulo) * velocidad,
         vy: Math.sin(angulo) * velocidad,
         vida: 65 + Math.random() * 40,
@@ -3014,74 +3158,179 @@ function crearFuegosArtificiales(canvas) {
     }
   }
 
-  let cuadros = 0;
-  let activo = true;
-
   function dibujar() {
     if (!activo) return;
 
     contexto.clearRect(0, 0, ancho, alto);
+
     cuadros++;
 
-    if (cuadros % 38 === 0) lanzarExplosion();
+    if (cuadros % 38 === 0) {
+      lanzarExplosion();
+    }
 
     for (let i = particulas.length - 1; i >= 0; i--) {
       const p = particulas[i];
+
       p.x += p.vx;
       p.y += p.vy;
+
       p.vy += 0.018;
       p.vx *= 0.992;
       p.vy *= 0.992;
+
       p.vida--;
 
-      contexto.globalAlpha = Math.max(0, p.vida / p.vidaMaxima);
+      contexto.globalAlpha = Math.max(
+        0,
+        p.vida / p.vidaMaxima
+      );
+
       contexto.fillStyle = p.color;
+
       contexto.beginPath();
       contexto.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
       contexto.fill();
 
-      if (p.vida <= 0) particulas.splice(i, 1);
+      if (p.vida <= 0) {
+        particulas.splice(i, 1);
+      }
     }
 
     contexto.globalAlpha = 1;
+
     animacionFuegos = requestAnimationFrame(dibujar);
   }
 
   lanzarExplosion();
   lanzarExplosion();
+
   dibujar();
 
   return () => {
     activo = false;
-    if (animacionFuegos) cancelAnimationFrame(animacionFuegos);
+
+    if (animacionFuegos) {
+      cancelAnimationFrame(animacionFuegos);
+    }
+
     animacionFuegos = null;
+
     window.removeEventListener("resize", ajustarCanvas);
+
     contexto.clearRect(0, 0, ancho, alto);
   };
 }
 
+
+/* ---------------------------------------------------------
+   20.4. MENSAJES PERSONALIZADOS
+--------------------------------------------------------- */
+
+const mensajesCelebracion = {
+  milena: {
+    navidad: {
+      principal:
+        "Milena, después de tantos semestres, conversaciones y momentos compartidos, me alegra poder decir que la universidad también me dejó una amistad como la tuya. Espero que esta Navidad esté llena de tranquilidad, cariño y tiempo con las personas que quieres.",
+
+      secundario:
+        "Que nunca nos falten motivos para recordar lo que hemos vivido y para seguir construyendo nuevas historias."
+    },
+
+    "ano-nuevo": {
+      principal:
+        "Milena, comienza otro año y seguramente vendrán nuevos retos, cambios y muchas cosas por resolver. Me alegra que nuestros caminos se hayan cruzado desde aquel primer semestre. Te deseo un año lleno de oportunidades, aprendizajes y momentos que valga la pena recordar.",
+
+      secundario:
+        "Ojalá el futuro nos siga encontrando con muchas historias que contar."
+    }
+  },
+
+  laura: {
+    navidad: {
+      principal:
+        "Laura, espero que esta Navidad te regale días tranquilos, momentos bonitos y tiempo para disfrutar de las personas y las cosas que quieres. Gracias por las conversaciones, las películas, los planes y todos esos pequeños momentos que terminan convirtiéndose en recuerdos.",
+
+      secundario:
+        "Todavía quedan películas por ver, planes por cumplir y muchas historias pendientes. Feliz Navidad."
+    },
+
+    "ano-nuevo": {
+      principal:
+        "Laura, otro año comienza y con él llegan nuevas oportunidades para vivir cosas distintas. Espero que este año venga cargado de buenas noticias, proyectos que te emocionen y momentos que te hagan feliz.",
+
+      secundario:
+        "Que no nos falten las películas, los parches y esos planes que siempre terminan siendo mejores de lo esperado. Y, por supuesto, que Pater y Arthur sigan siendo parte de las historias."
+    }
+  },
+
+  luisa: {
+    navidad: {
+      principal:
+        "Cata, quería que esta Navidad también tuviera un pequeño recuerdo de nosotros. Me alegra mucho haberte conocido, compartir conversaciones contigo y descubrir poco a poco esa complicidad que hemos ido construyendo. Espero que hoy estés rodeada de cariño, tranquilidad y cosas bonitas.",
+
+      secundario:
+        "Me gusta lo que hemos compartido y me ilusiona pensar en todos esos momentos que todavía podríamos vivir. Feliz Navidad."
+    },
+
+    "ano-nuevo": {
+      principal:
+        "Cata, empieza un año nuevo y me alegra que una parte de este camino haya sido coincidir contigo. Espero que vengan oportunidades, experiencias bonitas y muchos motivos para sonreír. También espero que podamos seguir compartiendo momentos, conversaciones y planes, incluso los que surgen sin organizarlos demasiado.",
+
+      secundario:
+        "No sé exactamente qué traerá el futuro, pero sí sé que me gusta la posibilidad de seguir conociéndote y descubrirlo."
+    }
+  }
+};
+
+
+/* ---------------------------------------------------------
+   20.5. MOSTRAR CELEBRACIÓN
+--------------------------------------------------------- */
+
 function mostrarCelebracion(tipo) {
   if (celebracionActiva) return;
+
   celebracionActiva = true;
 
   const esNavidad = tipo === "navidad";
+
   const overlay = document.createElement("section");
-  overlay.className = `celebration-overlay${esNavidad ? "" : " new-year"}`;
+
+  overlay.className = `celebration-overlay${
+    esNavidad ? "" : " new-year"
+  }`;
+
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
-  overlay.setAttribute("aria-label", esNavidad ? "Celebración de Navidad" : "Celebración de Año Nuevo");
+
+  overlay.setAttribute(
+    "aria-label",
+    esNavidad
+      ? "Celebración de Navidad"
+      : "Celebración de Año Nuevo"
+  );
 
   const canvas = document.createElement("canvas");
   canvas.className = "celebration-canvas";
+
   overlay.appendChild(canvas);
 
   const card = document.createElement("div");
   card.className = "celebration-card";
 
+  const ornament = crearElemento(
+    "p",
+    "celebration-ornament",
+    esNavidad ? "✧ ❄ ✧" : "✧ ✦ ✧"
+  );
+
   const kicker = crearElemento(
     "p",
     "celebration-kicker",
-    esNavidad ? "25 DE DICIEMBRE · 00:00" : "1 DE ENERO · 00:00"
+    esNavidad
+      ? "25 DE DICIEMBRE · UNA NOCHE ESPECIAL"
+      : "1 DE ENERO · UN NUEVO COMIENZO"
   );
 
   const title = crearElemento(
@@ -3090,63 +3339,134 @@ function mostrarCelebracion(tipo) {
     esNavidad ? "Feliz Navidad" : "Feliz Año Nuevo"
   );
 
-  const mensajePersonal = esNavidad
-    ? destinataria === "luisa"
-      ? "Cata, quería que esta Navidad también tuviera un pequeño recuerdo de nosotros. Me alegra mucho todo lo que hemos compartido y espero que hoy estés rodeada de cariño, tranquilidad y cosas bonitas."
-      : `${persona.nombre}, espero que esta Navidad te regale tranquilidad, cariño y momentos que merezcan quedarse en la memoria.`
-    : destinataria === "luisa"
-      ? "Cata, empieza un año nuevo y me alegra que una parte de este año haya sido coincidir contigo. Ojalá sigamos sumando momentos, planes espontáneos y razones para sonreír."
-      : `${persona.nombre}, un nuevo capítulo empieza. Gracias por formar parte de este año y por todo lo bonito que todavía puede venir.`;
+  const divider = crearElemento(
+    "div",
+    "celebration-divider",
+    ""
+  );
 
-  const message = crearElemento("p", "celebration-message", mensajePersonal);
+  const mensajesPersona = mensajesCelebracion[destinataria];
+
+  const mensajesTipo = mensajesPersona
+    ? mensajesPersona[tipo]
+    : null;
+
+  const mensajePrincipal = mensajesTipo
+    ? mensajesTipo.principal
+    : `${persona.nombre}, espero que esta fecha esté llena de tranquilidad, cariño y momentos bonitos.`;
+
+  const mensajeSecundario = mensajesTipo
+    ? mensajesTipo.secundario
+    : esNavidad
+      ? "Que esta noche esté llena de calma, cariño y momentos que merezcan quedarse."
+      : persona.mensajeFinal;
+
+  const message = crearElemento(
+    "p",
+    "celebration-message",
+    mensajePrincipal
+  );
 
   const extra = crearElemento(
     "p",
-    "celebration-message",
-    esNavidad
-      ? destinataria === "luisa"
-        ? "No hace falta que esta historia sea perfecta para que me guste lo que estamos viviendo. Feliz Navidad."
-        : "Que esta noche esté llena de calma, cariño y momentos que merezcan quedarse."
-      : persona.mensajeFinal
+    "celebration-message secondary",
+    mensajeSecundario
+  );
+
+  const firma = crearElemento(
+    "p",
+    "celebration-signature",
+    "Con cariño."
   );
 
   const cerrar = crearElemento(
     "button",
     "celebration-close",
-    esNavidad ? "Guardar este momento" : "Comenzar el nuevo capítulo"
+    esNavidad
+      ? "Guardar este momento"
+      : "Comenzar el nuevo capítulo"
   );
+
   cerrar.type = "button";
 
-  card.append(kicker, title, message, extra, cerrar);
+  card.append(
+    ornament,
+    kicker,
+    title,
+    divider,
+    message,
+    extra,
+    firma,
+    cerrar
+  );
+
   overlay.appendChild(card);
 
+  /* Estrellas decorativas */
+
   for (let i = 0; i < 20; i++) {
-    const estrella = crearElemento("span", "celebration-sparkle", i % 2 ? "✦" : "✧");
+    const estrella = crearElemento(
+      "span",
+      "celebration-sparkle",
+      i % 2 ? "✦" : "✧"
+    );
+
     estrella.style.left = `${Math.random() * 96 + 2}%`;
     estrella.style.top = `${Math.random() * 92 + 4}%`;
+
     estrella.style.animationDelay = `${Math.random() * 2.5}s`;
-    estrella.style.fontSize = `${10 + Math.random() * 18}px`;
+
+    estrella.style.fontSize = `${
+      10 + Math.random() * 18
+    }px`;
+
     overlay.appendChild(estrella);
   }
 
   document.body.appendChild(overlay);
+
+  const overflowAnterior = document.body.style.overflow;
   document.body.style.overflow = "hidden";
 
   const detenerFuegos = crearFuegosArtificiales(canvas);
 
+  /* Cierre y limpieza */
+
   function cerrarOverlay() {
     detenerFuegos();
+
     overlay.remove();
-    document.body.style.overflow = "";
+
+    document.body.style.overflow = overflowAnterior;
+
+    document.removeEventListener(
+      "keydown",
+      manejarTeclado
+    );
+
     celebracionActiva = false;
   }
 
+  function manejarTeclado(evento) {
+    if (evento.key === "Escape") {
+      cerrarOverlay();
+    }
+  }
+
   cerrar.addEventListener("click", cerrarOverlay);
-  overlay.addEventListener("keydown", evento => {
-    if (evento.key === "Escape") cerrarOverlay();
-  });
+
+  document.addEventListener(
+    "keydown",
+    manejarTeclado
+  );
+
   cerrar.focus();
 }
+
+
+/* ---------------------------------------------------------
+   20.6. MOSTRAR UNA SOLA VEZ
+--------------------------------------------------------- */
 
 function mostrarUnaVez(clave, accion) {
   if (celebracionesVistas.has(clave)) return;
@@ -3158,40 +3478,87 @@ function mostrarUnaVez(clave, accion) {
       celebracionesVistas.add(clave);
       return;
     }
+
     sessionStorage.setItem(llave, "si");
+
   } catch (error) {
-    // Si sessionStorage está bloqueado, se usa el control en memoria.
+    // Si sessionStorage está bloqueado,
+    // se utiliza el control en memoria.
   }
 
   celebracionesVistas.add(clave);
+
   accion();
 }
+
+
+/* ---------------------------------------------------------
+   20.7. REVISAR FECHAS ESPECIALES
+--------------------------------------------------------- */
 
 function revisarCelebracionPorFecha() {
   if (!calendarioAbierto) return;
 
   const fecha = obtenerFechaColombia();
 
+  /* Modo de demostración: Navidad */
+
   if (demoEspecial === "navidad") {
-    mostrarUnaVez("demo-navidad", () => mostrarCelebracion("navidad"));
+    mostrarUnaVez(
+      "demo-navidad",
+      () => mostrarCelebracion("navidad")
+    );
+
     return;
   }
+
+  /* Modo de demostración: Año Nuevo */
 
   if (demoEspecial === "ano-nuevo") {
-    mostrarUnaVez("demo-ano-nuevo", () => mostrarCelebracion("ano-nuevo"));
+    mostrarUnaVez(
+      "demo-ano-nuevo",
+      () => mostrarCelebracion("ano-nuevo")
+    );
+
     return;
   }
 
-  if (fecha.anio === 2026 && fecha.mes === 12 && fecha.dia === 25) {
-    mostrarUnaVez("navidad", () => mostrarCelebracion("navidad"));
+  /* Navidad: 25 de diciembre de 2026 */
+
+  if (
+    fecha.anio === 2026 &&
+    fecha.mes === 12 &&
+    fecha.dia === 25
+  ) {
+    mostrarUnaVez(
+      "navidad",
+      () => mostrarCelebracion("navidad")
+    );
   }
 
-  if (fecha.anio === 2027 && fecha.mes === 1 && fecha.dia === 1) {
-    mostrarUnaVez("ano-nuevo", () => mostrarCelebracion("ano-nuevo"));
+  /* Año Nuevo: 1 de enero de 2027 */
+
+  if (
+    fecha.anio === 2027 &&
+    fecha.mes === 1 &&
+    fecha.dia === 1
+  ) {
+    mostrarUnaVez(
+      "ano-nuevo",
+      () => mostrarCelebracion("ano-nuevo")
+    );
   }
 }
 
-window.setInterval(revisarCelebracionPorFecha, 15000);
+
+/* ---------------------------------------------------------
+   20.8. COMPROBACIÓN AUTOMÁTICA
+--------------------------------------------------------- */
+
+window.setInterval(
+  revisarCelebracionPorFecha,
+  15000
+);
 
 
 /* =========================================================
