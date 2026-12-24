@@ -1910,3 +1910,129 @@ a:focus-visible {
     border-radius: 12px;
   }
 }
+
+/* =========================================================
+   33. APERTURA CINEMATOGRÁFICA DE LOS REGALOS
+========================================================= */
+
+/* Entrada del fondo */
+
+.modal.is-opening {
+  animation: gift-backdrop-in .38s ease both;
+}
+
+@keyframes gift-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Salida del fondo */
+
+.modal.is-closing {
+  animation: gift-backdrop-out .24s ease both;
+}
+
+@keyframes gift-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* La tarjeta del regalo */
+
+.modal.is-opening .modal-content {
+  animation: gift-card-open .68s cubic-bezier(.18,.82,.25,1) both;
+}
+
+@keyframes gift-card-open {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.91) rotateX(5deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.015) rotateX(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+  }
+}
+
+/* Salida de la tarjeta */
+
+.modal.is-closing .modal-content {
+  animation: gift-card-close .22s ease both;
+}
+
+@keyframes gift-card-close {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+  }
+}
+
+/* Revelado progresivo del contenido */
+
+.modal.is-opening .modal-header {
+  animation: gift-content-reveal .55s .12s ease both;
+}
+
+.modal.is-opening .modal-body {
+  animation: gift-content-reveal .6s .24s ease both;
+}
+
+.modal.is-opening .modal-footer {
+  animation: gift-content-reveal .5s .36s ease both;
+}
+
+@keyframes gift-content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Detalle ornamental */
+
+.modal.is-opening .modal-decoration {
+  animation: gift-decoration-glow 1.2s .25s ease both;
+}
+
+@keyframes gift-decoration-glow {
+  0% {
+    opacity: 0;
+    transform: scale(.5) rotate(-30deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.2) rotate(12deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* Evitar animaciones excesivas */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.is-opening,
+  .modal.is-closing,
+  .modal.is-opening .modal-content,
+  .modal.is-closing .modal-content,
+  .modal.is-opening .modal-header,
+  .modal.is-opening .modal-body,
+  .modal.is-opening .modal-footer,
+  .modal.is-opening .modal-decoration {
+    animation: none !important;
+  }
+}
