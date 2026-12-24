@@ -3622,10 +3622,14 @@ function mostrarCelebracion(tipo) {
 
     overlay.remove();
 
-    document.body.style.overflow = overflowAnterior;
+       document.body.style.overflow = overflowAnterior;
     document.removeEventListener("keydown", manejarTeclado);
 
     celebracionActiva = false;
+
+    // Mostrar a Gengar si ya fue capturado.
+    crearAcompananteGengar();
+     
   }
 
   function manejarTeclado(evento) {
@@ -4553,10 +4557,13 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
           }
         );
 
-        estado.textContent = "¡GENGAR CAPTURADO!";
+                estado.textContent = "¡GENGAR CAPTURADO!";
 
         pista.textContent =
           "¡Misión cumplida! Has desbloqueado tu sorpresa.";
+
+        // Guardar la captura para futuras visitas.
+        guardarCapturaGengar();
 
         const victoria = crearElemento(
           "p",
