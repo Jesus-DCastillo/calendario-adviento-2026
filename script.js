@@ -3607,47 +3607,35 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   /* -------------------------------------------------------
      MASCOTAS SEGÚN DESTINATARIA
   ------------------------------------------------------- */
+const MASCOTAS = {
+  luisa: [
+    {
+      nombre: "Dobby",
+      imagen: "imagenes/dobby.gif"
+    }
+  ],
 
-  const MASCOTAS = {
-    luisa: [
-      { nombre: "Dobby", emoji: "🐕" }
-    ],
+  milena: [
+    {
+      nombre: "Ángel",
+      imagen: "imagenes/angel.gif"
+    },
+    {
+      nombre: "Sol",
+      imagen: "imagenes/sol.gif"
+    }
+  ],
 
-    milena: [
-      { nombre: "Ángel", emoji: "🐈" },
-      { nombre: "Sol", emoji: "🐈‍⬛" }
-    ],
+  laura: [
+    {
+      nombre: "Arthur",
+      imagen: "imagenes/arthur.gif"
+    }
+  ]
+};
 
-    laura: [
-      { nombre: "Arthur", emoji: "🐶" }
-    ]
-  };
-
-  const mascotas = MASCOTAS[destinataria] || [
-    { nombre: "Tu mascota", emoji: "🐾" }
-  ];
-
-  const META = 3;
-
-  let capturas = 0;
-  let animacion = null;
-  let activo = true;
-  let ultimoTiempo = 0;
-  let tiempo = 0;
-
-  let ancho = 0;
-  let alto = 0;
-
-  let gx = 0;
-  let gy = 0;
-
-  let vx = 115;
-  let vy = 90;
-
-  let velocidadExtra = 0;
-
-  const temporizadores = [];
-
+const mascotas = MASCOTAS[destinataria] || [];
+   
   /* -------------------------------------------------------
      CONTENEDOR DEL JUEGO
   ------------------------------------------------------- */
@@ -3745,95 +3733,101 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
     arena.appendChild(estrella);
   }
 
-  /* -------------------------------------------------------
-     CREAR MASCOTAS
-  ------------------------------------------------------- */
+/* -------------------------------------------------------
+   CREAR MASCOTAS ANIMADAS
+------------------------------------------------------- */
 
-  const personajes = mascotas.map((mascota, indice) => {
-    const elemento = document.createElement("div");
+const personajes = mascotas.map((mascota, indice) => {
+  const elemento = document.createElement("div");
 
-    elemento.textContent = mascota.emoji;
-
-    elemento.setAttribute(
-      "aria-label",
-      mascota.nombre
-    );
-
-    elemento.title = mascota.nombre;
-
-    elemento.style.cssText = `
-      position:absolute;
-      left:0;
-      top:0;
-      width:48px;
-      height:48px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:34px;
-      z-index:3;
-      pointer-events:none;
-      filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));
-      will-change:transform;
-    `;
-
-    arena.appendChild(elemento);
-
-    return {
-      elemento,
-      nombre: mascota.nombre,
-      x: indice === 0 ? 35 : 90,
-      y: indice === 0 ? 220 : 180,
-      velocidad: 72 + Math.random() * 15
-    };
-  });
-
-  /* -------------------------------------------------------
-     GENGAR
-  ------------------------------------------------------- */
-
-  const gengar = document.createElement("button");
-
-  gengar.type = "button";
-  gengar.setAttribute("aria-label", "Atrapar a Gengar");
-  gengar.title = "¡Atrápame!";
-
-  gengar.style.cssText = `
+  elemento.style.cssText = `
     position:absolute;
     left:0;
     top:0;
-    width:76px;
-    height:76px;
-    padding:0;
-    border:0;
-    background:transparent;
+    width:88px;
+    height:88px;
     display:flex;
     align-items:center;
     justify-content:center;
-    cursor:pointer;
-    z-index:5;
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:transparent;
-    filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
+    z-index:4;
+    pointer-events:none;
     will-change:transform;
+    filter:drop-shadow(0 5px 7px rgba(0,0,0,.45));
   `;
 
-  const imagenGengar = document.createElement("img");
+  const imagen = document.createElement("img");
 
-  imagenGengar.src = "assets/gengar.gif";
-  imagenGengar.alt = "Gengar";
-  imagenGengar.draggable = false;
+  imagen.src = mascota.imagen;
+  imagen.alt = mascota.nombre;
+  imagen.draggable = false;
 
-  imagenGengar.style.cssText = `
+  imagen.style.cssText = `
     width:100%;
     height:100%;
     object-fit:contain;
     pointer-events:none;
   `;
 
-  gengar.appendChild(imagenGengar);
-  arena.appendChild(gengar);
+  elemento.appendChild(imagen);
+  arena.appendChild(elemento);
 
+  return {
+    elemento,
+    nombre: mascota.nombre,
+    x: 35 + indice * 65,
+    y: 220,
+    velocidad: 78 + Math.random() * 15,
+    ancho: 88,
+    alto: 88
+  };
+});
+   
+ /* -------------------------------------------------------
+   GENGAR
+------------------------------------------------------- */
+
+const gengar = document.createElement("button");
+
+gengar.type = "button";
+gengar.setAttribute("aria-label", "Atrapar a Gengar");
+gengar.title = "¡Atrápame!";
+
+gengar.style.cssText = `
+  position:absolute;
+  left:0;
+  top:0;
+  width:100px;
+  height:100px;
+  padding:0;
+  border:0;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:5;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
+  will-change:transform;
+`;
+
+const imagenGengar = document.createElement("img");
+
+imagenGengar.src = "assets/gengar.gif";
+imagenGengar.alt = "Gengar";
+imagenGengar.draggable = false;
+
+imagenGengar.style.cssText = `
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+`;
+
+gengar.appendChild(imagenGengar);
+arena.appendChild(gengar);
+   
   /* -------------------------------------------------------
      MENSAJE INFERIOR
   ------------------------------------------------------- */
