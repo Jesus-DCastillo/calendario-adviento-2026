@@ -3395,340 +3395,15 @@ const mensajesCelebracion = {
 
 
 /* ---------------------------------------------------------
-   20.5. MOSTRAR CELEBRACIÓN
+   20.5. MOSTRAR CELEBRACIÓN + JUEGO DE GENGAR
 --------------------------------------------------------- */
-
-/* =========================================================
-   MINIJUEGO NAVIDEÑO · ATRAPA A GENGAR
-========================================================= */
-
-const MASCOTAS_NAVIDAD = {
-  luisa: [
-    { icono: "🐕", nombre: "Dobby" }
-  ],
-
-  milena: [
-    { icono: "🐈", nombre: "Ángel" },
-    { icono: "🐈‍⬛", nombre: "Sol" }
-  ],
-
-  laura: [
-    { icono: "🐶", nombre: "Arthur" }
-  ]
-};
-
-const META_GENGAR = 3;
-
-
-/* ---------------------------------------------------------
-   CREAR MINIJUEGO
---------------------------------------------------------- */
-
-function agregarJuegoNavidad(card, elementosOcultos) {
-
-  const mascotas = MASCOTAS_NAVIDAD[destinataria] || [];
-
-  // Ocultar el mensaje hasta completar el desafío.
-  elementosOcultos.forEach(elemento => {
-    elemento.hidden = true;
-  });
-
-  const juego = document.createElement("section");
-  juego.className = "gengar-game";
-  juego.setAttribute("aria-label", "Minijuego de Navidad");
-
-  juego.style.cssText = `
-    width: 100%;
-    max-width: 440px;
-    margin: 24px auto;
-    text-align: center;
-  `;
-
-
-  /* Instrucciones */
-
-  const instrucciones = crearElemento(
-    "p",
-    "celebration-message",
-    "¡Gengar se ha robado tu mensaje! Atrápalo 3 veces sin molestar a las mascotas."
-  );
-
-  instrucciones.setAttribute("role", "status");
-  instrucciones.setAttribute("aria-live", "polite");
-
-
-  /* Contador */
-
-  const contador = crearElemento(
-    "p",
-    "celebration-message",
-    `Capturas: 0 de ${META_GENGAR}`
-  );
-
-
-  /* Tablero */
-
-  const tablero = document.createElement("div");
-
-  tablero.style.cssText = `
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-    margin: 20px auto;
-  `;
-
-
-  /* Estilo común de las fichas */
-
-  function estilizarFicha(boton) {
-
-    boton.type = "button";
-
-    boton.style.cssText = `
-      min-width: 0;
-      min-height: 120px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 16px;
-      background: rgba(255,255,255,.12);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px;
-      color: inherit;
-      transition: transform .2s, background .2s;
-    `;
-
-    boton.addEventListener("mouseenter", () => {
-      boton.style.transform = "scale(1.04)";
-    });
-
-    boton.addEventListener("mouseleave", () => {
-      boton.style.transform = "scale(1)";
-    });
-  }
-
-
-  const fichas = [];
-
-
-  /* -------------------------------------------------------
-     FICHA DE GENGAR
-  ------------------------------------------------------- */
-
-  const botonGengar = document.createElement("button");
-
-  estilizarFicha(botonGengar);
-
-  botonGengar.setAttribute(
-    "aria-label",
-    "Atrapar a Gengar"
-  );
-
-  botonGengar.dataset.gengar = "true";
-
-  const imagenGengar = document.createElement("img");
-
-  imagenGengar.src = "assets/gengar.gif";
-  imagenGengar.alt = "Gengar";
-  imagenGengar.draggable = false;
-
-  imagenGengar.style.cssText = `
-    display: block;
-    width: 100%;
-    max-width: 115px;
-    height: 100px;
-    object-fit: contain;
-    image-rendering: pixelated;
-  `;
-
-  imagenGengar.onerror = () => {
-    imagenGengar.remove();
-
-    botonGengar.textContent = "👻";
-    botonGengar.style.fontSize = "3.5rem";
-  };
-
-  botonGengar.appendChild(imagenGengar);
-
-  fichas.push({
-    boton: botonGengar,
-    esGengar: true
-  });
-
-
-  /* -------------------------------------------------------
-     FICHAS DE LAS MASCOTAS
-  ------------------------------------------------------- */
-
-  mascotas.forEach(mascota => {
-
-    const boton = document.createElement("button");
-
-    estilizarFicha(boton);
-
-    boton.setAttribute(
-      "aria-label",
-      mascota.nombre
-    );
-
-    const icono = document.createElement("span");
-
-    icono.textContent = mascota.icono;
-    icono.style.fontSize = "2.8rem";
-
-    const nombre = document.createElement("span");
-
-    nombre.textContent = mascota.nombre;
-    nombre.style.fontSize = ".85rem";
-
-    boton.append(icono, nombre);
-
-    boton.addEventListener("click", () => {
-
-      instrucciones.textContent =
-        `¡Era ${mascota.nombre}! Es inocente. ¡Busca a Gengar!`;
-
-      mezclarFichas();
-
-    });
-
-    fichas.push({
-      boton,
-      esGengar: false
-    });
-
-  });
-
-
-  /* -------------------------------------------------------
-     MEZCLAR FICHAS
-  ------------------------------------------------------- */
-
-  function mezclarFichas() {
-
-    const mezcladas = [...fichas];
-
-    // Algoritmo Fisher-Yates.
-    for (let i = mezcladas.length - 1; i > 0; i--) {
-
-      const j = Math.floor(Math.random() * (i + 1));
-
-      [mezcladas[i], mezcladas[j]] =
-        [mezcladas[j], mezcladas[i]];
-
-    }
-
-    mezcladas.forEach(ficha => {
-      tablero.appendChild(ficha.boton);
-    });
-
-  }
-
-
-  /* -------------------------------------------------------
-     CAPTURAR GENGAR
-  ------------------------------------------------------- */
-
-  let capturas = 0;
-
-  botonGengar.addEventListener("click", () => {
-
-    capturas++;
-
-    contador.textContent =
-      `Capturas: ${capturas} de ${META_GENGAR}`;
-
-    if (capturas < META_GENGAR) {
-
-      instrucciones.textContent =
-        "¡Lo atrapaste! Pero Gengar vuelve a escapar...";
-
-      mezclarFichas();
-
-      return;
-    }
-
-    instrucciones.textContent =
-      "¡Lo conseguiste! Gengar ha devuelto tu mensaje.";
-
-    contador.textContent =
-      "¡Desafío completado!";
-
-    tablero.remove();
-
-
-    /* Botón para descubrir el mensaje */
-
-    const continuar = document.createElement("button");
-
-    continuar.type = "button";
-    continuar.className = "celebration-close";
-
-    continuar.textContent = "Descubrir mi mensaje";
-
-    continuar.addEventListener("click", () => {
-
-      juego.remove();
-
-      elementosOcultos.forEach(elemento => {
-        elemento.hidden = false;
-      });
-
-      elementosOcultos[0].scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
-
-      elementosOcultos[elementosOcultos.length - 1].focus();
-
-    });
-
-    juego.appendChild(continuar);
-
-    continuar.focus();
-
-  });
-
-
-  /* -------------------------------------------------------
-     CONSTRUIR JUEGO
-  ------------------------------------------------------- */
-
-  juego.append(
-    instrucciones,
-    contador,
-    tablero
-  );
-
-  mezclarFichas();
-
-  card.insertBefore(juego, elementosOcultos[0]);
-
-  return botonGengar;
-
-}
-
-
-/* =========================================================
-   MOSTRAR CELEBRACIÓN
-========================================================= */
 
 function mostrarCelebracion(tipo) {
-
   if (celebracionActiva) return;
 
   celebracionActiva = true;
 
   const esNavidad = tipo === "navidad";
-
-
-  /* -------------------------------------------------------
-     OVERLAY
-  ------------------------------------------------------- */
 
   const overlay = document.createElement("section");
 
@@ -3746,26 +3421,12 @@ function mostrarCelebracion(tipo) {
       : "Celebración de Año Nuevo"
   );
 
-
-  /* Canvas */
-
   const canvas = document.createElement("canvas");
-
   canvas.className = "celebration-canvas";
-
   overlay.appendChild(canvas);
 
-
-  /* Tarjeta */
-
   const card = document.createElement("div");
-
   card.className = "celebration-card";
-
-
-  /* -------------------------------------------------------
-     ELEMENTOS DECORATIVOS
-  ------------------------------------------------------- */
 
   const ornament = crearElemento(
     "p",
@@ -3793,13 +3454,7 @@ function mostrarCelebracion(tipo) {
     ""
   );
 
-
-  /* -------------------------------------------------------
-     MENSAJES PERSONALIZADOS
-  ------------------------------------------------------- */
-
   const mensajesPersona = mensajesCelebracion[destinataria];
-
   const mensajesTipo = mensajesPersona
     ? mensajesPersona[tipo]
     : null;
@@ -3813,7 +3468,6 @@ function mostrarCelebracion(tipo) {
     : esNavidad
       ? "Que esta noche esté llena de calma, cariño y momentos que merezcan quedarse."
       : persona.mensajeFinal;
-
 
   const message = crearElemento(
     "p",
@@ -3833,11 +3487,6 @@ function mostrarCelebracion(tipo) {
     "Con cariño."
   );
 
-
-  /* -------------------------------------------------------
-     BOTÓN DE CIERRE
-  ------------------------------------------------------- */
-
   const cerrar = crearElemento(
     "button",
     "celebration-close",
@@ -3848,91 +3497,58 @@ function mostrarCelebracion(tipo) {
 
   cerrar.type = "button";
 
-
   /* -------------------------------------------------------
-     CONSTRUIR TARJETA
+     CONTENIDO DE LA TARJETA
   ------------------------------------------------------- */
 
   card.append(
     ornament,
     kicker,
     title,
-    divider,
-    message,
-    extra,
-    firma,
-    cerrar
+    divider
   );
 
+  let detenerJuegoNavidad = () => {};
 
-  /* -------------------------------------------------------
-     ACTIVAR MINIJUEGO SOLO EN NAVIDAD
-  ------------------------------------------------------- */
-
-  const botonGengar = esNavidad
-    ? agregarJuegoNavidad(card, [
-        message,
-        extra,
-        firma,
-        cerrar
-      ])
-    : null;
-
+  if (esNavidad) {
+    detenerJuegoNavidad = agregarJuegoNavidad(
+      card,
+      [message, extra, firma, cerrar]
+    );
+  } else {
+    card.append(message, extra, firma, cerrar);
+  }
 
   overlay.appendChild(card);
 
-
-  /* -------------------------------------------------------
-     ESTRELLAS DECORATIVAS
-  ------------------------------------------------------- */
+  /* Estrellas decorativas */
 
   for (let i = 0; i < 20; i++) {
-
     const estrella = crearElemento(
       "span",
       "celebration-sparkle",
       i % 2 ? "✦" : "✧"
     );
 
-    estrella.style.left =
-      `${Math.random() * 96 + 2}%`;
-
-    estrella.style.top =
-      `${Math.random() * 92 + 4}%`;
-
-    estrella.style.animationDelay =
-      `${Math.random() * 2.5}s`;
-
-    estrella.style.fontSize =
-      `${10 + Math.random() * 18}px`;
+    estrella.style.left = `${Math.random() * 96 + 2}%`;
+    estrella.style.top = `${Math.random() * 92 + 4}%`;
+    estrella.style.animationDelay = `${Math.random() * 2.5}s`;
+    estrella.style.fontSize = `${10 + Math.random() * 18}px`;
 
     overlay.appendChild(estrella);
-
   }
-
-
-  /* -------------------------------------------------------
-     MOSTRAR CELEBRACIÓN
-  ------------------------------------------------------- */
 
   document.body.appendChild(overlay);
 
   const overflowAnterior = document.body.style.overflow;
-
   document.body.style.overflow = "hidden";
-
-
-  /* Fuegos artificiales */
 
   const detenerFuegos = crearFuegosArtificiales(canvas);
 
-
-  /* -------------------------------------------------------
-     CIERRE Y LIMPIEZA
-  ------------------------------------------------------- */
+  /* Cierre y limpieza */
 
   function cerrarOverlay() {
-
+    detenerJuegoNavidad();
     detenerFuegos();
 
     overlay.remove();
@@ -3945,18 +3561,13 @@ function mostrarCelebracion(tipo) {
     );
 
     celebracionActiva = false;
-
   }
 
-
   function manejarTeclado(evento) {
-
     if (evento.key === "Escape") {
       cerrarOverlay();
     }
-
   }
-
 
   cerrar.addEventListener("click", cerrarOverlay);
 
@@ -3965,17 +3576,528 @@ function mostrarCelebracion(tipo) {
     manejarTeclado
   );
 
-
-  /* -------------------------------------------------------
-     FOCO INICIAL
-  ------------------------------------------------------- */
-
-  if (botonGengar) {
-    botonGengar.focus();
-  } else {
+  if (!esNavidad) {
     cerrar.focus();
   }
+}
 
+
+/* ---------------------------------------------------------
+   20.5.1. MINIJUEGO: ATRAPA A GENGAR
+--------------------------------------------------------- */
+
+function agregarJuegoNavidad(card, elementosOcultos = []) {
+
+  const MASCOTAS = {
+    luisa: [
+      { nombre: "Dobby", emoji: "🐕" }
+    ],
+
+    milena: [
+      { nombre: "Ángel", emoji: "🐈" },
+      { nombre: "Sol", emoji: "🐈‍⬛" }
+    ],
+
+    laura: [
+      { nombre: "Arthur", emoji: "🐶" }
+    ]
+  };
+
+  const mascotas = MASCOTAS[destinataria] || [
+    { nombre: "Tu mascota", emoji: "🐾" }
+  ];
+
+  const META = 3;
+
+  let capturas = 0;
+  let animacion = null;
+  let activo = true;
+  let ultimoTiempo = 0;
+  let tiempo = 0;
+
+  const juego = document.createElement("section");
+  juego.className = "gengar-game";
+
+  juego.style.cssText = `
+    width:100%;
+    max-width:520px;
+    margin:18px auto 22px;
+    color:#fff;
+    font-family:inherit;
+    text-align:center;
+    position:relative;
+    z-index:2;
+  `;
+
+  const instrucciones = document.createElement("p");
+  instrucciones.textContent =
+    "¡Gengar se ha escapado! Ayuda a las mascotas a atraparlo.";
+
+  instrucciones.style.cssText = `
+    font-size:14px;
+    line-height:1.5;
+    margin:0 auto 12px;
+    color:inherit;
+    opacity:.9;
+  `;
+
+  const marcador = document.createElement("div");
+
+  marcador.style.cssText = `
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:10px;
+    font-size:13px;
+    font-weight:700;
+  `;
+
+  const contador = document.createElement("span");
+  contador.textContent = `Gengar atrapado: ${capturas}/${META}`;
+
+  const estado = document.createElement("span");
+  estado.textContent = "¡A por él!";
+  estado.style.opacity = ".8";
+
+  marcador.append(contador, estado);
+
+  /* Área de persecución */
+
+  const arena = document.createElement("div");
+
+  arena.style.cssText = `
+    position:relative;
+    width:100%;
+    height:310px;
+    max-height:65vw;
+    min-height:240px;
+    overflow:hidden;
+    border-radius:18px;
+    border:2px solid rgba(255,255,255,.24);
+    background:
+      radial-gradient(circle at 50% 45%, rgba(135,87,160,.34), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(75,45,105,.45), transparent 45%),
+      linear-gradient(145deg,#21172f,#30213e 55%,#191526);
+    box-shadow:inset 0 0 35px rgba(0,0,0,.35);
+    touch-action:manipulation;
+    user-select:none;
+  `;
+
+  /* Decoración del escenario */
+
+  for (let i = 0; i < 13; i++) {
+    const estrella = document.createElement("span");
+    estrella.textContent = i % 2 ? "✦" : "·";
+
+    estrella.style.cssText = `
+      position:absolute;
+      left:${Math.random() * 94 + 3}%;
+      top:${Math.random() * 90 + 5}%;
+      color:rgba(255,255,255,.32);
+      font-size:${10 + Math.random() * 13}px;
+      pointer-events:none;
+    `;
+
+    arena.appendChild(estrella);
+  }
+
+  /* Crear personajes */
+
+  const personajes = mascotas.map((mascota, indice) => {
+    const elemento = document.createElement("div");
+
+    elemento.textContent = mascota.emoji;
+    elemento.setAttribute(
+      "aria-label",
+      mascota.nombre
+    );
+
+    elemento.title = mascota.nombre;
+
+    elemento.style.cssText = `
+      position:absolute;
+      left:0;
+      top:0;
+      width:48px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      z-index:3;
+      pointer-events:none;
+      filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));
+      will-change:transform;
+    `;
+
+    arena.appendChild(elemento);
+
+    return {
+      elemento,
+      nombre: mascota.nombre,
+      x: indice === 0 ? 35 : 90,
+      y: indice === 0 ? 220 : 180,
+      velocidad: 65 + Math.random() * 12
+    };
+  });
+
+  /* Gengar */
+
+  const gengar = document.createElement("button");
+  gengar.type = "button";
+  gengar.setAttribute("aria-label", "Atrapar a Gengar");
+  gengar.title = "¡Atrápame!";
+
+  gengar.style.cssText = `
+    position:absolute;
+    left:0;
+    top:0;
+    width:76px;
+    height:76px;
+    padding:0;
+    border:0;
+    background:transparent;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:5;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
+    will-change:transform;
+  `;
+
+  const imagenGengar = document.createElement("img");
+
+  imagenGengar.src = "assets/gengar.gif";
+  imagenGengar.alt = "Gengar";
+  imagenGengar.draggable = false;
+
+  imagenGengar.style.cssText = `
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    pointer-events:none;
+  `;
+
+  gengar.appendChild(imagenGengar);
+  arena.appendChild(gengar);
+
+  /* Mensaje inferior */
+
+  const pista = document.createElement("p");
+
+  pista.textContent =
+    "Toca a Gengar cuando consigas alcanzarlo.";
+
+  pista.style.cssText = `
+    font-size:12px;
+    margin:10px 0 0;
+    opacity:.75;
+  `;
+
+  juego.append(
+    instrucciones,
+    marcador,
+    arena,
+    pista
+  );
+
+  card.appendChild(juego);
+
+  /* Ocultar el mensaje hasta ganar */
+
+  elementosOcultos.forEach(elemento => {
+    elemento.hidden = true;
+  });
+
+  /* Estado inicial de Gengar */
+
+  let ancho = 300;
+  let alto = 250;
+
+  let gx = 180;
+  let gy = 100;
+
+  let vx = 105;
+  let vy = 85;
+
+  let velocidadExtra = 0;
+
+  function medirArena() {
+    const rect = arena.getBoundingClientRect();
+
+    ancho = rect.width;
+    alto = rect.height;
+
+    gx = Math.max(0, Math.min(gx, ancho - 76));
+    gy = Math.max(0, Math.min(gy, alto - 76));
+
+    personajes.forEach(personaje => {
+      personaje.x = Math.max(
+        0,
+        Math.min(personaje.x, ancho - 48)
+      );
+
+      personaje.y = Math.max(
+        0,
+        Math.min(personaje.y, alto - 48)
+      );
+    });
+  }
+
+  medirArena();
+
+  /* Posicionar personajes */
+
+  function dibujar() {
+    gengar.style.transform =
+      `translate(${gx}px, ${gy + Math.sin(tiempo * 8) * 5}px)`;
+
+    personajes.forEach(personaje => {
+      personaje.elemento.style.transform =
+        `translate(${personaje.x}px, ${personaje.y}px)`;
+    });
+  }
+
+  /* Movimiento de persecución */
+
+  function actualizar(tiempoActual) {
+    if (!activo) return;
+
+    if (!ultimoTiempo) ultimoTiempo = tiempoActual;
+
+    const delta = Math.min(
+      (tiempoActual - ultimoTiempo) / 1000,
+      0.035
+    );
+
+    ultimoTiempo = tiempoActual;
+    tiempo += delta;
+
+    const anchoGengar = 76;
+    const altoGengar = 76;
+
+    /* Gengar salta y cambia de dirección */
+
+    gx += vx * delta * (1 + velocidadExtra);
+    gy += vy * delta * (1 + velocidadExtra);
+
+    if (gx <= 0 || gx >= ancho - anchoGengar) {
+      vx *= -1;
+      gx = Math.max(0, Math.min(gx, ancho - anchoGengar));
+    }
+
+    if (gy <= 0 || gy >= alto - altoGengar) {
+      vy *= -1;
+      gy = Math.max(0, Math.min(gy, alto - altoGengar));
+    }
+
+    /* Pequeños cambios aleatorios de dirección */
+
+    if (Math.random() < 0.018) {
+      vx += (Math.random() - 0.5) * 65;
+      vy += (Math.random() - 0.5) * 65;
+
+      vx = Math.max(-175, Math.min(175, vx));
+      vy = Math.max(-145, Math.min(145, vy));
+    }
+
+    /* Las mascotas persiguen a Gengar */
+
+    personajes.forEach(personaje => {
+      const centroMascotaX = personaje.x + 24;
+      const centroMascotaY = personaje.y + 24;
+
+      const centroGengarX = gx + 38;
+      const centroGengarY = gy + 38;
+
+      const dx = centroGengarX - centroMascotaX;
+      const dy = centroGengarY - centroMascotaY;
+
+      const distancia = Math.sqrt(dx * dx + dy * dy) || 1;
+
+      const direccionX = dx / distancia;
+      const direccionY = dy / distancia;
+
+      personaje.x += direccionX * personaje.velocidad * delta;
+      personaje.y += direccionY * personaje.velocidad * delta;
+
+      /* Si una mascota alcanza a Gengar, este escapa */
+
+      if (distancia < 43) {
+        vx += direccionX * 32;
+        vy += direccionY * 32;
+
+        vx = Math.max(-190, Math.min(190, vx));
+        vy = Math.max(-160, Math.min(160, vy));
+      }
+    });
+
+    dibujar();
+
+    animacion = requestAnimationFrame(actualizar);
+  }
+
+  /* Capturar a Gengar */
+
+  function capturarGengar(evento) {
+    evento.preventDefault();
+
+    if (!activo || capturas >= META) return;
+
+    capturas++;
+
+    contador.textContent =
+      `Gengar atrapado: ${capturas}/${META}`;
+
+    gengar.animate(
+      [
+        { transform: `translate(${gx}px, ${gy}px) scale(1)` },
+        { transform: `translate(${gx}px, ${gy}px) scale(1.4) rotate(15deg)` },
+        { transform: `translate(${gx}px, ${gy}px) scale(.5) rotate(-15deg)` }
+      ],
+      {
+        duration: 260,
+        easing: "ease-out"
+      }
+    );
+
+    if (capturas >= META) {
+      ganarJuego();
+      return;
+    }
+
+    estado.textContent = "¡Casi lo tienes!";
+
+    velocidadExtra += 0.25;
+
+    /* Gengar reaparece en otro lugar */
+
+    gx = Math.random() * Math.max(1, ancho - 90);
+    gy = Math.random() * Math.max(1, alto - 90);
+
+    vx = (Math.random() > 0.5 ? 1 : -1) *
+      (125 + Math.random() * 45);
+
+    vy = (Math.random() > 0.5 ? 1 : -1) *
+      (95 + Math.random() * 40);
+
+    personajes.forEach(personaje => {
+      personaje.velocidad += 8;
+    });
+
+    dibujar();
+  }
+
+  gengar.addEventListener("pointerdown", capturarGengar);
+
+  /* Victoria */
+
+  function ganarJuego() {
+    activo = false;
+
+    if (animacion) {
+      cancelAnimationFrame(animacion);
+      animacion = null;
+    }
+
+    gengar.disabled = true;
+    gengar.style.cursor = "default";
+    gengar.style.pointerEvents = "none";
+
+    estado.textContent = "¡Lo atrapaste!";
+    instrucciones.textContent =
+      "¡Las mascotas consiguieron atrapar a Gengar!";
+
+    pista.textContent =
+      "Misión cumplida. Has desbloqueado tu sorpresa.";
+
+    arena.style.borderColor = "rgba(255,220,160,.8)";
+
+    gengar.animate(
+      [
+        { transform: `translate(${gx}px, ${gy}px) scale(1)` },
+        { transform: `translate(${gx}px, ${gy}px) scale(1.3)` },
+        { transform: `translate(${gx}px, ${gy}px) scale(0)` }
+      ],
+      {
+        duration: 500,
+        easing: "ease-in"
+      }
+    );
+
+    setTimeout(() => {
+      if (!juego.isConnected) return;
+
+      juego.style.transition = "opacity .35s ease";
+      juego.style.opacity = "0";
+
+      setTimeout(() => {
+        if (!juego.isConnected) return;
+
+        juego.remove();
+
+        elementosOcultos.forEach(elemento => {
+          elemento.hidden = false;
+
+          elemento.style.animation =
+            "celebrationReveal .6s ease both";
+        });
+
+        const estilo = document.createElement("style");
+
+        estilo.textContent = `
+          @keyframes celebrationReveal {
+            from {
+              opacity:0;
+              transform:translateY(12px);
+            }
+            to {
+              opacity:1;
+              transform:translateY(0);
+            }
+          }
+        `;
+
+        card.appendChild(estilo);
+
+        const botonCerrar = elementosOcultos.find(
+          elemento => elemento.classList.contains("celebration-close")
+        );
+
+        if (botonCerrar) {
+          botonCerrar.focus();
+        }
+
+      }, 350);
+
+    }, 450);
+  }
+
+  /* Inicio */
+
+  dibujar();
+
+  animacion = requestAnimationFrame(actualizar);
+
+  window.addEventListener("resize", medirArena);
+
+  /* Limpieza al cerrar la celebración */
+
+  return function detenerJuegoNavidad() {
+    activo = false;
+
+    if (animacion) {
+      cancelAnimationFrame(animacion);
+      animacion = null;
+    }
+
+    window.removeEventListener("resize", medirArena);
+    gengar.removeEventListener("pointerdown", capturarGengar);
+  };
 }
 
 /* ---------------------------------------------------------
