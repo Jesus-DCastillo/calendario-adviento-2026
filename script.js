@@ -3659,7 +3659,7 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   ------------------------------------------------------- */
 
   
-const mascotas = {
+const MASCOTAS = {
   luisa: [
     { nombre: "Dobby", imagen: "imagenes/dobby.png" }
   ],
