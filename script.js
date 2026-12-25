@@ -4110,6 +4110,14 @@ const MASCOTAS = {
   ------------------------------------------------------- */
 
   function dibujar() {
+     if (personajes.length === 2) {
+  const [izq, der] = [...personajes].sort((a, b) => a.x - b.x);
+
+  if (der.x - izq.x < 85 && Math.abs(der.y - izq.y) < 80) {
+    izq.x = limitar((izq.x + der.x) / 2 - 42, 0, ancho - 173);
+    der.x = izq.x + 85;
+  }
+}
     gengar.style.transform =
       `translate(${gx}px, ${gy + Math.sin(tiempo * 8) * 5}px)`;
 
