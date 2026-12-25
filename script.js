@@ -4268,7 +4268,9 @@ const dy = (gy + 50) - (personaje.y + 44);
 
     programar(() => {
       juego.remove();
-
+const aviso = crearElemento("p", "celebration-message",
+  "¡Recuperaste tu carta de Navidad! Y ahora tienes un nuevo compañero: Gengar 👻💜");
+card.insertBefore(aviso, elementosOcultos[0]);
       elementosOcultos.forEach(elemento => {
         elemento.hidden = false;
         elemento.style.animation =
