@@ -3457,7 +3457,7 @@ function crearAcompananteGengar() {
   mensaje.textContent = "¡Geng-ge-ge-ge-geng!";
 
   const subtitulo = document.createElement("span");
-  subtitulo.textContent = "(¡Feliz fin de año, humano! 💜)";
+  subtitulo.textContent = "(¡Feliz Navidad, humano! 💜)";
 
   dialogo.append(mensaje, subtitulo);
   acompanante.append(boton, dialogo);
