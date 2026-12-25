@@ -4172,7 +4172,8 @@ const MASCOTAS = {
 
       personajes.forEach(personaje => {
         const dx = (gx + 50) - (personaje.x + 44);
-        const dy = (gy + 50) - (personaje.y + 44);
+if (Math.abs(dx) > 10) personaje.elemento.firstChild.style.transform = dx < 0 ? "scaleX(-1)" : "";
+const dy = (gy + 50) - (personaje.y + 44);
 
         const distancia = Math.sqrt(dx * dx + dy * dy) || 1;
 
