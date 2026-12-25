@@ -3756,7 +3756,8 @@ const MASCOTAS = {
   const instrucciones = document.createElement("p");
 
   instrucciones.textContent =
-    "¡Gengar se ha escapado! Tus mascotas van tras él. Ayúdalas a atraparlo.";
+  `¡Gengar se robó tu carta de Navidad! ${mascotas.map(m => m.nombre).join(" y ")} ` +
+  `${mascotas.length > 1 ? "te están" : "te está"} ayudando a atraparlo.`;
 
   instrucciones.style.cssText = `
     font-size:15px;
