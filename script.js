@@ -3661,14 +3661,14 @@ function agregarJuegoNavidad(card, elementosOcultos = []) {
   
 const MASCOTAS = {
   luisa: [
-    { nombre: "Dobby", imagen: "imagenes/dobby.png" }
+    { nombre: "Dobby", imagen: "assets/imagenes/dobby.png" }
   ],
   milena: [
-    { nombre: "Ángel", imagen: "imagenes/angel.png" },
-    { nombre: "Sol", imagen: "imagenes/sol.png" }
+    { nombre: "Ángel", imagen: "assets/imagenes/angel.png" },
+    { nombre: "Sol", imagen: "assets/imagenes/sol.png" }
   ],
   laura: [
-    { nombre: "Arthur", imagen: "imagenes/arthur.png" }
+    { nombre: "Arthur", imagen: "assets/imagenes/arthur.png" }
   ]
 };
 
