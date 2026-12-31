@@ -3571,12 +3571,20 @@ function mostrarCelebracion(tipo) {
     card.append(message, extra, firma, cerrar);
   }
 
-   if (!esNavidad && destinataria === "luisa") {
-  const jugar = crearElemento("button", "celebration-close", "Jugar tu sorpresa 🎮");
-  jugar.type = "button";
-  jugar.onclick = () => { location.href = "juego.html"; };
-  card.insertBefore(jugar, cerrar);
+if (!esNavidad && destinataria === "luisa") {
+  const marco = document.createElement("iframe");
+  marco.src = "juego.html";
+  marco.title = "Juego de año nuevo";
+  marco.style.cssText =
+    "width:100%;height:calc(90vh - 90px);border:0;border-radius:16px";
+  marco.onload = () =>
+    marco.contentDocument.querySelector("a")?.parentElement.remove();
+
+  card.style.padding = "8px";
+  cerrar.style.marginTop = "8px";
+  card.replaceChildren(marco, cerrar);
 }
+   
   overlay.appendChild(card);
 
   /* Estrellas decorativas */
