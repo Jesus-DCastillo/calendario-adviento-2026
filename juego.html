@@ -202,7 +202,7 @@ function fuegos() {
     $("texto").textContent = "Ese corazón es para ti.";
     const anio = crear("span", z, "", "2027");
     anio.style.cssText = "left:0;right:0;top:36%;font-size:2.6rem;color:#ffd86b";
-    [[PIKA,"⚡",39],[DOBBY,"🐕",4],[GENGAR,"👻",74]].forEach(([ruta, emoji, x]) => {
+    [[PIKA,"⚡",4],[DOBBY,"🐕",39],[GENGAR,"👻",74]].forEach(([ruta, emoji, x]) => {
       const i = imagen(z, ruta, emoji, 72); i.style.left = x + "%"; i.style.bottom = "0";
     });
     let k = 0;
