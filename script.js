@@ -3571,6 +3571,12 @@ function mostrarCelebracion(tipo) {
     card.append(message, extra, firma, cerrar);
   }
 
+   if (!esNavidad && destinataria === "luisa") {
+  const jugar = crearElemento("button", "celebration-close", "Jugar tu sorpresa 🎮");
+  jugar.type = "button";
+  jugar.onclick = () => { location.href = "juego.html"; };
+  card.insertBefore(jugar, cerrar);
+}
   overlay.appendChild(card);
 
   /* Estrellas decorativas */
