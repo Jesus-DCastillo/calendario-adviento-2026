@@ -3596,7 +3596,6 @@ const ver = crearElemento(
 );
 
 ver.type = "button";
-ver.style.display = "none";
 
 ver.onclick = () => {
   const video = document.createElement("video");
