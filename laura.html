@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El bosque que olvidó el tiempo</title><style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#14281d;color:#fff;font:1.1rem/1.45 Georgia,serif;text-align:center;padding:14px;user-select:none;-webkit-user-select:none}
+main{max-width:400px;margin:auto}h1{color:#ffd86b;font-size:1.55rem;margin:8px 0}p{margin:10px 0}
+button{font:inherit;color:inherit;background:#ffffff1c;border:1px solid #ffd86b;border-radius:14px;min-height:48px;min-width:48px;margin:3px;padding:6px 14px;cursor:pointer;touch-action:manipulation}
+.g{display:grid;gap:4px}.g button{margin:0;padding:0;min-width:0;font-size:2rem;height:76px}
+input{width:100%;height:44px;accent-color:#ffd86b}
+img{width:100px;height:100px;object-fit:contain;vertical-align:middle;font-size:1.5rem}
+.lab>div{aspect-ratio:1;background:#8a6a3f55;border-radius:6px;display:grid;place-items:center;touch-action:none}.lab .m{background:#0d1c14}.lab{touch-action:none}.lab img{width:100%;height:100%}.cielo{position:relative;height:230px;border-radius:18px;background:#0b1a2e;overflow:hidden}.cielo span{position:absolute;left:0;top:80px;font-size:2.6rem}.cielo p{position:absolute;bottom:0;width:100%;font-size:2.4rem}
+</style></head><body><main><div id="j"></div><p><button id="r">Empezar de nuevo</button></p></main>
+<script>
+"use strict";
+// ✏️ EDITA AQUÍ TU CARTA
+const CARTA=`Laura:
+Gracias por las conversaciones, las caminatas y los planes de este año.
+Que 2027 venga con buenas noticias y películas que sí valgan la pena.
+Que no falten los paseos con Arthur y Pater.
+Todavía tenemos salidas pendientes.
+¡Feliz año nuevo! ✨`;
+const CLAVE="bosque-v1",$=i=>document.getElementById(i);
+let n=0;try{n=+localStorage.getItem(CLAVE)||0}catch{}
+const ir=v=>{n=v;try{localStorage.setItem(CLAVE,v)}catch{}pintar()};
+const crear=(t,p,txt="",c="")=>{const e=document.createElement(t);e.textContent=txt;e.className=c;p.append(e);return e};
+const foto=(a,em)=>`<img src="assets/imagenes/${a}.png" alt="${a}" onerror="this.replaceWith('${em}')">`;
+const pantalla=(t,x)=>$("j").innerHTML=`<h1>${t}</h1><p id="x">${x}</p>`;
+const decir=t=>$("x").textContent=t;
+const seguir=(v,t)=>{decir(t);crear("button",$("j"),"Seguir").onclick=()=>ir(v)};
+function carta(){const d=crear("div",$("j"));CARTA.split("\n").forEach((l,i)=>{const p=crear("p",d,l);p.animate([{opacity:0},{opacity:1}],{duration:900,delay:i*1600,fill:"backwards"})})}
+const N=[
+()=>{pantalla("El bosque que olvidó el tiempo","Arthur encontró un bosque donde nada se mueve. Ayúdalo a despertarlo.");$("j").insertAdjacentHTML("beforeend",`<p>${foto("arthur","🐶")}</p>`);crear("button",$("j"),"Entrar al bosque").onclick=()=>ir(1)},
+()=>{pantalla("Las piedras que cantan","Mira el orden en que brillan y repítelo. Son 3 rondas.");
+ const g=crear("div",$("j"),"","g");g.style.gridTemplateColumns="1fr 1fr";
+ let sec=[],paso=0,libre=false;
+ const piedras=["🌅","🐝","✨","🦉"].map((s,i)=>{const b=crear("button",g,s);b.onclick=()=>{if(!libre)return;brillo(i);
+  if(sec[paso]!==i){decir("Casi. Mira otra vez.");return mostrar()}
+  if(++paso<sec.length)return;
+  libre=false;if(sec.length===5)return seguir(2,"¡Las piedras despertaron!");
+  sec.push(Math.random()*4|0);mostrar()};return b});
+ const brillo=i=>piedras[i].animate([{background:"#ffd86b",transform:"scale(1.08)"},{}],450);
+ function mostrar(){libre=false;paso=0;sec.forEach((v,k)=>setTimeout(()=>brillo(v),900+k*650));setTimeout(()=>{libre=true;decir("Tu turno")},900+sec.length*650)}
+ const b=crear("button",$("j"),"Escuchar");b.onclick=()=>{b.remove();sec=[0,1,2].map(()=>Math.random()*4|0);mostrar()}},
+()=>{pantalla("El laberinto de raíces","Guía a Arthur con las flechas o deslizando. Recoge los 3 relojes de arena.");
+ const M=["...#...",".#.#.#.",".#...#.",".####..","...#.#.","##...#.","...#..."];
+ const g=crear("div",$("j"),"","g lab");g.style.gridTemplateColumns="repeat(7,1fr)";
+ let y=0,x=0;const faltan=new Set(["0,6","6,0","4,2"]);
+ function dibujar(){g.innerHTML="";M.forEach((f,i)=>[...f].forEach((c,k)=>{const d=crear("div",g,"",c==="#"?"m":"");if(i===y&&k===x)d.innerHTML=foto("arthur","🐶");else if(faltan.has(i+","+k))d.textContent="⏳";else if(c==="#")d.textContent="🌳"}))}
+ function mover(dy,dx){if(!faltan.size)return;const a=y+dy,b=x+dx;if(M[a]?.[b]!==".")return;y=a;x=b;
+  if(faltan.delete(y+","+x))decir(`Quedan ${faltan.size}`);dibujar();if(!faltan.size)seguir(3,"¡Los tienes todos!")}
+ dibujar();
+ const c=crear("div",$("j"));[["←",0,-1],["↑",-1,0],["↓",1,0],["→",0,1]].forEach(([s,a,b])=>crear("button",c,s).onclick=()=>mover(a,b));
+ let ini;g.onpointerdown=e=>ini=e;g.onpointerup=e=>{if(!ini)return;const a=e.clientX-ini.clientX,b=e.clientY-ini.clientY;if(Math.hypot(a,b)<25)return;Math.abs(a)>Math.abs(b)?mover(0,Math.sign(a)):mover(Math.sign(b),0)}},
+()=>{pantalla("Devuelve el tiempo","Desliza el sol para que amanezca en el bosque.");
+ const c=crear("div",$("j"),"","cielo"),s=crear("span",c,"☀️"),f=crear("p",c,"🌑🌑🌑🌑🌑");
+ const r=crear("input",$("j"));r.type="range";r.value=0;r.setAttribute("aria-label","Hora");
+ r.oninput=()=>{const v=+r.value;c.style.background=`hsl(205 70% ${12+v*.55}%)`;s.style.left=v*.85+"%";s.style.top=80-Math.sin(v/100*Math.PI/2)*65+"px";
+  f.textContent=["🌱","🌿","🌷","🌳","🦋"].map((e,i)=>v>i*18+10?e:"🌑").join("");
+  if(v<100)return;r.remove();f.insertAdjacentHTML("afterend",foto("arthur","🐶"));decir("El tiempo volvió a andar.");carta()}}
+];
+function pintar(){(N[n]||N[0])()}
+$("r").onclick=()=>ir(0);pintar();
+</script></body></html>
