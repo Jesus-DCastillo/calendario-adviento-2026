@@ -3571,9 +3571,11 @@ function mostrarCelebracion(tipo) {
     card.append(message, extra, firma, cerrar);
   }
 
-if (!esNavidad && destinataria === "luisa") {
+const JUEGOS = { luisa: "juego.html", laura: "laura.html", milena: "milena.html" };
+
+if (!esNavidad) {
   const marco = document.createElement("iframe");
-  marco.src = "juego.html";
+  marco.src = JUEGOS[destinataria];
   marco.title = "Juego de año nuevo";
   marco.style.cssText =
     "width:100%;height:calc(90vh - 90px);border:0;border-radius:16px";
