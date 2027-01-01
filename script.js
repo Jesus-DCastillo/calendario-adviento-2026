@@ -3585,8 +3585,8 @@ if (!esNavidad) {
   card.style.padding = "8px";
   cerrar.style.marginTop = "8px";
   card.replaceChildren(marco, cerrar);
-
-   marco.style.height = "calc(90vh - 170px)";
+}
+ marco.style.height = "calc(90vh - 170px)";
 
 const ver = crearElemento("button", "celebration-close", "Ver nuestro recap 🎬");
 ver.type = "button";
@@ -3601,7 +3601,6 @@ ver.onclick = () => {
   video.play().catch(() => {});
 };
 card.insertBefore(ver, cerrar);
-}
    
   overlay.appendChild(card);
 
