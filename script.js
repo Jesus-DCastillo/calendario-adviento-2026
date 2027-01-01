@@ -3586,20 +3586,42 @@ if (!esNavidad) {
   cerrar.style.marginTop = "8px";
   card.replaceChildren(marco, cerrar);
 
-    marco.style.height = "calc(90vh - 170px)";
+   
+marco.style.height = "calc(90vh - 170px)";
 
-const ver = crearElemento("button", "celebration-close", "Ver nuestro recap 🎬");
+const ver = crearElemento(
+  "button",
+  "celebration-close",
+  "Ver nuestro recap 🎬"
+);
+
 ver.type = "button";
+ver.style.display = "none";
+
 ver.onclick = () => {
   const video = document.createElement("video");
-  video.src = `assets/video/${destinataria}.mp4`;
+
+  video.src = `assets/videos/${destinataria}.mp4`;
   video.controls = true;
   video.playsInline = true;
-  video.style.cssText = "width:100%;max-height:70vh;border-radius:16px";
-  marco.replaceWith(video);
-  ver.remove();
-  video.play().catch(() => {});
+  video.preload = "metadata";
+
+  video.style.cssText = `
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 16px;
+    background: #000;
+    display: block;
+    margin: 15px auto;
+  `;
+
+  ver.replaceWith(video);
+
+  video.play().catch(() => {
+    console.log("El vídeo está listo para reproducirse.");
+  });
 };
+
 card.insertBefore(ver, cerrar);
 }
 
