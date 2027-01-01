@@ -4866,3 +4866,173 @@ console.info(
 console.info(
   "Calendario cargado correctamente."
 );
+
+/* =========================================================
+   22. CIERRE DEL AÑO: JUEGO → RECAP → FIN
+   Pegar al FINAL de script.js
+========================================================= */
+
+const esDemoFin = demoEspecial === "ano-nuevo";
+const CLAVE_FIN = `fin-2026-${destinataria}`;
+
+/* Cómo saber que cada juego terminó */
+const JUEGO_FINAL = {
+  luisa:  { pagina: "juego.html",  id: "texto", frase: "¡Trato hecho!",            espera: 4000 },
+  laura:  { pagina: "laura.html",  id: "x",     frase: "El tiempo volvió a andar", espera: 12000 },
+  milena: { pagina: "milena.html", id: "x",     frase: "Cielo reconstruido",       espera: 6000 }
+};
+
+let finEnCurso = false;
+let finMostrado = false;
+
+function yaTermino() {
+  try { return localStorage.getItem(CLAVE_FIN) === "si"; }
+  catch { return false; }
+}
+
+function crearCapaFinal() {
+  /* Quita cualquier celebración anterior */
+  document
+    .querySelectorAll(".celebration-overlay:not(#celebration-overlay)")
+    .forEach(capa => capa.remove());
+
+  const capa = crearElemento("section", "celebration-overlay new-year");
+  const canvas = crearElemento("canvas", "celebration-canvas");
+  const tarjeta = crearElemento("div", "celebration-card");
+
+  capa.append(canvas, tarjeta);
+  document.body.appendChild(capa);
+  document.body.style.overflow = "hidden";
+  celebracionActiva = true;
+
+  return { canvas, tarjeta };
+}
+
+function botonFinal(texto, accion) {
+  const boton = crearElemento("button", "celebration-close", texto);
+  boton.type = "button";
+  boton.onclick = accion;
+  return boton;
+}
+
+/* 1. JUEGO */
+function mostrarAnoNuevo() {
+  if (!esDemoFin && yaTermino()) return mostrarFin();
+  if (finEnCurso || finMostrado) return;
+  finEnCurso = true;
+
+  const juego = JUEGO_FINAL[destinataria];
+  const { tarjeta } = crearCapaFinal();
+  tarjeta.style.padding = "8px";
+
+  const marco = document.createElement("iframe");
+  marco.src = juego.pagina;
+  marco.title = "Juego de año nuevo";
+  marco.style.cssText =
+    "width:100%;height:calc(90vh - 110px);border:0;border-radius:16px";
+
+  const ver = botonFinal("Ver nuestro recap 🎬", () => verRecap(tarjeta));
+
+  marco.onload = () => {
+    const doc = marco.contentDocument;
+    doc.querySelector("a")?.parentElement.remove();
+
+    /* Si el juego no cargó, no se queda atrapada */
+    if (!doc.getElementById(juego.id)) {
+      tarjeta.append(ver);
+      return;
+    }
+
+    const reloj = setInterval(() => {
+      const texto = marco.contentDocument?.getElementById(juego.id)?.textContent;
+      if (!texto?.includes(juego.frase)) return;
+
+      clearInterval(reloj);
+      setTimeout(() => {
+        tarjeta.append(ver);
+        ver.scrollIntoView({ behavior: "smooth", block: "end" });
+      }, juego.espera);
+    }, 500);
+  };
+
+  tarjeta.append(marco);
+}
+
+/* 2. RECAP */
+function verRecap(tarjeta) {
+  detenerMusica();
+
+  const video = document.createElement("video");
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "auto";
+  video.style.cssText =
+    "width:100%;max-height:80vh;border-radius:16px;background:#000;display:block";
+
+  video.addEventListener("ended", mostrarFin);
+  video.addEventListener("error", () => {
+    tarjeta.append(
+      crearElemento("p", "celebration-message", "No pudimos cargar el video."),
+      botonFinal("Cerrar el año ✨", mostrarFin)
+    );
+  });
+
+  video.src = `assets/videos/${destinataria}.mp4`;
+  tarjeta.replaceChildren(video);
+  video.play().catch(() => {});
+}
+
+/* 3. FIN */
+function mostrarFin() {
+  if (finMostrado) return;
+  finMostrado = true;
+
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+
+  /* En modo demo no se guarda el final */
+  if (!esDemoFin) {
+    try { localStorage.setItem(CLAVE_FIN, "si"); } catch {}
+  }
+
+  detenerMusica();
+  welcome.hidden = true;
+  calendarScreen.hidden = true;
+  modal.hidden = true;
+  document.querySelector(".gengar-companion")?.remove();
+
+  const { canvas, tarjeta } = crearCapaFinal();
+  const mensaje = mensajesCelebracion[destinataria]["ano-nuevo"];
+
+  tarjeta.append(
+    crearElemento("p", "celebration-ornament", "✧ ✦ ✧"),
+    crearElemento("p", "celebration-kicker", "31 DE DICIEMBRE · 2026"),
+    crearElemento("h2", "celebration-title", "Fin"),
+    crearElemento("div", "celebration-divider"),
+    crearElemento("p", "celebration-message", mensaje.principal),
+    crearElemento("p", "celebration-message secondary", mensaje.secundario),
+    crearElemento("p", "celebration-signature", "Con cariño. Feliz Año Nuevo.")
+  );
+
+  crearFuegosArtificiales(canvas);
+}
+
+/* Reemplaza la revisión de fechas para el Año Nuevo */
+const revisarCelebracionAnterior = revisarCelebracionPorFecha;
+
+revisarCelebracionPorFecha = function () {
+  if (!calendarioAbierto) return;
+
+  if (esDemoFin || obtenerFechaColombia().anio >= 2027) {
+    mostrarAnoNuevo();
+    return;
+  }
+
+  revisarCelebracionAnterior();
+};
+
+/* Si ya terminó, al volver a entrar solo se ve el final */
+if (demoEspecial === "reiniciar") {
+  try { localStorage.removeItem(CLAVE_FIN); } catch {}
+} else if (!esDemoFin && yaTermino()) {
+  mostrarFin();
+}
