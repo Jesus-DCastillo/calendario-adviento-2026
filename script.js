@@ -3657,7 +3657,7 @@ card.insertBefore(ver, cerrar);
   if (esNavidad) {
     detenerJuegoNavidad = agregarJuegoNavidad(
       card,
-      [message, extra, firma, cerrar]
+      [message, extra, firma, cerrar, ver]
     );
   }
 
