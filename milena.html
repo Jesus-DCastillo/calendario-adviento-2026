@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El observatorio de los mundos perdidos</title><style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#0c2133;color:#fff;font:1.1rem/1.45 Georgia,serif;text-align:center;padding:14px;user-select:none;-webkit-user-select:none}
+main{max-width:400px;margin:auto}h1{color:#d9a85c;font-size:1.55rem;margin:8px 0}p{margin:10px 0}
+button{font:inherit;color:inherit;background:#ffffff1c;border:1px solid #d9a85c;border-radius:14px;min-height:48px;min-width:48px;margin:3px;padding:6px 14px;cursor:pointer;touch-action:manipulation}
+.g{display:grid;gap:4px}.g button{margin:0;padding:0;min-width:0;font-size:2rem;height:76px}
+input{width:100%;height:44px;accent-color:#d9a85c}
+img{width:100px;height:100px;object-fit:contain;vertical-align:middle;font-size:1.5rem}
+.lente{width:240px;height:240px;margin:auto;border-radius:50%;border:8px solid #d9a85c;background:#050b18;display:flex;align-items:center;justify-content:center;overflow:hidden}.cielo{position:relative;height:270px;border-radius:18px;background:#050b18;overflow:hidden;display:flex;align-items:center;justify-content:center}.fugaz{position:absolute;font-size:2.4rem;width:70px;height:70px;padding:0}
+</style></head><body><main><div id="j"></div><p><button id="r">Empezar de nuevo</button></p></main>
+<script>
+"use strict";
+// ✏️ EDITA AQUÍ TU CARTA
+const CARTA=`Milena:
+Desde primer semestre han pasado muchos capítulos.
+Gracias por estar en los buenos y en los complicados.
+Que en 2027 alcances lo que te propones.
+Que no nos falten historias ni risas.
+Un abrazo para ti, y mimos para Ángel y Sol.
+¡Feliz año nuevo! ✨`;
+const CLAVE="observatorio-v1",$=i=>document.getElementById(i);
+let n=0;try{n=+localStorage.getItem(CLAVE)||0}catch{}
+const ir=v=>{n=v;try{localStorage.setItem(CLAVE,v)}catch{}pintar()};
+const crear=(t,p,txt="",c="")=>{const e=document.createElement(t);e.textContent=txt;e.className=c;p.append(e);return e};
+const foto=(a,em)=>`<img src="assets/imagenes/${a}.png" alt="${a}" onerror="this.replaceWith('${em}')">`;
+const pantalla=(t,x)=>$("j").innerHTML=`<h1>${t}</h1><p id="x">${x}</p>`;
+const decir=t=>$("x").textContent=t;
+const seguir=(v,t)=>{decir(t);crear("button",$("j"),"Seguir").onclick=()=>ir(v)};
+function carta(){const d=crear("div",$("j"));CARTA.split("\n").forEach((l,i)=>{const p=crear("p",d,l);p.animate([{opacity:0},{opacity:1}],{duration:900,delay:i*1600,fill:"backwards"})})}
+const N=[
+()=>{pantalla("El observatorio de los mundos perdidos","Las constelaciones desaparecieron. Ángel y Sol necesitan tu ayuda.");$("j").insertAdjacentHTML("beforeend",`<p>${foto("angel","🐈")}${foto("sol","🐈‍⬛")}</p>`);crear("button",$("j"),"Subir a la cúpula").onclick=()=>ir(1)},
+()=>{pantalla("Cartas celestes","Encuentra las 6 parejas.");
+ const g=crear("div",$("j"),"","g");g.style.gridTemplateColumns="repeat(3,1fr)";
+ let a=null,espera=false,hechas=0;
+ ["🌙","🪐","⭐","☄️","🌌","🐾"].flatMap(v=>[v,v]).sort(()=>Math.random()-.5).forEach(v=>{const b=crear("button",g,"✦");b.dataset.v=v;
+  b.onclick=()=>{if(espera||b.textContent!=="✦")return;b.textContent=v;if(!a){a=b;return}
+   if(a.dataset.v===v){a=null;if(++hechas===6)seguir(2,"¡El archivo está completo!");return}
+   espera=true;setTimeout(()=>{a.textContent=b.textContent="✦";a=null;espera=false},800)}})},
+()=>{pantalla("Enfoca el telescopio","Mueve los tres anillos hasta que la imagen se vea nítida.");
+ const v=crear("div",$("j"),"","lente");v.innerHTML=foto("angel","🐈")+foto("sol","🐈‍⬛");
+ const meta=[72,28,55];let listo=false;
+ const rs=meta.map((_,i)=>{const r=crear("input",$("j"));r.type="range";r.value=0;r.setAttribute("aria-label","Anillo "+(i+1));return r});
+ function ver(){if(listo)return;const d=rs.map((r,i)=>Math.abs(r.value-meta[i]));v.style.filter=`blur(${d.reduce((a,b)=>a+b)/12}px)`;
+  decir(d.map((e,i)=>`Anillo ${i+1}: ${e<6?"✅":e<20?"cerca":"lejos"}`).join(" · "));
+  if(d.every(e=>e<6)){listo=true;v.style.filter="";rs.forEach(r=>r.disabled=true);seguir(3,"¡Ahí están Ángel y Sol!")}}
+ rs.forEach(r=>r.oninput=ver);ver()},
+()=>{pantalla("Lluvia de estrellas","Atrapa 7 estrellas fugaces para recuperar tu mensaje.");
+ const c=crear("div",$("j"),"","cielo"),d=crear("div",$("j")),L=CARTA.split("\n");let k=0;
+ (function lanzar(){if(!c.isConnected||k>=L.length)return;const b=crear("button",c,"🌠","fugaz");b.style.top=Math.random()*200+"px";
+  const a=b.animate([{left:"100%"},{left:"-70px"}],3200);a.onfinish=()=>{b.remove();lanzar()};
+  b.onpointerdown=()=>{a.onfinish=null;b.remove();crear("p",d,L[k++]);if(k<L.length)return lanzar();decir("Cielo reconstruido.");c.innerHTML=foto("angel","🐈")+foto("sol","🐈‍⬛")}})()}
+];
+function pintar(){(N[n]||N[0])()}
+$("r").onclick=()=>ir(0);pintar();
+</script></body></html>
