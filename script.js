@@ -3585,6 +3585,22 @@ if (!esNavidad) {
   card.style.padding = "8px";
   cerrar.style.marginTop = "8px";
   card.replaceChildren(marco, cerrar);
+
+   marco.style.height = "calc(90vh - 170px)";
+
+const ver = crearElemento("button", "celebration-close", "Ver nuestro recap 🎬");
+ver.type = "button";
+ver.onclick = () => {
+  const video = document.createElement("video");
+  video.src = `assets/video/${destinataria}.mp4`;
+  video.controls = true;
+  video.playsInline = true;
+  video.style.cssText = "width:100%;max-height:70vh;border-radius:16px";
+  marco.replaceWith(video);
+  ver.remove();
+  video.play().catch(() => {});
+};
+card.insertBefore(ver, cerrar);
 }
    
   overlay.appendChild(card);
